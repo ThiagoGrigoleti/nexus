@@ -1,0 +1,46 @@
+{
+  "provider": "sft",
+  "rolling_hour_limit": 40,
+  "utc_day_limit": 80,
+  "cache_seconds": 900,
+  "retention_days": 30,
+  "endpoints": [
+    "/free/tiktok/search",
+    "/free/tiktok/videos",
+    "/free/tiktok/video",
+    "/free/tiktok/profile",
+    "/free/tiktok/comments",
+    "/free/tiktok/transcript",
+    "/free/youtube/search",
+    "/free/youtube/channel-videos",
+    "/free/reddit/search",
+    "/free/reddit/comments",
+    "/free/x/search"
+  ],
+  "smoke": [
+    [
+      "/free/tiktok/search",
+      "animated tech documentary"
+    ],
+    [
+      "/free/tiktok/search",
+      "editorial collage animation"
+    ],
+    [
+      "/free/youtube/search",
+      "useful websites"
+    ],
+    [
+      "/free/reddit/search",
+      "free software"
+    ],
+    [
+      "/free/youtube/search",
+      "technology explained"
+    ],
+    [
+      "/free/tiktok/search",
+      "AI explained"
+    ]
+  ]
+}

@@ -1,0 +1,5 @@
+What actually happens when you click a link? Follow one browser request from a web address to the pixels on your screen.
+
+Synthetic narration via Piper Kathleen. Voice training lineage includes Cori Samuel (Hi-Fi TTS reader 92, CC BY 4.0: https://creativecommons.org/licenses/by/4.0/).
+
+#BeyondDefault #HowTheInternetWorks #WebExplained

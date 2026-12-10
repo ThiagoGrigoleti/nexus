@@ -1,0 +1,8 @@
+{
+  "routes": {
+    "cheap": [{"provider":"mock","model":"editorial-fixture-v1","context_tokens":16000,"max_output_tokens":512,"input_micro_usd_per_million":0,"output_micro_usd_per_million":0}],
+    "standard": [{"provider":"mock","model":"editorial-fixture-v1","context_tokens":16000,"max_output_tokens":1024,"input_micro_usd_per_million":0,"output_micro_usd_per_million":0}],
+    "premium": [{"provider":"mock","model":"editorial-fixture-v1","context_tokens":16000,"max_output_tokens":1024,"input_micro_usd_per_million":0,"output_micro_usd_per_million":0}]
+  }
+}
+

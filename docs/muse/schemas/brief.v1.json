@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Expected": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "video"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "prompt": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "ambientacao",
+            "narrativa",
+            "explicacao"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "target_seconds": {
+          "anyOf": [
+            {
+              "const": 10,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Seconds"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "kind",
+        "prompt",
+        "purpose"
+      ],
+      "title": "Expected",
+      "type": "object"
+    },
+    "Limits": {
+      "additionalProperties": false,
+      "properties": {
+        "images_per_request": {
+          "const": 4,
+          "default": 4,
+          "title": "Images Per Request",
+          "type": "integer"
+        },
+        "videos_per_message": {
+          "const": 6,
+          "default": 6,
+          "title": "Videos Per Message",
+          "type": "integer"
+        },
+        "max_paid_cost": {
+          "const": 0,
+          "default": 0,
+          "title": "Max Paid Cost",
+          "type": "integer"
+        },
+        "ingest_attempts": {
+          "default": 3,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Ingest Attempts",
+          "type": "integer"
+        }
+      },
+      "title": "Limits",
+      "type": "object"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "product",
+            "character",
+            "lighting",
+            "art_direction"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Description",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,119}\\.(mp4|png|jpg|jpeg|webp|wav|mp3)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        }
+      },
+      "required": [
+        "kind",
+        "description"
+      ],
+      "title": "Reference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "job_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "operation_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+      "title": "Operation Id",
+      "type": "string"
+    },
+    "campaign_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+      "title": "Campaign Id",
+      "type": "string"
+    },
+    "status": {
+      "const": "pending",
+      "default": "pending",
+      "title": "Status",
+      "type": "string"
+    },
+    "prompt": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Prompt",
+      "type": "string"
+    },
+    "requirements": {
+      "items": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Requirements",
+      "type": "array"
+    },
+    "references": {
+      "items": {
+        "$ref": "#/$defs/Reference"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "References",
+      "type": "array"
+    },
+    "artifacts_expected": {
+      "items": {
+        "$ref": "#/$defs/Expected"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Artifacts Expected",
+      "type": "array"
+    },
+    "licensing": {
+      "const": "commercial_confirmation_required",
+      "default": "commercial_confirmation_required",
+      "title": "Licensing",
+      "type": "string"
+    },
+    "limits": {
+      "$ref": "#/$defs/Limits"
+    },
+    "deadline": {
+      "format": "date-time",
+      "title": "Deadline",
+      "type": "string"
+    },
+    "revision_of": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Revision Of"
+    }
+  },
+  "required": [
+    "schema_version",
+    "job_id",
+    "operation_id",
+    "campaign_id",
+    "prompt",
+    "requirements",
+    "references",
+    "artifacts_expected",
+    "deadline"
+  ],
+  "title": "Brief",
+  "type": "object"
+}

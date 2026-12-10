@@ -1,0 +1,38 @@
+{
+  "artifacts_expected": [
+    {
+      "prompt": "One original or authorized still of Windows clipboard history with synthetic text",
+      "artifact_id": "clipboard-reference",
+      "purpose": "explicacao",
+      "kind": "image"
+    }
+  ],
+  "limits": {
+    "max_paid_cost": 0
+  },
+  "schema_version": "1.0",
+  "operation_id": "creative_asset_collection",
+  "references": [
+    {
+      "kind": "product",
+      "description": "Windows 11 Clipboard history"
+    },
+    {
+      "kind": "lighting",
+      "description": "Neutral desktop with readable contrast"
+    },
+    {
+      "kind": "art_direction",
+      "description": "Crop around the clipboard history interface; use synthetic text"
+    }
+  ],
+  "deadline": "2026-12-17T23:59:00-03:00",
+  "campaign_id": "windows-shortcuts",
+  "requirements": [
+    "Assigned to muse.",
+    "Budget USD 0. No paid generation, remote inference or publication.",
+    "Return only the requested artifact. Use a synthetic desktop with no personal data and document provenance and rights separately."
+  ],
+  "prompt": "MUSE: collect one rights-documented reference still for Windows 11 Clipboard history. The local checkpoint is for transport validation.",
+  "job_id": "bd-pilot-001"
+}

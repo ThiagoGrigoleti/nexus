@@ -1,0 +1,33 @@
+{
+  "id": "nexusHealthLocal",
+  "name": "NEXUS | Saúde da API local",
+  "active": false,
+  "nodes": [
+    {
+      "id": "d97cb0d1-c88c-4965-89fc-0eb7abed3ceb",
+      "name": "A cada minuto",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "parameters": {"rule": {"interval": [{"field": "cronExpression", "expression": "0 * * * * *"}]}}
+    },
+    {
+      "id": "90974af6-0cd1-4318-a892-936b186e964c",
+      "name": "Consultar saúde do NEXUS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [260, 0],
+      "parameters": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8765/api/health",
+        "options": {"timeout": 5000, "redirect": {"redirect": {"followRedirects": false}}}
+      }
+    }
+  ],
+  "connections": {
+    "A cada minuto": {"main": [[{"node": "Consultar saúde do NEXUS", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1", "timezone": "America/Sao_Paulo", "executionTimeout": 15},
+  "pinData": {},
+  "tags": []
+}

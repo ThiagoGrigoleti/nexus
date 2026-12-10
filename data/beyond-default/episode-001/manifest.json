@@ -1,0 +1,978 @@
+{
+  "project_id": "beyond-default-episode-001",
+  "duration": 37,
+  "fps": 30,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "footer": "FIELD NOTES  /  NETWORKS",
+  "palette": {
+    "paper": "#e9e4d5",
+    "ink": "#1b2324",
+    "muted": "#515b55",
+    "accent": "#c8ff00"
+  },
+  "scenes": [
+    {
+      "start": 0,
+      "duration": 5.4,
+      "elements": [
+        {
+          "type": "text",
+          "position": [
+            90,
+            246
+          ],
+          "size": [
+            900,
+            30
+          ],
+          "text": "01  /  THE CLICK",
+          "animation": "rise",
+          "face": "mono",
+          "color": "muted"
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            331
+          ],
+          "size": [
+            902,
+            129
+          ],
+          "text": "Behind",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "highlight",
+          "position": [
+            88,
+            535
+          ],
+          "size": [
+            641,
+            43
+          ],
+          "color": "accent",
+          "animation": "reveal",
+          "delay": 0.4
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            450
+          ],
+          "size": [
+            902,
+            129
+          ],
+          "text": "the click.",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "sprite",
+          "position": [
+            105,
+            671
+          ],
+          "size": [
+            880,
+            633
+          ],
+          "asset": "browser",
+          "delay": 0.2,
+          "animation": "float",
+          "halftone": true
+        },
+        {
+          "type": "sprite",
+          "position": [
+            850,
+            1195
+          ],
+          "size": [
+            135,
+            160
+          ],
+          "asset": "cursor",
+          "delay": 0.65,
+          "animation": "travel",
+          "destination": [
+            738,
+            1130
+          ],
+          "travel_seconds": 0.8
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            1380
+          ],
+          "size": [
+            850,
+            36
+          ],
+          "text": "A BROWSER NAVIGATION",
+          "animation": "rise",
+          "face": "mono",
+          "delay": 1.35
+        }
+      ],
+      "camera": 0.038,
+      "transition": "cut"
+    },
+    {
+      "start": 5.4,
+      "duration": 6.4,
+      "elements": [
+        {
+          "type": "text",
+          "position": [
+            90,
+            246
+          ],
+          "size": [
+            900,
+            30
+          ],
+          "text": "02  /  FIND THE ADDRESS",
+          "animation": "rise",
+          "face": "mono",
+          "color": "muted"
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            331
+          ],
+          "size": [
+            902,
+            129
+          ],
+          "text": "Name to",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "highlight",
+          "position": [
+            86,
+            535
+          ],
+          "size": [
+            611,
+            43
+          ],
+          "color": "accent",
+          "animation": "reveal",
+          "delay": 0.4
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            450
+          ],
+          "size": [
+            902,
+            129
+          ],
+          "text": "address.",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "sprite",
+          "position": [
+            101,
+            695
+          ],
+          "size": [
+            432,
+            570
+          ],
+          "asset": "directory",
+          "delay": 0.2,
+          "animation": "rise",
+          "halftone": true
+        },
+        {
+          "type": "sprite",
+          "position": [
+            671,
+            859
+          ],
+          "size": [
+            310,
+            247
+          ],
+          "asset": "address",
+          "delay": 1.35,
+          "animation": "rise"
+        },
+        {
+          "type": "arrow",
+          "position": [
+            514,
+            986
+          ],
+          "size": [
+            155,
+            7
+          ],
+          "animation": "reveal",
+          "delay": 0.9
+        },
+        {
+          "type": "sprite",
+          "position": [
+            519,
+            921
+          ],
+          "size": [
+            45,
+            33
+          ],
+          "asset": "packet",
+          "delay": 1.18,
+          "animation": "travel",
+          "destination": [
+            640,
+            921
+          ],
+          "travel_seconds": 0.65
+        },
+        {
+          "type": "text",
+          "position": [
+            90,
+            1380
+          ],
+          "size": [
+            875,
+            36
+          ],
+          "text": "DNS LOOKUP · WHEN NEEDED",
+          "animation": "rise",
+          "face": "mono",
+          "delay": 1.5
+        }
+      ],
+      "camera": 0.051,
+      "transition": "wipe"
+    },
+    {
+      "start": 11.8,
+      "duration": 6,
+      "elements": [
+        {
+          "type": "text",
+          "position": [
+            90,
+            246
+          ],
+          "size": [
+            900,
+            30
+          ],
+          "text": "03  /  MAKE A CONNECTION",
+          "animation": "rise",
+          "face": "mono",
+          "color": "muted"
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            331
+          ],
+          "size": [
+            902,
+            129
+          ],
+          "text": "Open a",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "highlight",
+          "position": [
+            89,
+            535
+          ],
+          "size": [
+            640,
+            43
+          ],
+          "color": "accent",
+          "animation": "reveal",
+          "delay": 0.4
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            450
+          ],
+          "size": [
+            902,
+            129
+          ],
+          "text": "connection.",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "sprite",
+          "position": [
+            87,
+            845
+          ],
+          "size": [
+            252,
+            320
+          ],
+          "asset": "browser",
+          "delay": 0.2,
+          "animation": "rise",
+          "halftone": true
+        },
+        {
+          "type": "sprite",
+          "position": [
+            751,
+            749
+          ],
+          "size": [
+            234,
+            480
+          ],
+          "asset": "server",
+          "delay": 0.2,
+          "animation": "rise",
+          "halftone": true
+        },
+        {
+          "type": "arrow",
+          "position": [
+            336,
+            948
+          ],
+          "size": [
+            415,
+            7
+          ],
+          "animation": "reveal",
+          "delay": 0.65
+        },
+        {
+          "type": "sprite",
+          "position": [
+            475,
+            832
+          ],
+          "size": [
+            162,
+            234
+          ],
+          "asset": "lock",
+          "delay": 1.05,
+          "animation": "float"
+        },
+        {
+          "type": "text",
+          "position": [
+            87,
+            1382
+          ],
+          "size": [
+            884,
+            36
+          ],
+          "text": "HTTPS PROTECTS THE REQUEST",
+          "animation": "rise",
+          "face": "mono",
+          "delay": 1.4
+        }
+      ],
+      "camera": 0.037,
+      "transition": "wipe"
+    },
+    {
+      "start": 17.8,
+      "duration": 6.1,
+      "elements": [
+        {
+          "type": "text",
+          "position": [
+            90,
+            246
+          ],
+          "size": [
+            900,
+            30
+          ],
+          "text": "04  /  CROSS THE NETWORK",
+          "animation": "rise",
+          "face": "mono",
+          "color": "muted"
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            331
+          ],
+          "size": [
+            902,
+            129
+          ],
+          "text": "Packets",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "highlight",
+          "position": [
+            85,
+            530
+          ],
+          "size": [
+            697,
+            43
+          ],
+          "color": "accent",
+          "animation": "reveal",
+          "delay": 0.4
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            448
+          ],
+          "size": [
+            902,
+            129
+          ],
+          "text": "on the move.",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "sprite",
+          "position": [
+            89,
+            653
+          ],
+          "size": [
+            910,
+            686
+          ],
+          "asset": "network",
+          "delay": 0.2,
+          "animation": "static"
+        },
+        {
+          "type": "sprite",
+          "position": [
+            172,
+            1002
+          ],
+          "size": [
+            48,
+            32
+          ],
+          "asset": "packet",
+          "delay": 0.6,
+          "animation": "travel",
+          "destination": [
+            431,
+            760
+          ],
+          "travel_seconds": 1.25
+        },
+        {
+          "type": "sprite",
+          "position": [
+            428,
+            760
+          ],
+          "size": [
+            48,
+            32
+          ],
+          "asset": "packet",
+          "delay": 1.85,
+          "animation": "travel",
+          "destination": [
+            682,
+            959
+          ],
+          "travel_seconds": 1.15
+        },
+        {
+          "type": "sprite",
+          "position": [
+            679,
+            959
+          ],
+          "size": [
+            48,
+            32
+          ],
+          "asset": "packet",
+          "delay": 3,
+          "animation": "travel",
+          "destination": [
+            875,
+            785
+          ],
+          "travel_seconds": 1.1
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            1386
+          ],
+          "size": [
+            880,
+            36
+          ],
+          "text": "ROUTERS FORWARD DATA",
+          "animation": "rise",
+          "face": "mono",
+          "delay": 1.2
+        }
+      ],
+      "camera": 0.031,
+      "transition": "wipe"
+    },
+    {
+      "start": 23.9,
+      "duration": 5.7,
+      "elements": [
+        {
+          "type": "text",
+          "position": [
+            90,
+            246
+          ],
+          "size": [
+            900,
+            30
+          ],
+          "text": "05  /  RECEIVE THE RESPONSE",
+          "animation": "rise",
+          "face": "mono",
+          "color": "muted"
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            331
+          ],
+          "size": [
+            902,
+            129
+          ],
+          "text": "Back comes",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "highlight",
+          "position": [
+            87,
+            536
+          ],
+          "size": [
+            790,
+            43
+          ],
+          "color": "accent",
+          "animation": "reveal",
+          "delay": 0.4
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            448
+          ],
+          "size": [
+            902,
+            129
+          ],
+          "text": "the response.",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "sprite",
+          "position": [
+            108,
+            725
+          ],
+          "size": [
+            315,
+            498
+          ],
+          "asset": "server",
+          "delay": 0.2,
+          "animation": "rise",
+          "halftone": true
+        },
+        {
+          "type": "sprite",
+          "position": [
+            709,
+            719
+          ],
+          "size": [
+            267,
+            460
+          ],
+          "asset": "document",
+          "delay": 1.3,
+          "animation": "rise"
+        },
+        {
+          "type": "arrow",
+          "position": [
+            394,
+            944
+          ],
+          "size": [
+            299,
+            7
+          ],
+          "animation": "reveal",
+          "delay": 0.8
+        },
+        {
+          "type": "sprite",
+          "position": [
+            402,
+            896
+          ],
+          "size": [
+            53,
+            32
+          ],
+          "asset": "packet",
+          "delay": 1.1,
+          "animation": "travel",
+          "destination": [
+            654,
+            896
+          ],
+          "travel_seconds": 0.9
+        },
+        {
+          "type": "text",
+          "position": [
+            87,
+            1378
+          ],
+          "size": [
+            870,
+            36
+          ],
+          "text": "HTML CAN ARRIVE FIRST",
+          "animation": "rise",
+          "face": "mono",
+          "delay": 1.35
+        }
+      ],
+      "camera": 0.047,
+      "transition": "wipe"
+    },
+    {
+      "start": 29.6,
+      "duration": 7.4,
+      "elements": [
+        {
+          "type": "text",
+          "position": [
+            90,
+            246
+          ],
+          "size": [
+            900,
+            30
+          ],
+          "text": "06  /  BUILD THE PAGE",
+          "animation": "rise",
+          "face": "mono",
+          "color": "muted"
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            331
+          ],
+          "size": [
+            902,
+            129
+          ],
+          "text": "From code",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "highlight",
+          "position": [
+            89,
+            532
+          ],
+          "size": [
+            650,
+            43
+          ],
+          "color": "accent",
+          "animation": "reveal",
+          "delay": 0.4
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            448
+          ],
+          "size": [
+            902,
+            129
+          ],
+          "text": "to pixels.",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "sprite",
+          "position": [
+            261,
+            651
+          ],
+          "size": [
+            557,
+            720
+          ],
+          "asset": "pagebase",
+          "delay": 0.2,
+          "animation": "rise",
+          "halftone": true
+        },
+        {
+          "type": "sprite",
+          "position": [
+            334,
+            811
+          ],
+          "size": [
+            405,
+            236
+          ],
+          "asset": "pagehero",
+          "delay": 1.8,
+          "animation": "rise"
+        },
+        {
+          "type": "sprite",
+          "position": [
+            336,
+            1049
+          ],
+          "size": [
+            388,
+            184
+          ],
+          "asset": "pagelines",
+          "delay": 2.35,
+          "animation": "rise"
+        },
+        {
+          "type": "text",
+          "position": [
+            88,
+            1407
+          ],
+          "size": [
+            890,
+            36
+          ],
+          "text": "THE WEB, ONE CLICK AT A TIME",
+          "animation": "rise",
+          "face": "mono",
+          "delay": 4.3
+        }
+      ],
+      "camera": 0.039,
+      "transition": "wipe"
+    }
+  ],
+  "assets": {
+    "browser": {
+      "kind": "image",
+      "path": "assets/browser.png",
+      "rights": "Original procedural artwork"
+    },
+    "cursor": {
+      "kind": "image",
+      "path": "assets/cursor.png",
+      "rights": "Original procedural artwork"
+    },
+    "directory": {
+      "kind": "image",
+      "path": "assets/directory.png",
+      "rights": "Original procedural artwork"
+    },
+    "address": {
+      "kind": "image",
+      "path": "assets/address.png",
+      "rights": "Original procedural artwork"
+    },
+    "packet": {
+      "kind": "image",
+      "path": "assets/packet.png",
+      "rights": "Original procedural artwork"
+    },
+    "server": {
+      "kind": "image",
+      "path": "assets/server.png",
+      "rights": "Original procedural artwork"
+    },
+    "lock": {
+      "kind": "image",
+      "path": "assets/lock.png",
+      "rights": "Original procedural artwork"
+    },
+    "network": {
+      "kind": "image",
+      "path": "assets/network.png",
+      "rights": "Original procedural artwork"
+    },
+    "document": {
+      "kind": "image",
+      "path": "assets/document.png",
+      "rights": "Original procedural artwork"
+    },
+    "pagebase": {
+      "kind": "image",
+      "path": "assets/pagebase.png",
+      "rights": "Original procedural artwork"
+    },
+    "pagehero": {
+      "kind": "image",
+      "path": "assets/pagehero.png",
+      "rights": "Original procedural artwork"
+    },
+    "pagelines": {
+      "kind": "image",
+      "path": "assets/pagelines.png",
+      "rights": "Original procedural artwork"
+    }
+  },
+  "narration": [
+    {
+      "start": 0.36,
+      "text": "You click a link. A page appears. What happened in between?"
+    },
+    {
+      "start": 5.76,
+      "text": "Your browser needs an address. If it doesn't have one cached, a lookup called DNS finds it."
+    },
+    {
+      "start": 12.15,
+      "text": "The browser opens a connection or reuses one. With HTTPS, the request is encrypted."
+    },
+    {
+      "start": 18.12,
+      "text": "The request travels in packets. Routers pass them from network to network toward the server."
+    },
+    {
+      "start": 24.2,
+      "text": "The server sends a response. For a web page, that usually starts with HTML."
+    },
+    {
+      "start": 29.94,
+      "text": "The browser reads that code, fetches resources as needed, and draws the page you see."
+    }
+  ],
+  "audio": [
+    {
+      "at": 1.45,
+      "effect": "tick"
+    },
+    {
+      "at": 5.4,
+      "effect": "swipe"
+    },
+    {
+      "at": 6.95,
+      "effect": "tick"
+    },
+    {
+      "at": 11.8,
+      "effect": "swipe"
+    },
+    {
+      "at": 13.04,
+      "effect": "stamp"
+    },
+    {
+      "at": 17.8,
+      "effect": "swipe"
+    },
+    {
+      "at": 19.65,
+      "effect": "tick"
+    },
+    {
+      "at": 20.82,
+      "effect": "tick"
+    },
+    {
+      "at": 22,
+      "effect": "tick"
+    },
+    {
+      "at": 23.9,
+      "effect": "swipe"
+    },
+    {
+      "at": 25.92,
+      "effect": "stamp"
+    },
+    {
+      "at": 29.6,
+      "effect": "swipe"
+    },
+    {
+      "at": 31.45,
+      "effect": "tick"
+    },
+    {
+      "at": 31.99,
+      "effect": "stamp"
+    }
+  ],
+  "evidence_ids": [
+    "MDN-INTERNET",
+    "DNS-CACHE",
+    "HTTP-CONNECTION",
+    "PACKETS",
+    "MDN-RENDER"
+  ]
+}

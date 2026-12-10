@@ -1,0 +1,35 @@
+{
+  "product": "Squoosh",
+  "verified_facts": [
+    {
+      "evidence_id": "web",
+      "statement": "Squoosh is a web app for compressing images.",
+      "source_url": "https://github.com/GoogleChromeLabs/squoosh"
+    },
+    {
+      "evidence_id": "local",
+      "statement": "Compression happens right in your browser.",
+      "source_url": "https://github.com/GoogleChromeLabs/squoosh"
+    },
+    {
+      "evidence_id": "codecs",
+      "statement": "Try different image formats and codecs.",
+      "source_url": "https://github.com/GoogleChromeLabs/squoosh"
+    }
+  ],
+  "source_urls": [
+    "https://github.com/GoogleChromeLabs/squoosh"
+  ],
+  "measured_results": [],
+  "limitations": [
+    "No measured reduction, pricing audit, or platform availability audit."
+  ],
+  "allowed_ctas": [
+    "Try it at squoosh.app."
+  ],
+  "unverified_claims": [
+    "compression guarantee",
+    "available on the App Store",
+    "smaller without quality loss"
+  ]
+}

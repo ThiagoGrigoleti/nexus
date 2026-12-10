@@ -1,0 +1,18 @@
+{
+  "routes":{
+    "cheap":[
+      {"provider":"ollama","model":"qwen2.5:0.5b","context_tokens":12000,"max_output_tokens":500,
+       "input_micro_usd_per_million":0,"output_micro_usd_per_million":0,"timeout":40,
+       "endpoint_env":"NEXUS_PHASE3_OLLAMA_URL","cpu_only":true,"tool_calling":true},
+      {"provider":"mock","model":"editorial-fallback-v2","context_tokens":12000,"max_output_tokens":500,
+       "input_micro_usd_per_million":0,"output_micro_usd_per_million":0}
+    ],
+    "standard":[
+      {"provider":"mock","model":"editorial-fallback-v2","context_tokens":12000,"max_output_tokens":500,
+       "input_micro_usd_per_million":0,"output_micro_usd_per_million":0}
+    ]
+  },
+  "agent_monthly_limits":{"writer":7000000,"critic":4500000,"scout":500000},
+  "workflow_monthly_limits":{"creative_short":14500000},
+  "workflow_run_limits":{"creative_short":250000}
+}

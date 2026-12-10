@@ -1,0 +1,29 @@
+[
+  {
+    "id":"nasa-neat-magnix","provider":"nasa","catalog_id":"MagniX Time-lapse","title":"Ensaio no banco NEAT da NASA",
+    "terms":["motor","motores","híbrido","laboratório","bancada","NASA","núcleo"],
+    "kind":"video","origin":"https://images.nasa.gov/details/MagniX%20Time-lapse",
+    "author":"NASA Glenn / Jordan Cochran","license":"Uso editorial segundo NASA Media Usage Guidelines",
+    "rights_url":"https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "attribution":"NASA Glenn / Jordan Cochran","reviewed":true,
+    "caption":"NASA · BANCO NEAT, OUTRO ENSAIO",
+    "context":"Outro teste da área de propulsão eletrificada; ilustra infraestrutura de ensaio, não é o experimento HyTEC narrado.",
+    "cost_micro_usd":0,
+    "in_seconds":43
+  },
+  {
+    "id":"nasa-artemis-ii-volunteer-tracking-map","provider":"nasa","title":"Artemis II volunteer tracking",
+    "terms":["artemis","orion","volunteers","tracking","antenna"],
+    "kind":"image",
+    "origin":"https://www.nasa.gov/technology/space-comms/nasa-volunteers-tracked-artemis-ii-could-help-future-missions/",
+    "locator":"https://www.nasa.gov/wp-content/uploads/2026/12/article-map-graphic-10-26-v4-1.png?resize=1200,471",
+    "author":"NASA / Hannah Obremski","license":"NASA Media Usage Guidelines, editorial attribution",
+    "rights_url":"https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "attribution":"NASA/Hannah Obremski","reviewed":true,
+    "caption":"TRACKING MAP / NASA · H. OBREMSKI",
+    "context":"Mapa publicado pela NASA para apresentar o contexto do rastreamento voluntário da Artemis II.",
+    "sha256":"a28947bda5899ca7f92722e698bb6384cebc104dd6b9ad4535e7a0ff32016087",
+    "cost_micro_usd":0
+  }
+]
+

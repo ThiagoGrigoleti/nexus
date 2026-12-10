@@ -1,0 +1,11 @@
+00.36s  You click a link. A page appears. What happened in between?
+
+05.76s  Your browser needs an address. If it doesn't have one cached, a lookup called DNS finds it.
+
+12.15s  The browser opens a connection or reuses one. With HTTPS, the request is encrypted.
+
+18.12s  The request travels in packets. Routers pass them from network to network toward the server.
+
+24.20s  The server sends a response. For a web page, that usually starts with HTML.
+
+29.94s  The browser reads that code, fetches resources as needed, and draws the page you see.

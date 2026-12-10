@@ -1,0 +1,41 @@
+x-nexus: &nexus
+  image: nexus-local:0.1.0
+  build: .
+  restart: unless-stopped
+  init: true
+  volumes:
+    - nexus_data:/data
+  environment:
+    NEXUS_DATA: /data
+    NEXUS_MONTHLY_USD: ${NEXUS_MONTHLY_USD:-15}
+    NEXUS_WORKERS: "1"
+    NEXUS_PUBLIC_FEEDS: ${NEXUS_PUBLIC_FEEDS:-0}
+    NEXUS_PUBLISH_MODE: dry_run
+    NEXUS_REMOTE_MODELS: "0"
+    NEXUS_LOCAL_MODELS: "0"
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+services:
+  api:
+    <<: *nexus
+    command: [python, -m, uvicorn, nexus.api:create_api, --factory, --host, 0.0.0.0, --port, "8765", --no-access-log]
+    ports:
+      - "127.0.0.1:8765:8765"
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8765/api/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+  worker:
+    <<: *nexus
+    command: [python, -m, nexus, worker]
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  nexus_data:
+

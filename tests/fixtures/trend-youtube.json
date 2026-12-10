@@ -1,0 +1,16 @@
+{
+  "fixture": true,
+  "items": [
+    {
+      "url": "https://www.youtube.com/shorts/Example0001",
+      "channel_id": "fixture-channel",
+      "format": "short",
+      "published_at": "2026-12-01T12:00:00Z",
+      "observed_at": "2026-12-03T12:00:00Z",
+      "views": 42,
+      "source_url": "https://www.youtube.com/",
+      "quality": "native",
+      "limitations": "Synthetic fixture; URL and metrics are not collected from YouTube."
+    }
+  ]
+}

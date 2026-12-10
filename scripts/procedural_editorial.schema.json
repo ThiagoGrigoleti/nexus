@@ -1,0 +1,392 @@
+{
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "image",
+            "footage"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "rights": {
+          "title": "Rights",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "path",
+        "rights"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "Cue": {
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "maximum": 60,
+          "minimum": 0,
+          "title": "At",
+          "type": "number"
+        },
+        "effect": {
+          "enum": [
+            "tick",
+            "swipe",
+            "stamp"
+          ],
+          "title": "Effect",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at",
+        "effect"
+      ],
+      "title": "Cue",
+      "type": "object"
+    },
+    "Element": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "text",
+            "highlight",
+            "arrow",
+            "sprite",
+            "footage"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "position": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Position",
+          "type": "array"
+        },
+        "size": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 2048,
+              "type": "integer"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 2048,
+              "type": "integer"
+            }
+          ],
+          "title": "Size",
+          "type": "array"
+        },
+        "animation": {
+          "default": "static",
+          "enum": [
+            "static",
+            "rise",
+            "reveal",
+            "float",
+            "travel"
+          ],
+          "title": "Animation",
+          "type": "string"
+        },
+        "destination": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Destination"
+        },
+        "travel_seconds": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 60,
+          "title": "Travel Seconds",
+          "type": "number"
+        },
+        "delay": {
+          "default": 0,
+          "maximum": 60,
+          "minimum": 0,
+          "title": "Delay",
+          "type": "number"
+        },
+        "asset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset"
+        },
+        "text": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Text",
+          "type": "string"
+        },
+        "color": {
+          "default": "ink",
+          "enum": [
+            "ink",
+            "muted",
+            "accent",
+            "paper"
+          ],
+          "title": "Color",
+          "type": "string"
+        },
+        "face": {
+          "default": "sans",
+          "enum": [
+            "serif",
+            "sans",
+            "mono"
+          ],
+          "title": "Face",
+          "type": "string"
+        },
+        "halftone": {
+          "default": false,
+          "title": "Halftone",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "position",
+        "size"
+      ],
+      "title": "Element",
+      "type": "object"
+    },
+    "Narration": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "maximum": 60,
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "text": {
+          "maxLength": 260,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "text"
+      ],
+      "title": "Narration",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "maximum": 60,
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "duration": {
+          "exclusiveMinimum": 0,
+          "maximum": 60,
+          "title": "Duration",
+          "type": "number"
+        },
+        "elements": {
+          "items": {
+            "$ref": "#/$defs/Element"
+          },
+          "maxItems": 24,
+          "minItems": 1,
+          "title": "Elements",
+          "type": "array"
+        },
+        "camera": {
+          "default": 0,
+          "maximum": 0.1,
+          "minimum": 0,
+          "title": "Camera",
+          "type": "number"
+        },
+        "transition": {
+          "default": "cut",
+          "enum": [
+            "cut",
+            "wipe"
+          ],
+          "title": "Transition",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "duration",
+        "elements"
+      ],
+      "title": "Scene",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "pattern": "^[a-z0-9-]{1,64}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "duration": {
+      "exclusiveMinimum": 0,
+      "maximum": 60,
+      "title": "Duration",
+      "type": "integer"
+    },
+    "fps": {
+      "enum": [
+        24,
+        30
+      ],
+      "title": "Fps",
+      "type": "integer"
+    },
+    "resolution": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "const": 1080,
+          "type": "integer"
+        },
+        {
+          "const": 1920,
+          "type": "integer"
+        }
+      ],
+      "title": "Resolution",
+      "type": "array"
+    },
+    "palette": {
+      "additionalProperties": {
+        "pattern": "^#[0-9a-fA-F]{6}$",
+        "type": "string"
+      },
+      "propertyNames": {
+        "enum": [
+          "paper",
+          "ink",
+          "muted",
+          "accent"
+        ]
+      },
+      "title": "Palette",
+      "type": "object"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Scenes",
+      "type": "array"
+    },
+    "assets": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Asset"
+      },
+      "maxProperties": 12,
+      "title": "Assets",
+      "type": "object"
+    },
+    "narration": {
+      "items": {
+        "$ref": "#/$defs/Narration"
+      },
+      "maxItems": 15,
+      "title": "Narration",
+      "type": "array"
+    },
+    "audio": {
+      "items": {
+        "$ref": "#/$defs/Cue"
+      },
+      "maxItems": 40,
+      "title": "Audio",
+      "type": "array"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "footer": {
+      "default": "FIELD NOTES  /  IMAGE WORKFLOW",
+      "maxLength": 60,
+      "title": "Footer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id",
+    "duration",
+    "fps",
+    "resolution",
+    "palette",
+    "scenes",
+    "assets",
+    "narration",
+    "audio",
+    "evidence_ids"
+  ],
+  "title": "Manifest",
+  "type": "object"
+}

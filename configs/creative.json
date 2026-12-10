@@ -1,0 +1,13 @@
+{
+  "version": "creative-1",
+  "presets": {
+    "economy": {"providers": ["nasa", "wikimedia", "pexels", "local", "procedural"], "premium": false, "local_generation": false},
+    "balanced": {"providers": ["nasa", "wikimedia", "pexels", "local", "comfyui", "procedural", "higgsfield"], "premium": true, "local_generation": true},
+    "cinematic": {"providers": ["nasa", "wikimedia", "pexels", "local", "comfyui", "higgsfield", "procedural"], "premium": true, "local_generation": true}
+  },
+  "styles": {
+    "tech-science": {"version":"orbit-3","composition":"Janela de observação e diagrama de processo","lighting":"Fotografia preservada; gráficos de alto contraste","lens":"aproximação lenta, centro deslocado","rhythm":"pergunta, observação, consequência","sound":"voz em primeiro plano; sinais discretos nos cortes","voice":{"engine":"system","voice":"auto","rate":0,"pause_ms":180}},
+    "history-philosophy": {"version":"archive-3","composition":"Documento acompanhado de linha do tempo","lighting":"Papel quente e contraste limpo","lens":"revelação vertical, sem simular câmera de época","rhythm":"data, registro, interpretação","sound":"voz em primeiro plano; pausas entre datas","voice":{"engine":"system","voice":"auto","rate":-1,"pause_ms":260}}
+  }
+}
+

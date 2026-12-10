@@ -1,0 +1,22 @@
+{
+  "routes": {
+    "cheap":[{"provider":"openrouter","model":"google/gemini-3.1-flash-lite","context_tokens":24000,"max_output_tokens":3200,"input_micro_usd_per_million":250000,"output_micro_usd_per_million":1500000,"timeout":45}],
+    "standard":[{"provider":"openrouter","model":"google/gemini-3.1-flash-lite","context_tokens":24000,"max_output_tokens":3200,"input_micro_usd_per_million":250000,"output_micro_usd_per_million":1500000,"timeout":45}]
+  },
+  "roles": {
+    "director":[{"provider":"openrouter","model":"mistralai/mistral-small-2603","context_tokens":24000,"max_output_tokens":1400,"input_micro_usd_per_million":150000,"output_micro_usd_per_million":600000,"timeout":40}],
+    "scout":[{"provider":"openrouter","model":"mistralai/mistral-small-2603","context_tokens":24000,"max_output_tokens":1600,"input_micro_usd_per_million":150000,"output_micro_usd_per_million":600000,"timeout":40}],
+    "writer":[
+      {"provider":"openrouter","model":"google/gemini-3.1-flash-lite","context_tokens":24000,"max_output_tokens":3200,"input_micro_usd_per_million":250000,"output_micro_usd_per_million":1500000,"timeout":45},
+      {"provider":"openrouter","model":"openai/gpt-4.1-mini","context_tokens":24000,"max_output_tokens":2100,"input_micro_usd_per_million":400000,"output_micro_usd_per_million":1600000,"timeout":40}
+    ],
+    "creative_director":[{"provider":"openrouter","model":"google/gemini-3.1-flash-lite","context_tokens":24000,"max_output_tokens":3200,"input_micro_usd_per_million":250000,"output_micro_usd_per_million":1500000,"timeout":45}],
+    "producer":[{"provider":"openrouter","model":"mistralai/mistral-small-2603","context_tokens":24000,"max_output_tokens":1800,"input_micro_usd_per_million":150000,"output_micro_usd_per_million":600000,"timeout":40}],
+    "critic":[{"provider":"openrouter","model":"openai/gpt-4.1-mini","context_tokens":24000,"max_output_tokens":1500,"input_micro_usd_per_million":400000,"output_micro_usd_per_million":1600000,"timeout":40}],
+    "visual_critic":[{"provider":"openrouter","model":"google/gemini-3.1-flash-lite","context_tokens":24000,"max_output_tokens":2800,"input_micro_usd_per_million":250000,"output_micro_usd_per_million":1500000,"timeout":45,"vision":true,"image_micro_usd":1000}]
+  },
+  "workflow_daily_limits":{"autonomous_short":120000},
+  "workflow_monthly_limits":{"autonomous_short":975000},
+  "workflow_run_limits":{"autonomous_short":65000}
+}
+

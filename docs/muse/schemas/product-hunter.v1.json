@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Metric": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "classification": {
+          "enum": [
+            "official",
+            "estimate",
+            "unverified",
+            "fixture"
+          ],
+          "title": "Classification",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "classification",
+        "source"
+      ],
+      "title": "Metric",
+      "type": "object"
+    },
+    "Opportunity": {
+      "additionalProperties": false,
+      "properties": {
+        "product": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Product",
+          "type": "string"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Metric"
+          },
+          "title": "Metrics",
+          "type": "object"
+        }
+      },
+      "required": [
+        "product",
+        "metrics"
+      ],
+      "title": "Opportunity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "opportunities": {
+      "items": {
+        "$ref": "#/$defs/Opportunity"
+      },
+      "maxItems": 200,
+      "title": "Opportunities",
+      "type": "array"
+    }
+  },
+  "required": [
+    "opportunities"
+  ],
+  "title": "Hunt",
+  "type": "object"
+}

@@ -1,0 +1,118 @@
+{
+  "id": "nexusMusePollLocal",
+  "name": "NEXUS | Polling Muse local",
+  "active": false,
+  "nodes": [
+    {
+      "id": "dde26e72-1689-4aab-9fa5-e975013e5a51",
+      "name": "Executar manualmente",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 180],
+      "parameters": {}
+    },
+    {
+      "id": "4df1b313-540e-4ee9-a555-6bdbf3398e10",
+      "name": "A cada 12 horas",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 0,12 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "8b8c5932-7337-444c-9976-f7c85a38aae7",
+      "name": "Consultar diagnóstico",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        -100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/api/muse/jobs/bd-exchange-diag-001/poll",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 60000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "0710d514-ce05-4846-a7fa-e3cf62a29d34",
+      "name": "Consultar piloto",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/api/muse/jobs/bd-pilot-001/poll",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 60000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Executar manualmente": {
+      "main": [[
+        {"node": "Consultar diagnóstico", "type": "main", "index": 0},
+        {"node": "Consultar piloto", "type": "main", "index": 0}
+      ]]
+    },
+    "A cada 12 horas": {
+      "main": [
+        [
+          {
+            "node": "Consultar diagnóstico",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Consultar piloto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "executionTimeout": 140,
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  },
+  "pinData": {},
+  "tags": []
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "LicenseEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "evidence": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sha256",
+        "evidence"
+      ],
+      "title": "LicenseEvidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Actor",
+      "type": "string"
+    },
+    "licenses": {
+      "items": {
+        "$ref": "#/$defs/LicenseEvidence"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Licenses",
+      "type": "array"
+    },
+    "product_fidelity": {
+      "const": true,
+      "title": "Product Fidelity",
+      "type": "boolean"
+    },
+    "no_fake_testimonials": {
+      "const": true,
+      "title": "No Fake Testimonials",
+      "type": "boolean"
+    },
+    "no_misleading_demonstrations": {
+      "const": true,
+      "title": "No Misleading Demonstrations",
+      "type": "boolean"
+    },
+    "advertising_allowed": {
+      "const": true,
+      "title": "Advertising Allowed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "actor",
+    "licenses",
+    "product_fidelity",
+    "no_fake_testimonials",
+    "no_misleading_demonstrations",
+    "advertising_allowed"
+  ],
+  "title": "Review",
+  "type": "object"
+}

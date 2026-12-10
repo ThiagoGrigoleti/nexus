@@ -1,0 +1,9 @@
+{
+  "status": "failed",
+  "schema_version": "1.0",
+  "notes": "Template only. Supply actual blockers or replace with a completed result and actual media.",
+  "operation_id": "creative_asset_collection",
+  "artifacts": [],
+  "campaign_id": "windows-shortcuts",
+  "job_id": "bd-pilot-001"
+}

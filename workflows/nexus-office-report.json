@@ -1,0 +1,52 @@
+{
+  "id": "nexusOfficeLocal",
+  "name": "NEXUS | Executive Report local",
+  "active": false,
+  "nodes": [
+    {
+      "id": "c2645dc0-519e-404c-b142-b42d9676ea77",
+      "name": "Receber consulta ao relatório",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "3fe8400e-ce12-40af-8959-d51041a85544",
+      "position": [0, 0],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "nexus-office-report",
+        "responseMode": "responseNode",
+        "options": {"allowedOrigins": "http://127.0.0.1:5678"}
+      }
+    },
+    {
+      "id": "c3f9eaaf-ee22-4607-91ad-77d6493098e4",
+      "name": "Consultar relatório do NEXUS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [260, 0],
+      "parameters": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8765/api/office/report",
+        "options": {"timeout": 5000, "redirect": {"redirect": {"followRedirects": false}}}
+      }
+    },
+    {
+      "id": "a956dda9-c896-42ef-a077-155fa9bc46c0",
+      "name": "Retornar relatório",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [520, 0],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {"responseHeaders": {"entries": [{"name": "Cache-Control", "value": "no-store"}]}}
+      }
+    }
+  ],
+  "connections": {
+    "Receber consulta ao relatório": {"main": [[{"node": "Consultar relatório do NEXUS", "type": "main", "index": 0}]]},
+    "Consultar relatório do NEXUS": {"main": [[{"node": "Retornar relatório", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1", "timezone": "America/Sao_Paulo", "executionTimeout": 15, "saveDataSuccessExecution": "none", "saveDataErrorExecution": "none"},
+  "pinData": {},
+  "tags": []
+}

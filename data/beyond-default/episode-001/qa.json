@@ -1,0 +1,40 @@
+{
+  "status": "PASS_TECHNICAL_AND_VISUAL",
+  "duration_seconds": 37,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 1110,
+  "streams": {
+    "video": "H.264",
+    "audio": "AAC"
+  },
+  "full_decode": "passed",
+  "audio": {
+    "integrated_lufs": -19.8,
+    "true_peak_dbfs": -3.9,
+    "final_mix_whisper_token_similarity": 0.942,
+    "first_recognized_speech_seconds": 0.0,
+    "last_recognized_speech_seconds": 35.62,
+    "human_listening": "not performed"
+  },
+  "captions": {
+    "whisper": 9,
+    "proportional_from_piper": 10
+  },
+  "visual_review": "Twelve pre-render frames inspected. Cursor repositioned onto the illustrated open link button; contact sheet regenerated.",
+  "sync": "Visual motion and effects scheduled from one manifest; captions checked against 37s timeline and ASR run on the final mix.",
+  "render_seconds": 98.7186376,
+  "publication_authorized": false,
+  "sha256": {
+    "final.mp4": "009d3ecbeda1e4b655b22fe1cba6bcdb0e59224772289f666ef39f060e1f8f2b",
+    "contact-sheet.png": "6079b37ff98bd3e64a963056689d112df6aa0ed962041e94875af611d3aac719",
+    "thumbnail.png": "b7bb463c6d89ecce38b8db23156f0622c3223dd00cef1f58875f26009ac62b34",
+    "script.txt": "00e345714765bb19e599986de12d75872f5f8c787de61b312888beae7984e525",
+    "caption.txt": "5ab9642415a00bec5f80e71fb508fc52fa8ff15fa6982f7fc4685bcd22e7dcb7",
+    "sources.json": "7edbb42dcbf019cd4f0dc88d7cf0d50678dc9286fe40eb9a4652eaa2bef71f7a",
+    "rights.json": "2b7e7a9b5f25effa4c1fdbd7fc5f8c69d82b1c0199e9f86fd2ef22e5771d1be5"
+  }
+}

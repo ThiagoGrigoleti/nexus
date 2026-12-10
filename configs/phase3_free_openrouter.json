@@ -1,0 +1,22 @@
+{
+  "routes":{
+    "cheap":[
+      {"provider":"openrouter","model":"liquid/lfm-3-1.7b:free","context_tokens":16000,"max_output_tokens":1200,
+       "input_micro_usd_per_million":0,"output_micro_usd_per_million":0,"timeout":35,"tool_calling":true,"require_tool":true},
+      {"provider":"openrouter","model":"openrouter/free","context_tokens":16000,"max_output_tokens":1650,
+       "input_micro_usd_per_million":0,"output_micro_usd_per_million":0,"timeout":40,"tool_calling":true,"require_tool":true},
+      {"provider":"mock","model":"free-route-unavailable","context_tokens":16000,"max_output_tokens":500,
+       "input_micro_usd_per_million":0,"output_micro_usd_per_million":0}
+    ]
+  },
+  "roles":{
+    "writer":[
+      {"provider":"openrouter","model":"nvidia/nemotron-3.5-super-vl:free","context_tokens":16000,"max_output_tokens":2400,
+       "input_micro_usd_per_million":0,"output_micro_usd_per_million":0,"timeout":40},
+      {"provider":"mock","model":"free-route-unavailable","context_tokens":16000,"max_output_tokens":500,
+       "input_micro_usd_per_million":0,"output_micro_usd_per_million":0}
+    ]
+  },
+  "workflow_run_limits":{"creative_probe":0},
+  "workflow_monthly_limits":{"creative_probe":0}
+}

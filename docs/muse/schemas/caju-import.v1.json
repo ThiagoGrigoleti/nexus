@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CajuMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "assistant": {
+          "const": "Caju",
+          "title": "Assistant",
+          "type": "string"
+        },
+        "project": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Project",
+          "type": "string"
+        },
+        "created_at": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Created At",
+          "type": "string"
+        },
+        "language": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Language",
+          "type": "string"
+        },
+        "owner": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Owner",
+          "type": "string"
+        },
+        "status": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Status",
+          "type": "string"
+        },
+        "timezone": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Timezone",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "assistant",
+        "project",
+        "created_at",
+        "language",
+        "owner",
+        "status",
+        "timezone"
+      ],
+      "title": "CajuMetadata",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "nexus_import": {
+      "$ref": "#/$defs/CajuMetadata"
+    },
+    "oportunidades": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "maxItems": 200,
+      "title": "Oportunidades",
+      "type": "array"
+    },
+    "fontes": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "maxItems": 200,
+      "title": "Fontes",
+      "type": "array"
+    },
+    "conceitos": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "maxItems": 100,
+      "title": "Conceitos",
+      "type": "array"
+    },
+    "metodologia": {
+      "additionalProperties": true,
+      "title": "Metodologia",
+      "type": "object"
+    },
+    "melhor_oportunidade_detalhe": {
+      "additionalProperties": true,
+      "title": "Melhor Oportunidade Detalhe",
+      "type": "object"
+    },
+    "demo_gerada_nesta_entrega": {
+      "additionalProperties": true,
+      "title": "Demo Gerada Nesta Entrega",
+      "type": "object"
+    },
+    "ferramentas_verificadas_disponiveis": {
+      "additionalProperties": true,
+      "title": "Ferramentas Verificadas Disponiveis",
+      "type": "object"
+    },
+    "verificacao_conta": {
+      "additionalProperties": true,
+      "title": "Verificacao Conta",
+      "type": "object"
+    },
+    "conformidade": {
+      "additionalProperties": true,
+      "title": "Conformidade",
+      "type": "object"
+    }
+  },
+  "required": [
+    "nexus_import",
+    "oportunidades",
+    "fontes",
+    "conceitos"
+  ],
+  "title": "CajuImport",
+  "type": "object"
+}

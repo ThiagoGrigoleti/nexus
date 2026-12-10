@@ -1,0 +1,594 @@
+{
+  "project_id": "image-compression-concept",
+  "duration": 30,
+  "fps": 24,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "palette": {
+    "paper": "#eee8d6",
+    "ink": "#202521",
+    "muted": "#616458",
+    "accent": "#d7e63d"
+  },
+  "scenes": [
+    {
+      "start": 0,
+      "duration": 6.4,
+      "transition": "cut",
+      "camera": 0.032,
+      "elements": [
+        {
+          "type": "text",
+          "position": [
+            88,
+            244
+          ],
+          "size": [
+            900,
+            27
+          ],
+          "text": "THE QUESTION",
+          "animation": "rise",
+          "face": "mono",
+          "color": "muted"
+        },
+        {
+          "type": "text",
+          "position": [
+            86,
+            328
+          ],
+          "size": [
+            906,
+            126
+          ],
+          "text": "How does a huge",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "highlight",
+          "position": [
+            90,
+            520
+          ],
+          "size": [
+            600,
+            44
+          ],
+          "color": "accent",
+          "animation": "reveal",
+          "delay": 0.45
+        },
+        {
+          "type": "text",
+          "position": [
+            86,
+            438
+          ],
+          "size": [
+            906,
+            126
+          ],
+          "text": "image shrink?",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "sprite",
+          "position": [
+            256,
+            671
+          ],
+          "size": [
+            570,
+            750
+          ],
+          "asset": "file",
+          "halftone": true,
+          "animation": "float",
+          "delay": 0.2
+        },
+        {
+          "type": "text",
+          "position": [
+            90,
+            1380
+          ],
+          "size": [
+            910,
+            42
+          ],
+          "text": "A format changes how pixels are stored.",
+          "animation": "rise",
+          "delay": 2.1
+        }
+      ]
+    },
+    {
+      "start": 6.4,
+      "duration": 7.8,
+      "transition": "wipe",
+      "camera": 0.019,
+      "elements": [
+        {
+          "type": "text",
+          "position": [
+            88,
+            244
+          ],
+          "size": [
+            900,
+            27
+          ],
+          "text": "THE IDEA",
+          "animation": "rise",
+          "face": "mono",
+          "color": "muted"
+        },
+        {
+          "type": "text",
+          "position": [
+            86,
+            328
+          ],
+          "size": [
+            906,
+            126
+          ],
+          "text": "Spot a pattern.",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "sprite",
+          "position": [
+            108,
+            707
+          ],
+          "size": [
+            410,
+            408
+          ],
+          "asset": "tiles",
+          "halftone": false,
+          "animation": "float",
+          "delay": 0.3
+        },
+        {
+          "type": "arrow",
+          "position": [
+            532,
+            897
+          ],
+          "size": [
+            104,
+            6
+          ],
+          "animation": "reveal",
+          "delay": 0.85
+        },
+        {
+          "type": "sprite",
+          "position": [
+            669,
+            791
+          ],
+          "size": [
+            298,
+            255
+          ],
+          "asset": "token",
+          "halftone": false,
+          "animation": "float",
+          "delay": 1.05
+        },
+        {
+          "type": "text",
+          "position": [
+            90,
+            635
+          ],
+          "size": [
+            910,
+            42
+          ],
+          "text": "Repeated tiles",
+          "animation": "rise",
+          "delay": 0.16
+        },
+        {
+          "type": "text",
+          "position": [
+            647,
+            1095
+          ],
+          "size": [
+            330,
+            32
+          ],
+          "text": "One shorthand",
+          "animation": "rise",
+          "delay": 1.1
+        },
+        {
+          "type": "text",
+          "position": [
+            90,
+            1290
+          ],
+          "size": [
+            910,
+            42
+          ],
+          "text": "Simplified example",
+          "animation": "rise",
+          "delay": 1.2
+        },
+        {
+          "type": "highlight",
+          "position": [
+            90,
+            1343
+          ],
+          "size": [
+            355,
+            21
+          ],
+          "color": "accent",
+          "animation": "reveal",
+          "delay": 1.3
+        }
+      ]
+    },
+    {
+      "start": 14.2,
+      "duration": 8.2,
+      "transition": "wipe",
+      "camera": 0.026,
+      "elements": [
+        {
+          "type": "text",
+          "position": [
+            88,
+            244
+          ],
+          "size": [
+            900,
+            27
+          ],
+          "text": "THE TRADE-OFF",
+          "animation": "rise",
+          "face": "mono",
+          "color": "muted"
+        },
+        {
+          "type": "text",
+          "position": [
+            86,
+            328
+          ],
+          "size": [
+            906,
+            126
+          ],
+          "text": "What do",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "highlight",
+          "position": [
+            90,
+            521
+          ],
+          "size": [
+            605,
+            40
+          ],
+          "color": "accent",
+          "animation": "reveal",
+          "delay": 0.52
+        },
+        {
+          "type": "text",
+          "position": [
+            86,
+            441
+          ],
+          "size": [
+            906,
+            126
+          ],
+          "text": "you keep?",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "sprite",
+          "position": [
+            98,
+            708
+          ],
+          "size": [
+            418,
+            470
+          ],
+          "asset": "fine",
+          "halftone": false,
+          "animation": "float",
+          "delay": 0.2
+        },
+        {
+          "type": "sprite",
+          "position": [
+            557,
+            708
+          ],
+          "size": [
+            418,
+            470
+          ],
+          "asset": "coarse",
+          "halftone": false,
+          "animation": "float",
+          "delay": 0.6
+        },
+        {
+          "type": "text",
+          "position": [
+            103,
+            1162
+          ],
+          "size": [
+            410,
+            38
+          ],
+          "text": "Keep the detail",
+          "animation": "rise",
+          "delay": 0.35
+        },
+        {
+          "type": "text",
+          "position": [
+            560,
+            1162
+          ],
+          "size": [
+            410,
+            38
+          ],
+          "text": "Trade some detail",
+          "animation": "rise",
+          "delay": 0.75
+        },
+        {
+          "type": "text",
+          "position": [
+            90,
+            1355
+          ],
+          "size": [
+            910,
+            42
+          ],
+          "text": "Illustration of detail, not encoder output",
+          "animation": "rise",
+          "delay": 1
+        }
+      ]
+    },
+    {
+      "start": 22.4,
+      "duration": 7.6,
+      "transition": "wipe",
+      "camera": 0.019,
+      "elements": [
+        {
+          "type": "text",
+          "position": [
+            88,
+            244
+          ],
+          "size": [
+            900,
+            27
+          ],
+          "text": "TRY IT",
+          "animation": "rise",
+          "face": "mono",
+          "color": "muted"
+        },
+        {
+          "type": "text",
+          "position": [
+            86,
+            328
+          ],
+          "size": [
+            906,
+            126
+          ],
+          "text": "Pick a codec.",
+          "animation": "rise",
+          "face": "serif"
+        },
+        {
+          "type": "sprite",
+          "position": [
+            110,
+            690
+          ],
+          "size": [
+            340,
+            530
+          ],
+          "asset": "file",
+          "halftone": true,
+          "animation": "float",
+          "delay": 0.3
+        },
+        {
+          "type": "arrow",
+          "position": [
+            467,
+            908
+          ],
+          "size": [
+            165,
+            6
+          ],
+          "animation": "reveal",
+          "delay": 0.65
+        },
+        {
+          "type": "sprite",
+          "position": [
+            664,
+            747
+          ],
+          "size": [
+            297,
+            320
+          ],
+          "asset": "scene",
+          "halftone": false,
+          "animation": "float",
+          "delay": 0.8
+        },
+        {
+          "type": "highlight",
+          "position": [
+            90,
+            1291
+          ],
+          "size": [
+            400,
+            41
+          ],
+          "color": "accent",
+          "animation": "reveal",
+          "delay": 1
+        },
+        {
+          "type": "text",
+          "position": [
+            90,
+            1271
+          ],
+          "size": [
+            910,
+            42
+          ],
+          "text": "squoosh.app",
+          "animation": "rise",
+          "delay": 1.2
+        },
+        {
+          "type": "text",
+          "position": [
+            90,
+            1374
+          ],
+          "size": [
+            910,
+            42
+          ],
+          "text": "Use a copy of your image.",
+          "animation": "rise",
+          "delay": 1.7
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "file": {
+      "kind": "image",
+      "path": "assets/file.png",
+      "rights": "Original procedural artwork for this pilot"
+    },
+    "tiles": {
+      "kind": "image",
+      "path": "assets/tiles.png",
+      "rights": "Original procedural artwork for this pilot"
+    },
+    "token": {
+      "kind": "image",
+      "path": "assets/token.png",
+      "rights": "Original procedural artwork for this pilot"
+    },
+    "fine": {
+      "kind": "image",
+      "path": "assets/fine.png",
+      "rights": "Original procedural artwork for this pilot"
+    },
+    "coarse": {
+      "kind": "image",
+      "path": "assets/coarse.png",
+      "rights": "Original procedural artwork for this pilot"
+    },
+    "scene": {
+      "kind": "image",
+      "path": "assets/scene.png",
+      "rights": "Original procedural artwork for this pilot"
+    }
+  },
+  "narration": [
+    {
+      "start": 0.55,
+      "text": "How does a huge image become a tiny file?"
+    },
+    {
+      "start": 3.12,
+      "text": "Big images can be awkward to share."
+    },
+    {
+      "start": 6.95,
+      "text": "Imagine a row of repeating tiles. A shorthand can describe the pattern in less space."
+    },
+    {
+      "start": 14.76,
+      "text": "Lossless compression keeps the original image data. Lossy compression can discard some detail to make the file smaller."
+    },
+    {
+      "start": 22.95,
+      "text": "Try Squoosh in your browser. Open a copy of your image and compare the preview before you export."
+    }
+  ],
+  "audio": [
+    {
+      "at": 0.45,
+      "effect": "stamp"
+    },
+    {
+      "at": 6.4,
+      "effect": "swipe"
+    },
+    {
+      "at": 7.46,
+      "effect": "tick"
+    },
+    {
+      "at": 14.2,
+      "effect": "swipe"
+    },
+    {
+      "at": 14.95,
+      "effect": "stamp"
+    },
+    {
+      "at": 22.4,
+      "effect": "swipe"
+    },
+    {
+      "at": 23.4,
+      "effect": "tick"
+    }
+  ],
+  "evidence_ids": [
+    "MDN-FORMATS",
+    "SQUOOSH-README"
+  ]
+}

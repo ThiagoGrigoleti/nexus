@@ -1,0 +1,23 @@
+{
+  "routes": {
+    "cheap": [{"provider":"mock","model":"editorial-fallback-v2","context_tokens":24000,"max_output_tokens":900,"input_micro_usd_per_million":0,"output_micro_usd_per_million":0}],
+    "standard": [{"provider":"mock","model":"editorial-fallback-v2","context_tokens":24000,"max_output_tokens":900,"input_micro_usd_per_million":0,"output_micro_usd_per_million":0}],
+    "premium": [{"provider":"mock","model":"editorial-fallback-v2","context_tokens":24000,"max_output_tokens":900,"input_micro_usd_per_million":0,"output_micro_usd_per_million":0}]
+  },
+  "roles": {
+    "writer": [
+      {"provider":"ollama","model":"huihui_ai/qwen3.5-abliterated:4B","context_tokens":10000,"max_output_tokens":1000,"input_micro_usd_per_million":0,"output_micro_usd_per_million":0,"timeout":55},
+      {"provider":"openrouter","model":"google/gemini-3.1-flash-lite","context_tokens":24000,"max_output_tokens":1100,"input_micro_usd_per_million":250000,"output_micro_usd_per_million":1500000,"timeout":30},
+      {"provider":"mock","model":"editorial-fallback-v2","context_tokens":24000,"max_output_tokens":900,"input_micro_usd_per_million":0,"output_micro_usd_per_million":0}
+    ],
+    "critic": [
+      {"provider":"ollama","model":"huihui_ai/qwen3.5-abliterated:4B","context_tokens":10000,"max_output_tokens":400,"input_micro_usd_per_million":0,"output_micro_usd_per_million":0,"timeout":35},
+      {"provider":"openrouter","model":"openai/gpt-4.1-mini","context_tokens":24000,"max_output_tokens":550,"input_micro_usd_per_million":400000,"output_micro_usd_per_million":1600000,"timeout":25},
+      {"provider":"mock","model":"editorial-fallback-v2","context_tokens":24000,"max_output_tokens":500,"input_micro_usd_per_million":0,"output_micro_usd_per_million":0}
+    ]
+  },
+  "agent_monthly_limits": {"director":1000000,"scout":500000,"writer":7000000,"producer":1500000,"critic":4500000,"engineer":500000},
+  "workflow_monthly_limits": {"intelligent_short":14500000,"creative_short":14500000,"creative_probe":250000,"short":450000,"diagnose":50000},
+  "workflow_run_limits": {"intelligent_short":250000,"creative_short":250000,"creative_probe":25000,"short":125000,"diagnose":10000}
+}
+

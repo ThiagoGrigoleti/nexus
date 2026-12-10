@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 100,
+          "minLength": 3,
+          "title": "Text",
+          "type": "string"
+        },
+        "source": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "excerpt": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "classification": {
+          "const": "official",
+          "title": "Classification",
+          "type": "string"
+        },
+        "verified_by": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Verified By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "source",
+        "excerpt",
+        "classification",
+        "verified_by"
+      ],
+      "title": "Claim",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "job_id": {
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "product_name": {
+      "maxLength": 75,
+      "minLength": 3,
+      "pattern": "\\S",
+      "title": "Product Name",
+      "type": "string"
+    },
+    "product_image": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Product Image",
+      "type": "string"
+    },
+    "soundtrack": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Soundtrack",
+      "type": "string"
+    },
+    "clips": {
+      "items": {
+        "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 6,
+      "minItems": 2,
+      "title": "Clips",
+      "type": "array"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "maxItems": 4,
+      "title": "Claims",
+      "type": "array"
+    },
+    "preview": {
+      "default": true,
+      "title": "Preview",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "job_id",
+    "product_name",
+    "product_image",
+    "soundtrack",
+    "clips"
+  ],
+  "title": "Composition",
+  "type": "object"
+}

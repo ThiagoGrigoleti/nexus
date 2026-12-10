@@ -1,0 +1,63 @@
+{
+  "https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/": {
+    "required": [
+      "a NASA simulation using test data",
+      "testing a hybrid electric engine core",
+      "advanced materials that tolerate extreme temperatures"
+    ],
+    "question": {
+      "title": "O motor híbrido ainda está na bancada",
+      "hook": "Como testar um motor de avião híbrido antes de montar o conjunto?",
+      "explanation": "A NASA testou materiais e componentes em laboratório. Usou esses dados numa simulação, antes da próxima etapa: testar um núcleo híbrido integrado.",
+      "ending": "Resultados separados ajudam a decidir o que construir. É no teste integrado que as peças precisam funcionar juntas.",
+      "explanation_heading": "Da bancada ao núcleo",
+      "visual_beats": [
+        "Testes em laboratório",
+        "Simulação",
+        "Teste integrado"
+      ]
+    },
+    "statement": {
+      "title": "O motor híbrido ainda está na bancada",
+      "hook": "Antes de montar o motor híbrido, a NASA colocou suas peças à prova separadamente.",
+      "explanation": "O projeto ensaiou materiais e componentes em laboratório e levou os dados a uma simulação. O teste de um núcleo híbrido integrado é a próxima etapa.",
+      "ending": "Guarde essa distinção ao ler a notícia: desempenho simulado ainda precisa ser confirmado no conjunto.",
+      "explanation_heading": "Da bancada ao núcleo",
+      "visual_beats": [
+        "Testes em laboratório",
+        "Simulação",
+        "Teste integrado"
+      ]
+    }
+  },
+  "https://prologue.blogs.archives.gov/2025/05/08/the-second-continental-congress-convenes/": {
+    "required": [
+      "to reconvene in Philadelphia on May 10, 1775",
+      "Congress unanimously elected John Hancock to replace Randolph"
+    ],
+    "question": {
+      "title": "Uma data marcada na Filadélfia",
+      "hook": "Por que a data de uma reunião importa tanto para contar essa história?",
+      "explanation": "O primeiro Congresso Continental já havia marcado o reencontro para maio de 1775, na Filadélfia. Naquele mês, John Hancock assumiu a presidência no lugar de Peyton Randolph.",
+      "ending": "Acompanhe a sequência: primeiro o reencontro, depois a troca de presidência. É assim que o arquivo dá ordem aos acontecimentos.",
+      "explanation_heading": "Do reencontro à presidência",
+      "visual_beats": [
+        "Reencontro marcado",
+        "Filadélfia",
+        "Troca na presidência"
+      ]
+    },
+    "statement": {
+      "title": "Uma data marcada na Filadélfia",
+      "hook": "A história começa com uma data marcada no calendário da Filadélfia.",
+      "explanation": "Em maio de 1775, o Congresso Continental voltou a se reunir na Filadélfia. Na mesma etapa, John Hancock substituiu Peyton Randolph na presidência.",
+      "ending": "Ler os acontecimentos na ordem em que ocorreram ajuda a separar as decisões de uma interpretação posterior.",
+      "explanation_heading": "Do reencontro à presidência",
+      "visual_beats": [
+        "Reencontro marcado",
+        "Filadélfia",
+        "Troca na presidência"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "routes": {"cheap": []},
+  "roles": {
+    "candidate0": [{"provider":"openrouter","model":"google/gemini-3.1-flash-lite","context_tokens":24000,"max_output_tokens":2400,"input_micro_usd_per_million":250000,"output_micro_usd_per_million":1500000,"timeout":40,"tool_calling":true,"require_tool":true}],
+    "candidate1": [{"provider":"openrouter","model":"mistralai/mistral-small-2603","context_tokens":24000,"max_output_tokens":2400,"input_micro_usd_per_million":150000,"output_micro_usd_per_million":600000,"timeout":40,"tool_calling":true,"require_tool":true}],
+    "candidate2": [{"provider":"openrouter","model":"openai/gpt-4.1-mini","context_tokens":24000,"max_output_tokens":1900,"input_micro_usd_per_million":400000,"output_micro_usd_per_million":1600000,"timeout":40,"tool_calling":true,"require_tool":true}]
+  },
+  "workflow_run_limits": {"phase4_benchmark":120000}
+}
+

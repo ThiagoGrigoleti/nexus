@@ -1,0 +1,59 @@
+{
+  "routes": {
+    "standard": [
+      {"provider":"ollama","model":"huihui_ai/qwen3.5-abliterated:4B","context_tokens":4096,"max_output_tokens":900,"input_micro_usd_per_million":0,"output_micro_usd_per_million":0,"timeout":60,"endpoint_env":"NEXUS_FREE_OLLAMA_LARGE_URL"},
+      {
+        "provider": "ollama",
+        "model": "qwen2.5:0.5b",
+        "context_tokens": 4096,
+        "max_output_tokens": 520,
+        "input_micro_usd_per_million": 0,
+        "output_micro_usd_per_million": 0,
+        "timeout": 60,
+        "endpoint_env": "NEXUS_FREE_OLLAMA_URL"
+      },
+      {
+        "provider": "ollama",
+        "model": "qwen3:0.6b",
+        "context_tokens": 4096,
+        "max_output_tokens": 520,
+        "input_micro_usd_per_million": 0,
+        "output_micro_usd_per_million": 0,
+        "timeout": 60,
+        "endpoint_env": "NEXUS_FREE_OLLAMA_URL"
+      }
+    ]
+  },
+  "roles": {
+    "benchmark-4b": [{"provider":"ollama","model":"huihui_ai/qwen3.5-abliterated:4B","context_tokens":4096,"max_output_tokens":900,"input_micro_usd_per_million":0,"output_micro_usd_per_million":0,"timeout":60,"endpoint_env":"NEXUS_FREE_OLLAMA_LARGE_URL"}],
+    "benchmark-0": [
+      {
+        "provider": "ollama",
+        "model": "qwen2.5:0.5b",
+        "context_tokens": 4096,
+        "max_output_tokens": 520,
+        "input_micro_usd_per_million": 0,
+        "output_micro_usd_per_million": 0,
+        "timeout": 60,
+        "endpoint_env": "NEXUS_FREE_OLLAMA_URL"
+      }
+    ],
+    "benchmark-1": [
+      {
+        "provider": "ollama",
+        "model": "qwen3:0.6b",
+        "context_tokens": 4096,
+        "max_output_tokens": 520,
+        "input_micro_usd_per_million": 0,
+        "output_micro_usd_per_million": 0,
+        "timeout": 60,
+        "endpoint_env": "NEXUS_FREE_OLLAMA_URL"
+      }
+    ]
+  },
+  "free_local_allowlist": [
+    "qwen2.5:0.5b",
+    "qwen3:0.6b",
+    "huihui_ai/qwen3.5-abliterated:4B"
+  ]
+}
