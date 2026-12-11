@@ -31,7 +31,24 @@
 ## Em aberto
 
 - Escuta humana da mixagem final e aprovação explícita do operador antes de qualquer publicação.
-- Ollama local (`127.0.0.1:11440` / `11434`) estava indisponível na execução; autoria de roteiro/blueprint mantém entrada declarativa manual até ativação do serviço local.
 - Avaliação multimodal (VLM) não executada por ausência de VLM gratuito local homologado.
+
+# NEXUS · Creative Autonomy & Persona Factory · 10/12/2026
+
+## Entrega validada (branch `feat/autonomous-factory-sprint`)
+
+- **Autonomia Criativa Local (`blueprint_generator.py`, `component_catalog.json`):** Ollama local inicializado em `127.0.0.1:11440` com `OLLAMA_NO_CLOUD=1`. Episódio `011` ("Why airplane mode actually exists.") gerado integralmente via `huihui_ai/qwen3-abliterated:8b` com JSON Schema restrito (zero edições manuais), renderizado, aprovado no QA (`READY_FOR_REVIEW`) e sincronizado no Drive. Limitação real observada do 8B local: tendência a usar `snake_case` em campos de thumbnail e verbalizar IDs de citação na fala (exigindo revisão editorial antes da publicação).
+- **Produção Editorial Recorrente (`editorial_scheduler.py`):** fila SQLite deduplicada, meta configurável de 1 episódio/dia e estoque de 7 aprovados, pausa automática com estoque cheio, retomada de jobs interrompidos, trava concorrente e registro de intervenções (`recurring_enabled: false`, `auto_publish: false`).
+- **Persona Factory — Pesquisa, Registry e Pilot (`docs/PERSONA_FACTORY_RESEARCH.md`, `configs/persona_factory_local.json`, `scripts/persona_factory/`):** auditoria comercial para RTX 4060 Ti 8GB (bloqueando InsightFace/FLUX.1-dev/Wav2Lip; homologando SDXL 1.0 / FLUX.1-schnell + IP-Adapter CLIP + MuseTalk em `D:\`), Persona Registry em SQLite com persona fictícia adulta **Maya Linwood** (`persona-maya-001`) e piloto estilizado 2D (`pilot-001`) com 3 retratos consistentes, lip-sync reativo ao áudio, demo real do Squoosh, QA (`-16.7 LUFS`, ASR `0.882`), direitos e benchmark (`27.77s`, `1461 MiB` VRAM).
+- **Inventário real no Drive (`G:\Meu Drive\NEXUS_EXCHANGE\artifacts\`):**
+  - `beyond-default/episode-001` a `episode-011` (11 episódios completos, 9 arquivos cada).
+  - `persona-factory/pilot-001` (10 arquivos completos).
+- **Regressão:** `17 passed` + smoke FastAPI (`episodes=11, runs=5`) + build Vite OK.
+
+## Intervenções / Bloqueios
+
+- Difusão fotorrealista local (PyTorch CUDA + ComfyUI + SDXL/MuseTalk) ainda não instalada (~15 GB necessários em `D:\`; `C:\` tem apenas 9,1 GB livres).
+- Escuta humana e aprovação explícita do operador continuam obrigatórias (`publication_authorized: false`).
+
 
 
