@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "environment": {
+    "venv_python": "D:\\nexus-visual-env\\venv\\Scripts\\python.exe",
+    "hf_home": "D:\\nexus-visual-env\\hf-cache",
+    "torch_home": "D:\\nexus-visual-env\\torch-cache",
+    "pip_cache": "D:\\nexus-visual-env\\pip-cache",
+    "tmp_dir": "D:\\nexus-visual-env\\tmp"
+  },
+  "default_model": {
+    "repo_id": "segmind/SSD-1B",
+    "architecture": "SDXL-Distilled-1.3B",
+    "code_license": "Apache-2.0 (diffusers)",
+    "weights_license": "Apache-2.0",
+    "commercial_use": true,
+    "precision": "fp16",
+    "official_source": "https://huggingface.co/segmind/SSD-1B",
+    "notes": "Distilled SDXL (~50% smaller, ~60% faster than SDXL Base), Apache 2.0 commercial-safe, fits 8 GB VRAM on RTX 4060 Ti."
+  },
+  "safety_limits": {
+    "sequential_only": true,
+    "max_resolution": [1024, 1024],
+    "enable_attention_slicing": true,
+    "enable_vae_tiling": true,
+    "oom_cpu_offload_fallback": true,
+    "remote_apis_allowed": false,
+    "paid_cost_usd": 0
+  }
+}
