@@ -104,8 +104,8 @@ def _call_ollama_json(
 
 def _build_sprite_params(scene: SceneDraft) -> tuple[list[int], dict[str, Any]]:
     k = scene.component_kind
-    t = scene.card_title.upper()[:40]
-    b1, b2, b3 = scene.bullet_1.upper()[:42], scene.bullet_2.upper()[:42], scene.bullet_3.upper()[:42]
+    t = _clean_ascii(scene.card_title).upper()[:40]
+    b1, b2, b3 = _clean_ascii(scene.bullet_1).upper()[:42], _clean_ascii(scene.bullet_2).upper()[:42], _clean_ascii(scene.bullet_3).upper()[:42]
     if k == "dossier_card":
         return [904, 520], {"tab": scene.section_label.upper()[:16], "headline": t[:30], "box_title": "VERIFIED FIELD NOTES", "lines": [f"1. {b1}", f"2. {b2}", f"3. {b3}"], "footer": scene.bottom_note.upper()[:44]}
     if k == "split_compare":
@@ -126,8 +126,47 @@ def _build_sprite_params(scene: SceneDraft) -> tuple[list[int], dict[str, Any]]:
     return [904, 460], {"header": t, "rows": [{"tag": "KEY 1", "title": b1[:30], "sub": b2, "accent": True}, {"tag": "KEY 2", "title": b3[:30], "sub": scene.bottom_note.upper()[:38]}], "footer": "FOLLOW BEYOND DEFAULT FOR THE NEXT FIELD NOTE"}
 
 
+def _clean_ascii(text: str) -> str:
+    return (
+        text.replace("\u2011", "-")
+        .replace("\u2013", "-")
+        .replace("\u2014", "-")
+        .replace("\u2018", "'")
+        .replace("\u2019", "'")
+        .replace("\u201c", '"')
+        .replace("\u201d", '"')
+        .strip()
+    )
+
+
+META_ECHO_PATTERNS = (
+    "dossier_card",
+    "checklist_card",
+    "split_compare",
+    "flow_diagram",
+    "bar_chart",
+    "timeline_strip",
+    "evidence_board",
+    "map_panel",
+    "word hook",
+    "in scene ",
+    "case-file folder",
+)
+
+
+def _reject_meta_echo(draft: StoryboardDraft) -> None:
+    texts = [draft.title, draft.caption_body, draft.thumbnail_top, draft.thumbnail_bottom, draft.thumbnail_pill]
+    for sc in draft.scenes:
+        texts.extend([sc.section_label, sc.headline, sc.narration, sc.bottom_note, sc.card_title, sc.bullet_1, sc.bullet_2, sc.bullet_3])
+    blob = " ".join(texts).lower()
+    for pat in META_ECHO_PATTERNS:
+        if pat in blob:
+            raise ValueError(f"Model echoed prompt/schema metadata ('{pat}') instead of real editorial copy")
+
+
 def compose_blueprint(pack: FactPackInput, draft: StoryboardDraft) -> EpisodeBlueprint:
     """Deterministically compose a validated EpisodeBlueprint from FactPack + LLM StoryboardDraft."""
+    _reject_meta_echo(draft)
     valid_ids = {s.id for s in pack.sources} | {f.fact_id for f in pack.facts}
     for idx, sc in enumerate(draft.scenes, start=1):
         unknown = [eid for eid in sc.evidence_ids if eid not in valid_ids]
@@ -155,14 +194,14 @@ def compose_blueprint(pack: FactPackInput, draft: StoryboardDraft) -> EpisodeBlu
             "camera": 0.04 if i % 2 == 0 else 0.035,
             "transition": "cut" if i % 2 == 0 else "wipe",
             "elements": [
-                {"type": "text", "position": [88, 224], "size": [900, 30], "text": f"0{i + 1}  /  {sc.section_label.upper()}", "animation": "rise", "face": "mono", "color": "muted"},
+                {"type": "text", "position": [88, 224], "size": [900, 30], "text": f"0{i + 1}  /  {_clean_ascii(sc.section_label).upper()}", "animation": "rise", "face": "mono", "color": "muted"},
                 {"type": "highlight", "position": [88, 382], "size": [700, 40], "color": "accent", "animation": "reveal", "delay": 0.25},
-                {"type": "text", "position": [88, 286], "size": [904, 108], "text": sc.headline, "animation": "rise", "face": "serif"},
+                {"type": "text", "position": [88, 286], "size": [904, 108], "text": _clean_ascii(sc.headline), "animation": "rise", "face": "serif"},
                 {"type": "sprite", "position": [88, sp_y], "size": size, "asset": sp_name, "delay": 0.05, "animation": "rise"},
-                {"type": "text", "position": [88, sp_y + size[1] + 55], "size": [890, 34], "text": sc.bottom_note.upper(), "animation": "rise", "face": "mono", "color": "muted", "delay": 1.3},
+                {"type": "text", "position": [88, sp_y + size[1] + 55], "size": [890, 34], "text": _clean_ascii(sc.bottom_note).upper(), "animation": "rise", "face": "mono", "color": "muted", "delay": 1.3},
             ],
         })
-        narration_out.append({"start": round(start + 0.25, 2), "text": sc.narration.strip()})
+        narration_out.append({"start": round(start + 0.25, 2), "text": _clean_ascii(sc.narration)})
         audio_out.append({"at": start if i > 0 else 0.25, "effect": "swipe" if i % 2 == 1 else "tick"})
         audio_out.append({"at": round(start + 1.1, 2), "effect": "stamp"})
 
