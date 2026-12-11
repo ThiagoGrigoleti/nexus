@@ -216,33 +216,71 @@ def run_qa(bp: EpisodeBlueprint, ep_dir: Path, visual_review_note: str) -> dict:
     integrated_lufs = float(i_match[-1]) if i_match else None
     true_peak_dbfs = float(tp_match[-1]) if tp_match else None
 
-    # Final-mix Whisper ASR intelligibility check
-    with tempfile.TemporaryDirectory(prefix="nexus-qa-") as tmp:
-        tmp_path = Path(tmp)
-        wav = tmp_path / "final_audio.wav"
-        subprocess.run(
-            ["ffmpeg", "-v", "error", "-y", "-i", str(final_mp4), "-ar", "16000", "-ac", "1", str(wav)],
-            check=True,
-        )
-        conf = tmp_path / "asr.json"
-        conf.write_text(json.dumps({"model": str(WHISPER_MODEL), "files": [str(wav)], "language": bp.narration_config.asr_language}))
-        asr_words = json.loads(
-            subprocess.check_output(
-                [str(VENV_PY), "-B", "-m", "nexus.operations.media_factory.local_asr", str(conf)],
-                cwd=ROOT,
-                text=True,
-                timeout=120,
+    # Final-mix Whisper ASR intelligibility check (skipped cleanly for F07 silent demos)
+    asr_words: list[dict] = []
+    if bp.narration:
+        with tempfile.TemporaryDirectory(prefix="nexus-qa-") as tmp:
+            tmp_path = Path(tmp)
+            wav = tmp_path / "final_audio.wav"
+            subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-i", str(final_mp4), "-ar", "16000", "-ac", "1", str(wav)],
+                check=True,
             )
-        )[0]
+            conf = tmp_path / "asr.json"
+            conf.write_text(json.dumps({"model": str(WHISPER_MODEL), "files": [str(wav)], "language": bp.narration_config.asr_language}))
+            asr_words = json.loads(
+                subprocess.check_output(
+                    [str(VENV_PY), "-B", "-m", "nexus.operations.media_factory.local_asr", str(conf)],
+                    cwd=ROOT,
+                    text=True,
+                    timeout=120,
+                )
+            )[0]
 
-    def norm_tokens(s: str) -> list[str]:
-        asc = unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode("ascii")
-        return [t for t in re.findall(r"[a-z0-9]+", asc) if t]
+        def norm_tokens(s: str) -> list[str]:
+            asc = unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode("ascii")
+            return [t for t in re.findall(r"[a-z0-9]+", asc) if t]
 
-    expected = norm_tokens(" ".join(n.text for n in bp.narration))
-    recognized = norm_tokens(" ".join(w["text"] for w in asr_words))
-    overlap = sum((Counter(expected) & Counter(recognized)).values())
-    similarity = round(2 * overlap / max(1, len(expected) + len(recognized)), 3)
+        expected = norm_tokens(" ".join(n.text for n in bp.narration))
+        recognized = norm_tokens(" ".join(w["text"] for w in asr_words))
+        overlap = sum((Counter(expected) & Counter(recognized)).values())
+        similarity: float | None = round(2 * overlap / max(1, len(expected) + len(recognized)), 3)
+
+        # Export transparent per-segment ASR audit transcript for Muse / operator review
+        segments_audit = []
+        for idx, line in enumerate(bp.narration):
+            t_start = line.start
+            t_end = bp.narration[idx + 1].start if idx + 1 < len(bp.narration) else float(bp.duration)
+            seg_words = [w for w in asr_words if t_start - 0.35 <= w["start"] < t_end + 0.15]
+            exp_seg = norm_tokens(line.text)
+            rec_seg = norm_tokens(" ".join(w["text"] for w in seg_words))
+            ov_seg = sum((Counter(exp_seg) & Counter(rec_seg)).values())
+            seg_sim = round(2 * ov_seg / max(1, len(exp_seg) + len(rec_seg)), 3)
+            segments_audit.append(
+                {
+                    "cue": idx + 1,
+                    "start": t_start,
+                    "end": t_end,
+                    "expected_text": line.text,
+                    "recognized_text": " ".join(w["text"] for w in seg_words),
+                    "similarity": seg_sim,
+                }
+            )
+        (ep_dir / "asr-transcript.json").write_text(
+            json.dumps(
+                {
+                    "language": bp.narration_config.asr_language,
+                    "overall_similarity": similarity,
+                    "full_recognized_text": " ".join(w["text"] for w in asr_words),
+                    "segments": segments_audit,
+                },
+                indent=2,
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+    else:
+        similarity = None
     cap_counts = Counter(c.get("timing", "unknown") for c in captions)
 
     hash_files = ["final.mp4", "contact-sheet.png", "thumbnail.png", "script.txt", "caption.txt", "sources.json", "rights.json"]

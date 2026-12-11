@@ -94,8 +94,8 @@ def evaluate_quality_gate(
     if qa_metrics.get("full_decode") != "passed":
         blocking.append("Full FFmpeg decode failed.")
     dur = qa_metrics.get("duration_seconds", 0)
-    if not (20 <= dur <= 45):
-        blocking.append(f"Duration {dur}s outside 20-45s target.")
+    if not (10 <= dur <= 45):
+        blocking.append(f"Duration {dur}s outside 10-45s target.")
 
     # 2. Audio loudness, clipping & pause checks
     audio = qa_metrics.get("audio", {})
@@ -106,7 +106,7 @@ def evaluate_quality_gate(
         blocking.append(f"Audio true peak {peak} dBFS risks clipping (> -0.8 dBFS).")
     if lufs is not None and not (-22.0 <= lufs <= -13.5):
         warnings.append(f"Integrated loudness {lufs} LUFS outside mobile/editorial band [-22, -13.5].")
-    if asr < 0.78:
+    if asr is not None and asr < 0.78:
         blocking.append(f"Final-mix Whisper ASR token similarity too low ({asr} < 0.78).")
 
     pause_check = check_awkward_pauses(mp4_path) if mp4_path.exists() else {"max_gap_seconds": 0.0, "awkward_gaps": []}

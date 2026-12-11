@@ -19,6 +19,8 @@ def test_shop_factory_brand_config_is_independent_and_safe():
     assert cfg["language"] == "pt-BR"
     assert cfg["publication_authorized"] is False
     assert cfg["auto_publish"] is False
+    assert cfg["brand"]["provisional_name"] == "Canto Funcional"
+    assert cfg["brand"]["provisional_handle"] == "@cantofuncional.br"
     assert cfg["brand"]["account_created"] is False
     assert cfg["brand"]["narration"]["engine"] == "kokoro"
     assert cfg["brand"]["narration"]["lang_code"] == "p"
@@ -44,9 +46,9 @@ def test_shop_factory_sqlite_store_roundtrip(tmp_path):
     store.upsert_profile(
         conn,
         {
-            "profile_id": "casa-em-ordem-br",
-            "brand_name": "Casa em Ordem",
-            "provisional_handle": "@casaemordem.br",
+            "profile_id": "canto-funcional-br",
+            "brand_name": "Canto Funcional",
+            "provisional_handle": "@cantofuncional.br",
             "market": "BR",
             "language": "pt-BR",
             "niche": "casa",
@@ -58,7 +60,7 @@ def test_shop_factory_sqlite_store_roundtrip(tmp_path):
         conn,
         {
             "creative_id": "sf-test-a",
-            "profile_id": "casa-em-ordem-br",
+            "profile_id": "canto-funcional-br",
             "product_id": bl.VERIFIED_CANDIDATES[0]["product_id"],
             "format_code": "A_dica_pratica",
             "title": "Teste",

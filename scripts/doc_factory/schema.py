@@ -178,7 +178,7 @@ class EpisodeBlueprint(StrictModel):
     scope: Annotated[str, Field(min_length=10, max_length=400)]
     footer: Annotated[str, Field(min_length=3, max_length=60)]
     brand_label: Annotated[str, Field(min_length=2, max_length=40)] = "BEYOND DEFAULT"
-    duration: Annotated[int, Field(ge=20, le=45)]
+    duration: Annotated[int, Field(ge=10, le=45)]
     fps: Literal[24, 30] = 30
     resolution: tuple[Literal[1080], Literal[1920]] = (1080, 1920)
     palette: dict[Literal["paper", "ink", "muted", "accent"], Color] = Field(
@@ -196,8 +196,8 @@ class EpisodeBlueprint(StrictModel):
     sprites: dict[str, SpriteSpec] = Field(min_length=1, max_length=12)
     footage: dict[str, FootageSpec] = Field(default_factory=dict, max_length=4)
     thumbnail: ThumbnailSpec
-    scenes: list[SceneSpec] = Field(min_length=3, max_length=12)
-    narration: list[NarrationLine] = Field(min_length=3, max_length=15)
+    scenes: list[SceneSpec] = Field(min_length=2, max_length=12)
+    narration: list[NarrationLine] = Field(default_factory=list, max_length=15)
     narration_config: NarrationConfig = Field(default_factory=NarrationConfig)
     audio: list[AudioCue] = Field(default_factory=list, max_length=50)
     soundtrack: SoundtrackSpec = Field(default_factory=SoundtrackSpec)

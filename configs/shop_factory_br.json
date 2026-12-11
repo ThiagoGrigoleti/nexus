@@ -7,16 +7,20 @@
   "language": "pt-BR",
   "niche": "casa, organização, utilidades domésticas e soluções práticas de baixo custo",
   "brand": {
-    "provisional_name": "Casa em Ordem",
-    "provisional_handle": "@casaemordem.br",
+    "provisional_name": "Canto Funcional",
+    "previous_name": "Casa em Ordem",
+    "provisional_handle": "@cantofuncional.br",
+    "handles_preference_order": [
+      "@cantofuncional.br",
+      "@cantofuncional"
+    ],
     "alternatives": [
       "Apto Prático",
       "Ordem & Casa",
-      "Canto Funcional",
       "Dia a Dia em Ordem"
     ],
     "account_created": false,
-    "bio": "Ideias reais de organização e casa prática. Soluções simples que cabem no apê.",
+    "bio": "Soluções inteligentes para uma casa mais prática.\nOrganização • Utilidades • Achadinhos",
     "audience": {
       "primary": "Adultos brasileiros de 22 a 42 anos em apartamentos compactos e casas urbanas",
       "pains": [

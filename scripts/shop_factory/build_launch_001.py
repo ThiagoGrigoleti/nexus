@@ -336,14 +336,15 @@ def ensure_shop_art(art_dir: Path) -> dict[str, Any]:
             "id": "art_potes_hermeticos",
             "output_path": str(art_dir / "art_potes_hermeticos.png"),
             "prompt": (
-                "minimalist studio still life of neatly stacked clear borosilicate glass food storage containers with clean minimalist sealed lids "
-                "on a warm cream sandstone kitchen counter, soft terracotta rim light, crisp editorial product concept photography"
+                "minimalist studio architectural photography of two completely empty transparent clear borosilicate glass "
+                "food storage containers with clean bamboo and matte cream snap lids, neatly arranged on a warm sandstone "
+                "kitchen counter, soft morning sunlight shadows, ultra clean glass reflections, nothing inside the jars"
             ),
-            "negative_prompt": neg,
-            "seed": 4404,
+            "negative_prompt": neg + ", food, orange discs, stacked plates inside, filled jars, colored contents",
+            "seed": 4505,
             "width": 768,
             "height": 512,
-            "steps": 22,
+            "steps": 24,
             "guidance_scale": 7.5,
         },
     ]
@@ -364,30 +365,31 @@ def build_video_a(art_dir: Path, ep_dir: Path) -> EpisodeBlueprint:
         {
             "schema_version": "1.0",
             "episode_num": "001",
-            "project_id": "casa-em-ordem-001-regra-bancada",
-            "brand_label": "CASA EM ORDEM",
+            "project_id": "canto-funcional-001-regra-bancada",
+            "brand_label": "CANTO FUNCIONAL",
             "title": "Regra dos 3 níveis para liberar sua pia e bancada",
-            "scope": "Dica prática de organização vertical de cozinha sem promessas comerciais ou links externos.",
-            "footer": "CASA EM ORDEM  /  ORGANIZACAO",
+            "scope": "Dica prática editorial de organização vertical de cozinha sem promessas comerciais, quantificações não medidas ou links externos.",
+            "footer": "CANTO FUNCIONAL  /  ORGANIZACAO",
             "duration": 26,
             "fps": 30,
             "resolution": [1080, 1920],
             "palette": PALETTE,
-            "caption_body": "Bancada cheia o tempo todo? A regra dos 3 níveis libera metade do espaço sem gastar quase nada. Salva pra testar hoje.",
-            "hashtags": ["#CasaEmOrdem", "#OrganizacaoDeCasa", "#CozinhaOrganizada", "#DicasDeCasa"],
+            "caption_body": "Bancada cheia o tempo todo? A regra dos 3 níveis libera bastante espaço sem gastar quase nada. Salva pra testar hoje.",
+            "hashtags": ["#CantoFuncional", "#OrganizacaoDeCasa", "#CozinhaOrganizada", "#DicasDeCasa"],
             "sources": [
                 {
                     "id": "SOLDTRACK-CASA-DEZ",
                     "url": URL_BLOG_DEZ,
-                    "supports": "Demanda orgânica brasileira por soluções de organização de cozinha e casa prática.",
+                    "supports": "Demanda orgânica brasileira por soluções de organização doméstica e cozinha em dez/2026.",
                 },
                 {
-                    "id": "CONCEITO-ERGONOMIA",
+                    "id": "SOLDTRACK-TOP-CASA",
                     "url": URL_TOP_CASA,
-                    "supports": "Princípio conceitual de zoneamento por frequência de uso e aproveitamento vertical.",
+                    "supports": "Contexto de categoria Casa no Brasil (faixa de utilidades acessíveis).",
                 },
             ],
             "notes": [
+                "A regra dos 3 níveis é um método editorial original de organização prática (não representa medição ergonômica quantitativa).",
                 "Conteúdo 100% educacional orgânico; nenhuma demonstração fabricada ou link comercial.",
                 "Ilustração conceitual gerada localmente com segmind/SSD-1B (Apache-2.0).",
             ],
@@ -396,7 +398,7 @@ def build_video_a(art_dir: Path, ep_dir: Path) -> EpisodeBlueprint:
             "narration_config": {
                 "engine": "kokoro",
                 "voice": "pf_dora",
-                "speed": 1.06,
+                "speed": 1.00,
                 "lang_code": "p",
                 "asr_language": "pt",
                 "caption_style": "kinetic",
@@ -446,9 +448,9 @@ def build_video_a(art_dir: Path, ep_dir: Path) -> EpisodeBlueprint:
                         "header": "TESTE HOJE EM 5 MINUTOS",
                         "rows": [
                             {"tag": "ALTURA", "title": "LIBERE A BANCADA", "sub": "GANHE AREA REAL DE PREPARO", "accent": True},
-                            {"tag": "ROTINA", "title": "TUDO VOLTA PRO LUGAR", "sub": "SALVA E SEGUE CASA EM ORDEM"},
+                            {"tag": "ROTINA", "title": "TUDO VOLTA PRO LUGAR", "sub": "SALVA E SEGUE CANTO FUNCIONAL"},
                         ],
-                        "footer": "CASA EM ORDEM  //  DICA PRATICA",
+                        "footer": "CANTO FUNCIONAL  //  DICA PRATICA",
                     },
                 },
             },
@@ -545,9 +547,9 @@ def build_video_a(art_dir: Path, ep_dir: Path) -> EpisodeBlueprint:
             "narration": [
                 {"start": 0.20, "text": "Sua bancada vive lotada mesmo depois de arrumar?"},
                 {"start": 4.70, "text": "O erro é espalhar tudo na horizontal em vez de usar a altura."},
-                {"start": 10.20, "text": "Aplique a regra dos três níveis: uso diário na frente, altura atrás e bandeja única."},
-                {"start": 16.20, "text": "Agrupar os itens de limpeza numa bandeja facilita limpar tudo em segundos."},
-                {"start": 21.20, "text": "Salve essa dica e siga o Casa em Ordem para mais ideias práticas."},
+                {"start": 10.20, "text": "Use três níveis: itens diários na frente, altura atrás e bandeja."},
+                {"start": 16.20, "text": "Agrupar os itens de limpeza numa bandeja facilita limpar rápido."},
+                {"start": 21.20, "text": "Salve essa dica e siga o Canto Funcional para mais ideias práticas."},
             ],
             "audio": [
                 {"at": 0.10, "effect": "thump"},
@@ -569,17 +571,17 @@ def build_video_b(art_dir: Path, ep_dir: Path) -> EpisodeBlueprint:
         {
             "schema_version": "1.0",
             "episode_num": "002",
-            "project_id": "casa-em-ordem-002-quarto-compacto",
-            "brand_label": "CASA EM ORDEM",
+            "project_id": "canto-funcional-002-quarto-compacto",
+            "brand_label": "CANTO FUNCIONAL",
             "title": "3 ajustes visuais para quartos pequenos sem furar parede",
             "scope": "Explicação visual conceitual de conforto e amplitude em apartamentos pequenos, sem promessas irreais.",
-            "footer": "CASA EM ORDEM  /  APTO PEQUENO",
+            "footer": "CANTO FUNCIONAL  /  APTO PEQUENO",
             "duration": 28,
             "fps": 30,
             "resolution": [1080, 1920],
             "palette": PALETTE,
             "caption_body": "Mora em apê alugado e o quarto parece apertado? 3 ajustes simples mudam a sensação de espaço sem furadeira. Salva pra consultar depois.",
-            "hashtags": ["#AptoPequeno", "#CasaEmOrdem", "#DecoracaoPratica", "#QuartoOrganizado"],
+            "hashtags": ["#AptoPequeno", "#CantoFuncional", "#DecoracaoPratica", "#QuartoOrganizado"],
             "sources": [
                 {
                     "id": "SOLDTRACK-QUARTO-DEZ",
@@ -587,13 +589,13 @@ def build_video_b(art_dir: Path, ep_dir: Path) -> EpisodeBlueprint:
                     "supports": "Alta procura brasileira por cabeceiras modulares autocolantes (+9.191/mês) e cortinas blackout (+10.183/mês) em dez/2026.",
                 },
                 {
-                    "id": "CONCEITO-ESPACO",
+                    "id": "SOLDTRACK-TOP-CASA",
                     "url": URL_TOP_CASA,
-                    "supports": "Princípios visuais de verticalidade, continuidade de cor e solução reversível para imóvel alugado.",
+                    "supports": "Contexto de demanda da categoria Casa no Brasil.",
                 },
             ],
             "notes": [
-                "Explicação conceitual original sem imagens comerciais de terceiros.",
+                "Explicação conceitual original sem imagens comerciais de terceiros e sem medição quantitativa.",
                 "Ilustração arquitetônica gerada localmente com segmind/SSD-1B (Apache-2.0).",
             ],
             "progress_bar": True,
@@ -601,7 +603,7 @@ def build_video_b(art_dir: Path, ep_dir: Path) -> EpisodeBlueprint:
             "narration_config": {
                 "engine": "kokoro",
                 "voice": "pm_alex",
-                "speed": 1.01,
+                "speed": 0.99,
                 "lang_code": "p",
                 "asr_language": "pt",
                 "caption_style": "kinetic",
@@ -656,9 +658,9 @@ def build_video_b(art_dir: Path, ep_dir: Path) -> EpisodeBlueprint:
                         "header": "RESUMO PARA APTO PEQUENO",
                         "rows": [
                             {"tag": "VERTICAL", "title": "PUXE O OLHAR PRA CIMA", "sub": "CORTINA LONGA + PAREDE CONTINUA", "accent": True},
-                            {"tag": "PRATICO", "title": "REVERSIVEL E ACESSIVEL", "sub": "SIGA CASA EM ORDEM"},
+                            {"tag": "PRATICO", "title": "REVERSIVEL E ACESSIVEL", "sub": "SIGA CANTO FUNCIONAL"},
                         ],
-                        "footer": "CASA EM ORDEM  //  APTO PEQUENO",
+                        "footer": "CANTO FUNCIONAL  //  APTO PEQUENO",
                     },
                 },
             },
@@ -716,7 +718,7 @@ def build_video_b(art_dir: Path, ep_dir: Path) -> EpisodeBlueprint:
                     "vignette": 0.26,
                     "transition": "zoom_through",
                     "elements": [
-                        {"type": "text", "position": [88, 215], "size": [904, 88], "text": "Altura visual.", "color": "paper", "face": "serif", "animation": "rise", "easing": "ease_out", "depth": 0.85},
+                        {"type": "text", "position": [88, 215], "size": [904, 88], "text": "Cortina ate o piso.", "color": "paper", "face": "serif", "animation": "rise", "easing": "ease_out", "depth": 0.85},
                         {"type": "sprite", "asset": "hero_quarto", "position": [88, 395], "size": [904, 540], "animation": "zoom_in", "shadow": True, "depth": 1.0},
                         {"type": "sprite", "asset": "badge_teto", "position": [590, 845], "size": [370, 120], "animation": "pop", "easing": "back_out", "delay": 1.3, "shadow": True, "rotation": 2.0, "depth": 1.4},
                     ],
@@ -755,9 +757,9 @@ def build_video_b(art_dir: Path, ep_dir: Path) -> EpisodeBlueprint:
             "narration": [
                 {"start": 0.20, "text": "Quarto pequeno parece apertado demais? Dá para mudar isso sem obra."},
                 {"start": 5.20, "text": "Placas de cabeceira coladas na parede trazem conforto sem furar nada."},
-                {"start": 11.20, "text": "Uma cortina longa do teto ao piso alonga a parede e melhora o descanso."},
-                {"start": 17.20, "text": "Com altura visual, parede leve e menos objetos no chão, o quarto respira."},
-                {"start": 23.20, "text": "Salve esse guia e siga o Casa em Ordem para soluções de apartamento pequeno."},
+                {"start": 11.20, "text": "Uma cortina longa do teto ao piso alonga a parede visualmente e ajuda no descanso."},
+                {"start": 17.20, "text": "Com cortina longa, parede leve e menos itens no chão, o quarto fica mais leve."},
+                {"start": 23.20, "text": "Salve esse guia e siga o Canto Funcional para mais ideias práticas."},
             ],
             "audio": [
                 {"at": 0.10, "effect": "thump"},
@@ -780,17 +782,17 @@ def build_video_c(art_dir: Path, ep_dir: Path) -> EpisodeBlueprint:
         {
             "schema_version": "1.0",
             "episode_num": "003",
-            "project_id": "casa-em-ordem-003-potes-hermeticos",
-            "brand_label": "CASA EM ORDEM",
+            "project_id": "canto-funcional-003-potes-hermeticos",
+            "brand_label": "CANTO FUNCIONAL",
             "title": "Por que potes herméticos de vidro estão dominando as cozinhas",
             "scope": "Guia educativo sobre a categoria de potes herméticos de vidro com base em aceleração real no Brasil (SoldTrack dez/2026), sem link comercial ou review fabricado.",
-            "footer": "CASA EM ORDEM  /  GUIA UTIL",
+            "footer": "CANTO FUNCIONAL  /  GUIA UTIL",
             "duration": 26,
             "fps": 30,
             "resolution": [1080, 1920],
             "palette": PALETTE,
             "caption_body": "Antes de comprar potes de vidro herméticos, olhe esses 3 detalhes de vedação e empilhamento. Guia prático sem enrolação.",
-            "hashtags": ["#OrganizacaoDeGeladeira", "#CasaEmOrdem", "#CozinhaPratica", "#UtilidadesDomesticas"],
+            "hashtags": ["#OrganizacaoDeGeladeira", "#CantoFuncional", "#CozinhaPratica", "#UtilidadesDomesticas"],
             "sources": [
                 {
                     "id": "SOLDTRACK-POTES-DEZ",
@@ -850,11 +852,11 @@ def build_video_c(art_dir: Path, ep_dir: Path) -> EpisodeBlueprint:
                         "header": "3 CRITERIOS ANTES DE ESCOLHER",
                         "orientation": "vertical",
                         "steps": [
-                            {"badge": "01", "title": "VIDRO QUE VAI AO FREEZER", "sub": "NAO PEGA CHEIRO NEM MANCHA", "fill": "accent"},
-                            {"badge": "02", "title": "TAMPA COM TRAVA E SILICONE", "sub": "EVITA VAZAMENTO NA BOLSA", "fill": "warm"},
-                            {"badge": "03", "title": "MESMO FORMATO EMPILHAVEL", "sub": "GANHA ESPACO NA GELADEIRA", "fill": "paper"},
+                            {"badge": "01", "title": "VIDRO RESISTENTE", "sub": "CONFIRA USO NO FREEZER NA EMBALAGEM", "fill": "accent"},
+                            {"badge": "02", "title": "VEDACAO DE SILICONE", "sub": "OBSERVE O TIPO DE TRAVA DA TAMPA", "fill": "warm"},
+                            {"badge": "03", "title": "FORMATO EMPILHAVEL", "sub": "FACILITA ORGANIZAR A GELADEIRA", "fill": "paper"},
                         ],
-                        "footer": "COMPRA INTELIGENTE SEM DESPERDICIO",
+                        "footer": "CRITERIOS GENERICOS DE COMPRA",
                     },
                 },
                 "closing_potes": {
@@ -864,9 +866,9 @@ def build_video_c(art_dir: Path, ep_dir: Path) -> EpisodeBlueprint:
                         "header": "GUIA RAPIDO DA CATEGORIA",
                         "rows": [
                             {"tag": "CHECK", "title": "VEDACAO + EMPILHAMENTO", "sub": "MENOS BAGUNCA NA GELADEIRA", "accent": True},
-                            {"tag": "PRATICO", "title": "SALVA PARA COMPARAR", "sub": "SIGA CASA EM ORDEM"},
+                            {"tag": "PRATICO", "title": "SALVA PARA COMPARAR", "sub": "SIGA CANTO FUNCIONAL"},
                         ],
-                        "footer": "CASA EM ORDEM  //  UTILIDADES",
+                        "footer": "CANTO FUNCIONAL  //  UTILIDADES",
                     },
                 },
             },
@@ -963,7 +965,7 @@ def build_video_c(art_dir: Path, ep_dir: Path) -> EpisodeBlueprint:
                 {"start": 5.20, "text": "Em dezembro, kits nessa categoria passaram de quatro mil vendas em onze dias."},
                 {"start": 10.70, "text": "Antes de escolher, observe três pontos: vidro resistente, trava com silicone e formato empilhável."},
                 {"start": 16.70, "text": "Padronizar dois ou três tamanhos evita pilhas soltas na geladeira."},
-                {"start": 21.20, "text": "Salve esse checklist e siga o Casa em Ordem para mais guias práticos."},
+                {"start": 21.20, "text": "Salve esse checklist e siga o Canto Funcional para mais guias práticos."},
             ],
             "audio": [
                 {"at": 0.10, "effect": "thump"},
@@ -998,13 +1000,13 @@ def render_shop_video(slug: str, format_code: str, product_id: str | None, bp: E
     deadline = (datetime.now(timezone.utc) + timedelta(days=7)).isoformat().replace("+00:00", "Z")
     muse_brief = {
         "schema_version": "1.0",
-        "job_id": f"shop-br-{slug}-review-prep",
+        "job_id": f"shop-br-{slug}-review-prep-v2",
         "operation_id": "publication_preparation",
-        "campaign_id": "shop-factory-br-casa-em-ordem",
+        "campaign_id": "shop-factory-br-canto-funcional",
         "status": "pending",
         "publication_authorized": False,
         "account_created": False,
-        "prompt": f"Prepare operator review package for Casa em Ordem ({slug}): {bp.title}. Review only; no account creation, no upload, no scheduling.",
+        "prompt": f"Prepare operator review package for Canto Funcional ({slug}, v2 corrected): {bp.title}. Review only; no account creation, no upload, no scheduling.",
         "bundle_path": str(dst_dir),
         "mp4_sha256": qa["sha256"]["final.mp4"],
         "deadline": deadline,
@@ -1022,6 +1024,7 @@ def render_shop_video(slug: str, format_code: str, product_id: str | None, bp: E
         "sources.json",
         "rights.json",
         "qa.json",
+        "asr-transcript.json",
         "narration-meta.json",
         "muse-publication-brief.json",
         "blueprint.json",
@@ -1133,7 +1136,7 @@ def write_docs_and_calendar(brand_cfg: dict[str, Any], art_dir: Path, video_resu
         {"day": 7, "format": "A_dica_pratica", "title": "Checklist semanal de 15 minutos para manter o apê em ordem", "status": "PLANNED", "asset_dir": None, "goal": "Seguidores recorrentes"},
     ]
     (EXCHANGE_OUT / "editorial-calendar-7d.json").write_text(json.dumps({"publication_authorized": False, "days": calendar}, indent=2, ensure_ascii=False), encoding="utf-8")
-    cal_lines = ["# Calendário Editorial Inicial — 7 Dias (Casa em Ordem)", "", "| Dia | Formato | Tema | Status | Objetivo |", "|---:|---|---|---|---|"]
+    cal_lines = ["# Calendário Editorial Inicial — 7 Dias (Canto Funcional)", "", "| Dia | Formato | Tema | Status | Objetivo |", "|---:|---|---|---|---|"]
     for d in calendar:
         cal_lines.append(f"| Dia {d['day']} | `{d['format']}` | {d['title']} | `{d['status']}` | {d['goal']} |")
     (EXCHANGE_OUT / "editorial-calendar-7d.md").write_text("\n".join(cal_lines) + "\n", encoding="utf-8")
@@ -1163,7 +1166,7 @@ def main() -> None:
     upsert_profile(
         conn,
         {
-            "profile_id": "casa-em-ordem-br",
+            "profile_id": "canto-funcional-br",
             "brand_name": brand_cfg["brand"]["provisional_name"],
             "provisional_handle": brand_cfg["brand"]["provisional_handle"],
             "market": brand_cfg["market"],
@@ -1197,7 +1200,7 @@ def main() -> None:
             conn,
             {
                 "creative_id": res["creative_id"],
-                "profile_id": "casa-em-ordem-br",
+                "profile_id": "canto-funcional-br",
                 "product_id": prod_id,
                 "format_code": fmt,
                 "title": res["title"],

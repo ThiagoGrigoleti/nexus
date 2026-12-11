@@ -716,16 +716,20 @@ def prepare_audio(project, directory, temp):
     lengths = []
 
     nc = project.narration_config
-    narration_meta = synthesize_batch(
-        [line.text for line in project.narration],
-        temp,
-        engine=nc.engine,
-        voice=nc.voice,
-        speed=nc.speed,
-        lang_code=nc.lang_code,
-        allow_fallback=(nc.lang_code == "a"),
-    )
-    (directory / "narration-meta.json").write_text(json.dumps(narration_meta, indent=2), encoding="utf-8")
+    if project.narration:
+        narration_meta = synthesize_batch(
+            [line.text for line in project.narration],
+            temp,
+            engine=nc.engine,
+            voice=nc.voice,
+            speed=nc.speed,
+            lang_code=nc.lang_code,
+            allow_fallback=(nc.lang_code == "a"),
+        )
+        (directory / "narration-meta.json").write_text(json.dumps(narration_meta, indent=2), encoding="utf-8")
+    else:
+        narration_meta = {"actual_engine": "none_silent", "voice": None, "files": [], "durations": [], "fallback_used": False}
+        (directory / "narration-meta.json").write_text(json.dumps(narration_meta, indent=2), encoding="utf-8")
 
     for index, (line, wav_str) in enumerate(zip(project.narration, narration_meta["files"], strict=True)):
         path = Path(wav_str)
