@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
+import subprocess
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
@@ -37,7 +39,8 @@ def init_ops_db(db_path: Path = DEFAULT_DB) -> sqlite3.Connection:
         CREATE TABLE IF NOT EXISTS factory_locks (
             lock_name TEXT PRIMARY KEY,
             owner_run_id TEXT NOT NULL,
-            acquired_at TEXT NOT NULL
+            acquired_at TEXT NOT NULL,
+            expires_at TEXT
         );
         CREATE TABLE IF NOT EXISTS factory_runs (
             run_id TEXT PRIMARY KEY,
@@ -69,14 +72,32 @@ def init_ops_db(db_path: Path = DEFAULT_DB) -> sqlite3.Connection:
         """
     )
     conn.commit()
+    # Safe additive migration for pre-existing DBs without expires_at
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(factory_locks)").fetchall()}
+    if "expires_at" not in cols:
+        conn.execute("ALTER TABLE factory_locks ADD COLUMN expires_at TEXT")
+        conn.commit()
     return conn
 
 
-def acquire_lock(conn: sqlite3.Connection, run_id: str, lock_name: str = "production_loop") -> bool:
+def acquire_lock(
+    conn: sqlite3.Connection,
+    run_id: str,
+    lock_name: str = "production_loop",
+    lease_seconds: int = 1800,
+) -> bool:
+    now_dt = datetime.now(timezone.utc)
+    now_iso = now_dt.isoformat()
+    exp_iso = (now_dt + timedelta(seconds=lease_seconds)).isoformat()
+    # Reclaim expired stale locks atomically
+    conn.execute(
+        "DELETE FROM factory_locks WHERE lock_name = ? AND expires_at IS NOT NULL AND expires_at < ?",
+        (lock_name, now_iso),
+    )
     try:
         conn.execute(
-            "INSERT INTO factory_locks(lock_name, owner_run_id, acquired_at) VALUES (?, ?, ?)",
-            (lock_name, run_id, _now()),
+            "INSERT INTO factory_locks(lock_name, owner_run_id, acquired_at, expires_at) VALUES (?, ?, ?, ?)",
+            (lock_name, run_id, now_iso, exp_iso),
         )
         conn.commit()
         return True
@@ -101,15 +122,67 @@ def request_cancel(db_path: Path, run_id: str) -> None:
 def _load_checkpoint_file(ep_dir: Path) -> dict[str, Any]:
     cp = ep_dir / ".factory-checkpoint.json"
     if cp.exists():
-        return json.loads(cp.read_text(encoding="utf-8"))
-    return {"blueprint_sha256": None, "completed_stages": []}
+        try:
+            data = json.loads(cp.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+        except Exception:
+            pass
+    return {"blueprint_sha256": None, "completed_stages": [], "stage_hashes": {}}
 
 
-def _save_checkpoint_file(ep_dir: Path, bp_sha: str, completed: list[str]) -> None:
-    (ep_dir / ".factory-checkpoint.json").write_text(
-        json.dumps({"blueprint_sha256": bp_sha, "completed_stages": completed, "updated_at": _now()}, indent=2),
+def _save_checkpoint_file(ep_dir: Path, bp_sha: str, completed: list[str], stage_hashes: dict[str, str]) -> None:
+    cp = ep_dir / ".factory-checkpoint.json"
+    tmp = ep_dir / ".factory-checkpoint.json.tmp"
+    tmp.write_text(
+        json.dumps(
+            {
+                "blueprint_sha256": bp_sha,
+                "completed_stages": completed,
+                "stage_hashes": stage_hashes,
+                "updated_at": _now(),
+            },
+            indent=2,
+        ),
         encoding="utf-8",
     )
+    os.replace(tmp, cp)
+
+
+def _artifact_valid_for_resume(
+    stage_name: str,
+    expected_artifact: Path,
+    saved_hashes: dict[str, str],
+    *,
+    is_real_render: bool,
+) -> bool:
+    if not expected_artifact.is_file() or expected_artifact.stat().st_size <= 0:
+        return False
+    saved_sha = saved_hashes.get(stage_name)
+    if saved_sha and sha256_file(expected_artifact) != saved_sha:
+        return False
+    if stage_name == "qa":
+        try:
+            qa = json.loads(expected_artifact.read_text(encoding="utf-8"))
+            if qa.get("gate_state") not in ("READY_FOR_REVIEW", "APPROVED"):
+                return False
+            if not qa.get("sha256", {}).get("final.mp4"):
+                return False
+        except Exception:
+            return False
+    if stage_name == "render" and is_real_render:
+        try:
+            proc = subprocess.run(
+                ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_name", "-of", "default=nw=1:nk=1", str(expected_artifact)],
+                capture_output=True,
+                text=True,
+                timeout=20,
+            )
+            if proc.returncode != 0 or not proc.stdout.strip():
+                return False
+        except Exception:
+            return False
+    return True
 
 
 def run_production_loop(
@@ -134,7 +207,9 @@ def run_production_loop(
 
     try:
         cp_state = _load_checkpoint_file(ep_dir)
-        completed: list[str] = cp_state["completed_stages"] if cp_state.get("blueprint_sha256") == bp_sha else []
+        same_bp = cp_state.get("blueprint_sha256") == bp_sha
+        completed: list[str] = list(cp_state.get("completed_stages", [])) if same_bp else []
+        stage_hashes: dict[str, str] = dict(cp_state.get("stage_hashes", {})) if same_bp else {}
 
         conn.execute(
             """INSERT INTO factory_runs(run_id, episode_num, project_id, blueprint_sha256, state, checkpoint, attempts, cost_usd, started_at, updated_at)
@@ -144,6 +219,7 @@ def run_production_loop(
         conn.commit()
 
         overrides = stage_overrides or {}
+        is_real_render = "render" not in overrides
         stage_defs: list[tuple[str, Path, Callable]] = [
             ("metadata", ep_dir / "manifest.json", overrides.get("metadata", lambda: compile_metadata(bp, ep_dir))),
             ("assets", ep_dir / "thumbnail.png", overrides.get("assets", lambda: build_assets(bp, ep_dir))),
@@ -156,6 +232,7 @@ def run_production_loop(
 
         skipped: list[str] = []
         executed: list[str] = []
+        upstream_dirty = False
 
         for stage_name, expected_artifact, fn in stage_defs:
             row = conn.execute("SELECT cancel_requested FROM factory_runs WHERE run_id = ?", (run_id,)).fetchone()
@@ -164,9 +241,19 @@ def run_production_loop(
                 conn.commit()
                 return {"run_id": run_id, "state": "CANCELLED", "completed": completed, "skipped": skipped}
 
-            if stage_name in completed and expected_artifact.exists():
+            if (
+                not upstream_dirty
+                and stage_name in completed
+                and _artifact_valid_for_resume(stage_name, expected_artifact, stage_hashes, is_real_render=is_real_render)
+            ):
                 skipped.append(stage_name)
                 continue
+
+            # Invalidate this stage and all downstream stages
+            upstream_dirty = True
+            if stage_name in completed:
+                completed.remove(stage_name)
+            stage_hashes.pop(stage_name, None)
 
             last_err = None
             for attempt in range(1, max_retries + 1):
@@ -177,9 +264,12 @@ def run_production_loop(
                     )
                     conn.commit()
                     fn()
+                    if not expected_artifact.is_file() or expected_artifact.stat().st_size <= 0:
+                        raise RuntimeError(f"Stage '{stage_name}' produced missing or empty artifact: {expected_artifact.name}")
+                    stage_hashes[stage_name] = sha256_file(expected_artifact)
                     completed.append(stage_name)
                     executed.append(stage_name)
-                    _save_checkpoint_file(ep_dir, bp_sha, completed)
+                    _save_checkpoint_file(ep_dir, bp_sha, completed, stage_hashes)
                     last_err = None
                     break
                 except Exception as exc:
@@ -193,10 +283,23 @@ def run_production_loop(
                 raise RuntimeError(f"Stage {stage_name} failed after {max_retries} attempts: {last_err}")
 
         qa_file = ep_dir / "qa.json"
+        mp4_file = ep_dir / "final.mp4"
         qa_data = json.loads(qa_file.read_text(encoding="utf-8")) if qa_file.exists() else {}
-        gate_state = qa_data.get("gate_state", "READY_FOR_REVIEW")
-        audio_info = qa_data.get("audio", {})
-        mp4_hash = qa_data.get("sha256", {}).get("final.mp4")
+        raw_gate = qa_data.get("gate_state")
+        audio_info = qa_data.get("audio", {}) if isinstance(qa_data.get("audio"), dict) else {}
+        mp4_hash = (qa_data.get("sha256") or {}).get("final.mp4") if isinstance(qa_data.get("sha256"), dict) else None
+
+        # Fail-closed QA validation: empty QA, missing/zero MP4, or hash mismatch MUST become REJECTED
+        if (
+            raw_gate not in ("READY_FOR_REVIEW", "APPROVED")
+            or not mp4_file.is_file()
+            or mp4_file.stat().st_size <= 0
+            or not mp4_hash
+            or (is_real_render and sha256_file(mp4_file) != mp4_hash)
+        ):
+            gate_state = "REJECTED"
+        else:
+            gate_state = raw_gate
 
         conn.execute(
             "UPDATE factory_runs SET state=?, checkpoint='done', updated_at=? WHERE run_id=?",

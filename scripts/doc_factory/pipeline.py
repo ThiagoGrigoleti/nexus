@@ -154,6 +154,7 @@ def build_audio(bp: EpisodeBlueprint, ep_dir: Path) -> None:
     subprocess.run(
         [sys.executable, str(EDITORIAL_SCRIPT), "audio", str(ep_dir / "manifest.json")],
         check=True,
+        timeout=300,
     )
     mix_and_master(bp, ep_dir / "mix.wav")
 
@@ -162,6 +163,7 @@ def build_sheet(bp: EpisodeBlueprint, ep_dir: Path) -> None:
     subprocess.run(
         [sys.executable, str(EDITORIAL_SCRIPT), "sheet", str(ep_dir / "manifest.json")],
         check=True,
+        timeout=180,
     )
 
 
@@ -170,12 +172,13 @@ def render_video(bp: EpisodeBlueprint, ep_dir: Path) -> float:
     subprocess.run(
         [sys.executable, str(EDITORIAL_SCRIPT), "render", str(ep_dir / "manifest.json")],
         check=True,
+        timeout=600,
     )
     dt = time.perf_counter() - t0
     pilot = ep_dir / "pilot.mp4"
     final = ep_dir / "final.mp4"
-    if final.exists():
-        final.unlink()
+    if not pilot.is_file() or pilot.stat().st_size <= 0:
+        raise RuntimeError("Rendered pilot.mp4 is missing or empty")
     pilot.replace(final)
     (ep_dir / "render-seconds.txt").write_text(f"{dt:.3f}\n", encoding="utf-8")
     return dt
@@ -202,6 +205,7 @@ def run_qa(bp: EpisodeBlueprint, ep_dir: Path, visual_review_note: str) -> dict:
         check=True,
         capture_output=True,
         text=True,
+        timeout=120,
     )
 
     # Loudness & true peak via ebur128
@@ -210,6 +214,7 @@ def run_qa(bp: EpisodeBlueprint, ep_dir: Path, visual_review_note: str) -> dict:
         capture_output=True,
         text=True,
         check=True,
+        timeout=120,
     ).stderr
     i_match = re.findall(r"I:\s+(-?\d+\.\d+)\s+LUFS", ebur)
     tp_match = re.findall(r"Peak:\s+(-?\d+\.\d+)\s+dBFS", ebur)
@@ -388,14 +393,23 @@ def run_qa(bp: EpisodeBlueprint, ep_dir: Path, visual_review_note: str) -> dict:
 def sync_to_drive(bp: EpisodeBlueprint, ep_dir: Path, drive_base: Path = DRIVE_BASE) -> dict[str, str]:
     dst = drive_base / f"episode-{bp.episode_num}"
     dst.mkdir(parents=True, exist_ok=True)
+    stage = dst / f".staging-{int(time.time() * 1000)}"
+    stage.mkdir(parents=True, exist_ok=True)
     verified: dict[str, str] = {}
-    for name in DELIVERABLES:
-        src_file = ep_dir / name
-        dst_file = dst / name
-        shutil.copy2(src_file, dst_file)
-        h_src = sha256_file(src_file)
-        h_dst = sha256_file(dst_file)
-        if h_src != h_dst:
-            raise RuntimeError(f"Drive sync hash mismatch for {name}")
-        verified[name] = h_dst
+    try:
+        for name in DELIVERABLES:
+            src_file = ep_dir / name
+            if not src_file.is_file() or src_file.stat().st_size <= 0:
+                raise RuntimeError(f"Refusing to sync missing or empty deliverable: {name}")
+            staged_file = stage / name
+            shutil.copy2(src_file, staged_file)
+            h_src = sha256_file(src_file)
+            h_stg = sha256_file(staged_file)
+            if h_src != h_stg:
+                raise RuntimeError(f"Drive staging hash mismatch for {name}")
+            verified[name] = h_stg
+        for name in DELIVERABLES:
+            (stage / name).replace(dst / name)
+    finally:
+        shutil.rmtree(stage, ignore_errors=True)
     return verified

@@ -40,6 +40,9 @@ def init_editorial_queue(db_path: Path = DEFAULT_DB) -> sqlite3.Connection:
             blueprint_path TEXT,
             status TEXT NOT NULL DEFAULT 'QUEUED',
             attempts INTEGER NOT NULL DEFAULT 0,
+            max_attempts INTEGER NOT NULL DEFAULT 3,
+            claimed_by TEXT,
+            claimed_at TEXT,
             last_error TEXT,
             intervention_note TEXT,
             created_at TEXT NOT NULL,
@@ -47,6 +50,12 @@ def init_editorial_queue(db_path: Path = DEFAULT_DB) -> sqlite3.Connection:
         );
         """
     )
+    conn.commit()
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(editorial_queue)").fetchall()}
+    for col_def in ("max_attempts INTEGER NOT NULL DEFAULT 3", "claimed_by TEXT", "claimed_at TEXT"):
+        col_name = col_def.split()[0]
+        if col_name not in cols:
+            conn.execute(f"ALTER TABLE editorial_queue ADD COLUMN {col_def}")
     conn.commit()
     return conn
 
@@ -99,12 +108,25 @@ def evaluate_scheduler_tick(
     drive_base: Path = Path(r"G:\Meu Drive\NEXUS_EXCHANGE\artifacts\beyond-default"),
     ollama_url: str = "http://127.0.0.1:11440/api/tags",
     require_ollama: bool = False,
+    enforce_recurring_flag: bool = False,
+    claim_worker_id: str | None = None,
 ) -> dict[str, Any]:
-    """Deterministic scheduling decision for one recurring editorial tick (never auto-publishes)."""
+    """Deterministic scheduling decision for one recurring editorial tick (never auto-publishes).
+
+    When enforce_recurring_flag=True, respects policy.recurring_enabled (returns RECURRING_DISABLED if False).
+    When claim_worker_id is provided, transactionally claims the selected QUEUED item to prevent double execution.
+    """
     conn = init_editorial_queue(db_path)
     try:
-        # 1. Concurrency lock check
-        lock = conn.execute("SELECT owner_run_id FROM factory_locks WHERE lock_name='production_loop'").fetchone()
+        if enforce_recurring_flag and not policy.recurring_enabled:
+            return {"action": "RECURRING_DISABLED", "recurring_enabled": False, "auto_publish": False}
+
+        # 1. Concurrency lock check (ignoring expired stale locks)
+        now_iso = _now()
+        lock = conn.execute(
+            "SELECT owner_run_id FROM factory_locks WHERE lock_name='production_loop' AND (expires_at IS NULL OR expires_at >= ?)",
+            (now_iso,),
+        ).fetchone()
         if lock:
             return {"action": "LOCKED", "owner_run_id": lock["owner_run_id"], "auto_publish": False}
 
@@ -155,12 +177,23 @@ def evaluate_scheduler_tick(
                 "auto_publish": False,
             }
 
-        # 6. Pick next QUEUED opportunity
+        # 6. Pick next QUEUED opportunity (respecting max_attempts; transactional claim if claim_worker_id set)
+        if claim_worker_id:
+            conn.execute("BEGIN IMMEDIATE")
         next_item = conn.execute(
-            "SELECT id, opportunity_id, topic, blueprint_path FROM editorial_queue WHERE status='QUEUED' ORDER BY id ASC LIMIT 1"
+            "SELECT id, opportunity_id, topic, blueprint_path, attempts, max_attempts FROM editorial_queue WHERE status='QUEUED' AND attempts < max_attempts ORDER BY id ASC LIMIT 1"
         ).fetchone()
         if not next_item:
+            if claim_worker_id:
+                conn.rollback()
             return {"action": "IDLE_EMPTY_QUEUE", "approved_stock": approved_stock, "auto_publish": False}
+
+        if claim_worker_id:
+            conn.execute(
+                "UPDATE editorial_queue SET status='CLAIMED', claimed_by=?, claimed_at=?, attempts=attempts+1, updated_at=? WHERE id=? AND status='QUEUED'",
+                (claim_worker_id, now_iso, now_iso, next_item["id"]),
+            )
+            conn.commit()
 
         return {
             "action": "READY_TO_PRODUCE",
@@ -168,9 +201,30 @@ def evaluate_scheduler_tick(
             "opportunity_id": next_item["opportunity_id"],
             "topic": next_item["topic"],
             "blueprint_path": next_item["blueprint_path"],
+            "claimed_by": claim_worker_id,
             "approved_stock": approved_stock,
             "produced_today": produced_today,
             "auto_publish": False,
         }
+    finally:
+        conn.close()
+
+
+def recover_stale_claims(max_age_seconds: int = 1800, *, db_path: Path = DEFAULT_DB) -> dict[str, Any]:
+    """Re-queue stale CLAIMED editorial items after crash/restart if attempts < max_attempts, else mark INTERVENTION_REQUIRED."""
+    from datetime import timedelta
+    cutoff = (datetime.now(timezone.utc) - timedelta(seconds=max_age_seconds)).isoformat()
+    conn = init_editorial_queue(db_path)
+    try:
+        requeued = conn.execute(
+            "UPDATE editorial_queue SET status='QUEUED', claimed_by=NULL, claimed_at=NULL, updated_at=? WHERE status='CLAIMED' AND claimed_at < ? AND attempts < max_attempts",
+            (_now(), cutoff),
+        ).rowcount
+        escalated = conn.execute(
+            "UPDATE editorial_queue SET status='INTERVENTION_REQUIRED', last_error='Exceeded max_attempts after stale claim', updated_at=? WHERE status='CLAIMED' AND claimed_at < ? AND attempts >= max_attempts",
+            (_now(), cutoff),
+        ).rowcount
+        conn.commit()
+        return {"requeued": requeued, "escalated": escalated}
     finally:
         conn.close()
