@@ -185,7 +185,8 @@ def mix_and_master(bp: EpisodeBlueprint, mix_wav: Path) -> None:
             "highpass=f=85,"
             "equalizer=f=3000:t=q:w=1.2:g=2.2,"
             "acompressor=threshold=-20dB:ratio=2.4:attack=10:release=120:makeup=1.5,"
-            f"loudnorm=I={bp.soundtrack.target_lufs}:TP={bp.soundtrack.true_peak_db}:LRA=7"
+            f"loudnorm=I={bp.soundtrack.target_lufs}:TP={bp.soundtrack.true_peak_db}:LRA=7,"
+            "alimiter=limit=0.68:attack=3:release=50:level=disabled"
         )
         subprocess.run(
             ["ffmpeg", "-v", "error", "-y", "-i", str(raw_out), "-af", af, "-ar", str(rate), "-ac", "1", str(mastered)],

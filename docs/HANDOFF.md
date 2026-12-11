@@ -1,6 +1,6 @@
 # NEXUS — Session Handoff
 
-**Data:** 11/12/2026 | **Branch:** `feat/autonomous-factory-sprint` | **Base:** `58c71f4` | **Custo adicional:** US$ 0
+**Data:** 11/12/2026 | **Branch:** `feat/autonomous-factory-sprint` | **Base:** `Creative Quality Sprint 01` | **Custo adicional:** US$ 0
 
 ## 1. Arquitetura e Responsabilidades
 - **Control Plane & API (`nexus/`, `dashboard/`):** FastAPI + SQLite + Dashboard React/Vite (aba `Fábrica` alimentada por `/api/doc-factory/overview`).
@@ -21,7 +21,8 @@
 
 | Capacidade | Status | Evidência / Referência |
 |---|---|---|
-| Documentary Engine (13 componentes + JSON Schema) | `TESTED` | `scripts/doc_factory/`, `episode-005` a `013` |
+| Documentary Engine (13 componentes + extensão cinematográfica opt-in) | `TESTED` | `scripts/doc_factory/`, `episode-005` a `013`, `quality-sprint-01` (A/B) |
+| Narration Engine (Kokoro-82M Apache-2.0 + Chatterbox MIT + fallback Piper) | `TESTED` | `narration_engine.py`, `D:\nexus-tts-env\`, `quality-sprint-01/narration-samples/` |
 | Autonomia Editorial Local (Ollama 8B + validadores negativos) | `TESTED` | `blueprint_generator.py`, `episode-012` (100% autônomo) |
 | Browser Capture Engine (Playwright isolado) | `TESTED` | `browser_capture.py`, Squoosh `-96.0%` (`episode-010`, `pilot-002`) |
 | Quality Intelligence Gate determinístico | `TESTED` | `quality_gate.py`, `test_quality_gate.py` |
@@ -38,6 +39,7 @@
 - **SQLite operacional:** `data/doc_factory.sqlite3` (runs, checkpoints, fila editorial, distribuição/snapshots) e `data/persona_registry.sqlite3` (personas). Não versionados no Git.
 - **Exchange (`G:\Meu Drive\NEXUS_EXCHANGE\artifacts\`):**
   - `beyond-default/episode-001` a `episode-013` (13 episódios completos, 9 arquivos cada: `final.mp4`, `contact-sheet.png`, `thumbnail.png`, `script.txt`, `caption.txt`, `sources.json`, `rights.json`, `qa.json`, `publish-handoff.json`).
+  - `beyond-default/quality-sprint-01/` (piloto comparativo: `baseline-ep001-reference/`, `version-a-cinematic/`, `version-b-dynamic/`, `narration-samples/`, `COMPARISON_REPORT.md`, `benchmark.json`).
   - `persona-factory/pilot-001` (10 arquivos) e `pilot-002` (13 arquivos).
 - **Contrato MUSE:** `publish-handoff.json` gerado em todo artefato com `publication_authorized: false`. Reconciliação e snapshots `24h`/`72h`/`7d` validados via fixtures isoladas (`test_distribution_loop.py`).
 

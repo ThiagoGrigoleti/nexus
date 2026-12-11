@@ -69,6 +69,24 @@
 - **VLM 3B local (`PARTIAL`):** rápido (~2s), porém insuficiente para substituir validadores determinísticos de tipografia ou revisão humana (`publication_authorized: false`).
 - **Handoff de sessão:** consulte [AGENTS.md](AGENTS.md), [docs/HANDOFF.md](docs/HANDOFF.md) e [docs/ROADMAP.md](docs/ROADMAP.md) para retomada completa em nova sessão.
 
+# NEXUS · Creative Quality Sprint 01 · 11/12/2026
+
+## Entrega validada (branch `feat/autonomous-factory-sprint`)
+
+- **Diagnóstico Criativo (Baseline confirmado):** Episódio `001` (*What actually happens when you click a link?*, publicado no TikTok `@beyond.default` em `10/12/2026 19:12 -03`) auditado ao lado do Episódio `013`. Causas mapeadas: estética de slides planos, barra verde `wipe` repetida em 100% dos cortes, zoom achatado sem parallax, Piper `kathleen` monótono, legendas estáticas sem quebra por pontuação e SFX repetitivo.
+- **Narration Engine (`scripts/doc_factory/narration_engine.py`, `benchmark_narration.py`):** ambientes isolados em `D:\nexus-tts-env\` (`venv-kokoro` e `venv-chatterbox`, `.venv` e `C:\` preservados). Benchmark real na RTX 4060 Ti 8GB (6 WAVs em `quality-sprint-01/narration-samples/`): **Kokoro-82M (Apache-2.0)** venceu tecnicamente (`3.76–4.59s`, `832–867 MB` VRAM, `1.000` Whisper ASR nas 4 vozes nativas `af_heart`, `am_michael`, `af_bella`, `am_fenrir`, sem clonagem de voz real) frente ao **Chatterbox Turbo 350M (MIT)** (`23.77s`, `3114 MB` VRAM, `0.968` ASR) e ao baseline **Piper** (`0.966` ASR, mantido como fallback automático).
+- **Evolução do Renderer Procedural & Áudio (100% opt-in, retrocompatível):** `schema.py`, `procedural_editorial.py`, `primitives.py`, `audio_mix.py`, `pipeline.py` e `component_catalog.json` estendidos com temas (`dark_editorial`, `warm_slate`, `spotlight`, `paper`), `chrome: minimal`, parallax 2.5D por `depth`, pan/focus motivados, easings (`ease_out`, `expo_out`, `back_out`), animações (`pop`, `slide_left/right`, `wipe_x/y`, `zoom_in`, `pulse`, `typewriter`), transições conectadas (`dissolve`, `push_left`, `push_up`, `curtain`, `zoom_through`), legendas cinéticas com destaque ativo por palavra, `media_frame` frameless, trilhas harmônicas (`cinematic_doc`, `kinetic_pulse`), 5 novos SFX (`whoosh`, `thump`, `shutter`, `chime`, `riser`) e brickwall `alimiter` para true-peak mobile. Padrão global mantido intacto até avaliação do operador.
+- **Piloto Comparativo (`NEXUS_EXCHANGE/artifacts/beyond-default/quality-sprint-01/`):**
+  - `baseline-ep001-reference/`: referência intacta do Ep. 001 (original não sobrescrito).
+  - `version-a-cinematic/`: 43s, 6 atos, Kokoro `am_michael`, 3 placas SSD-1B frameless, `-16.4 LUFS`, `-2.3 dBFS`, ASR `0.978`, `READY_FOR_REVIEW`.
+  - `version-b-dynamic/`: 39s, 8 cenas rápidas, Kokoro `af_heart`, retenção cinética, `-16.6 LUFS`, `-1.4 dBFS`, ASR `0.988`, `READY_FOR_REVIEW`.
+  - `narration-samples/` + `COMPARISON_REPORT.md` + `benchmark.json`.
+- **Regressão:** `25 passed` + smoke FastAPI OK. Custo adicional: US$ 0. `publication_authorized: false`.
+
+## Em aberto / Fronteira perceptiva
+
+- Escuta humana obrigatória pelo operador das 6 amostras WAV e das mixagens finais das versões A e B antes de ativar Kokoro/direção cinematográfica como padrão global ou autorizar publicação.
+
 
 
 
