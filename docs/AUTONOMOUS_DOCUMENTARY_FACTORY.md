@@ -19,7 +19,15 @@ Operational guide for the reusable Beyond Default documentary pipeline (`scripts
 - Episodes `001`–`004`, MUSE contracts, Trend Radar, Monid, Gateway, operational database.
 
 ## Reusable Component Catalog (`sprites.*.kind`)
-`dossier_card`, `split_compare`, `flow_diagram`, `grid_matrix`, `concentric_diagram`, `timeline_strip`, `bar_chart`, `torn_cutout`, `tech_device` (`floppy`, `shield`, `stamp`, `camera_lens`), `map_panel`, `checklist_card`, `media_frame` (safe relative local media only).
+`dossier_card`, `split_compare`, `flow_diagram`, `grid_matrix`, `concentric_diagram`, `timeline_strip`, `bar_chart`, `torn_cutout`, `tech_device` (`floppy`, `shield`, `stamp`, `camera_lens`), `map_panel`, `checklist_card`, `evidence_board`, `media_frame` (safe relative local media only), plus `footage` (`.mp4`/`.mov` relative clips).
+
+## Additional Factory Modules
+- `scripts/doc_factory/creative_intelligence.py`: Trend Radar topic selection, deduplication, pacing/diversity checks, and local Ollama gateway probe.
+- `scripts/doc_factory/browser_capture.py`: Isolated Playwright browser capture engine + verified Squoosh compression pilot.
+- `scripts/doc_factory/quality_gate.py`: Deterministic Quality Intelligence Gate (`READY_FOR_REVIEW` / `REJECTED`), separated from multimodal and human approval.
+- `scripts/doc_factory/production_loop.py`: SQLite-checkpointed, lock-protected, idempotent 1-episode production loop (`data/doc_factory_ops.sqlite3`).
+- `scripts/doc_factory/distribution_loop.py`: Unique per-platform MUSE distribution queue, explicit operator authorization, result reconciliation, and `24h`/`72h`/`7d` performance snapshots.
+- Dashboard integration: `GET /api/doc-factory/overview` + `Fábrica` tab in `dashboard/src/doc_factory.tsx`.
 
 ## CLI Usage
 

@@ -16,3 +16,22 @@
 - A homologação remota usa modelos gratuitos sob limites do provedor. Qualidade editorial exige revisão de rascunhos e verificação de evidência antes de uso em produção.
 - [Comandos, desenho e integração](docs/phase3.md). Dashboard da prova em `http://127.0.0.1:8771/`.
 
+# NEXUS · Autonomous Factory Sprint · 10/12/2026
+
+## Entrega validada (branch `feat/autonomous-factory-sprint`)
+
+- **Documentary Engine (`scripts/doc_factory/`):** 13 componentes procedurais declarativos (incluindo `evidence_board`, `media_frame` e suporte a `footage`), schema JSON estrito sem execução arbitrária de código, trilha com ducking sob voz e masterização mobile `-16 LUFS`.
+- **Creative Intelligence (`creative_intelligence.py`):** seleção e deduplicação automática sobre `NEXUS_EXCHANGE/reports/opportunities.json`, verificação de ritmo/hook/diversidade visual e sonda não destrutiva do gateway Ollama local (com fallback declarativo explícito quando offline).
+- **Browser Capture Engine (`browser_capture.py`):** captura Playwright em perfil isolado validada no piloto Squoosh (`3,991,720 bytes -> 161,424 bytes`, `-96.0%` em MozJPEG Q=75), exportando `squoosh-capture.mp4` inserido no compositor.
+- **Quality Intelligence Gate (`quality_gate.py`):** validação determinística de resolução, FPS, decode integral, frames vazios, área segura, pausas, clipping/LUFS, ASR e direitos (`READY_FOR_REVIEW` / `REJECTED`), separada de aprovação humana (`publication_authorized: false`).
+- **Autonomous Production & Distribution Loops (`production_loop.py`, `distribution_loop.py`):** execução SQLite idempotente, trava concorrente, retomada sem regenerar artefatos válidos, fila única por plataforma, reconciliação MUSE e snapshots `24h`/`72h`/`7d` preservando métricas ausentes como `null`.
+- **Dashboard Operacional:** endpoint `/api/doc-factory/overview` e aba `Fábrica` integrados ao React/Vite existente (`npm run build` OK).
+- **Episódios sincronizados no Drive (002–010):** episódios `005–008` (100% declarativos), `009` (`replace-one-tool`, via loop SQLite) e `010` (`one-tab-tool`, combinando animação editorial + footage real do Squoosh). Custo adicional: US$ 0. Publicação mantida desautorizada.
+
+## Em aberto
+
+- Escuta humana da mixagem final e aprovação explícita do operador antes de qualquer publicação.
+- Ollama local (`127.0.0.1:11440` / `11434`) estava indisponível na execução; autoria de roteiro/blueprint mantém entrada declarativa manual até ativação do serviço local.
+- Avaliação multimodal (VLM) não executada por ausência de VLM gratuito local homologado.
+
+
