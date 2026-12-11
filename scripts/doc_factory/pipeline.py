@@ -15,6 +15,7 @@ from pathlib import Path
 
 from .audio_mix import mix_and_master
 from .primitives import render_sprite, render_thumbnail
+from .quality_gate import evaluate_quality_gate
 from .schema import EpisodeBlueprint
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -264,6 +265,9 @@ def run_qa(bp: EpisodeBlueprint, ep_dir: Path, visual_review_note: str) -> dict:
         "publication_authorized": False,
         "sha256": hashes,
     }
+    gate = evaluate_quality_gate(bp, ep_dir, qa, episodes_root=ep_dir.parent)
+    qa["gate_state"] = gate["gate_state"]
+    qa["quality_intelligence"] = gate
     (ep_dir / "qa.json").write_text(json.dumps(qa, indent=2), encoding="utf-8")
 
     drive_dir = DRIVE_BASE / f"episode-{bp.episode_num}"
