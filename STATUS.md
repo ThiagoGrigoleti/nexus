@@ -126,6 +126,22 @@
 
 - Escuta humana obrigatória pelo operador antes de qualquer publicação (`publication_authorized: false`); nenhum dado orgânico real coletado ainda (`experiment_metrics` permanece vazio até publicação autorizada).
 
+# NEXUS · Operational Stabilization Sprint · 11/12/2026
+
+## Entrega validada (branch `feat/autonomous-factory-sprint`, pós-auditoria Codex `codex-operational-audit-001.md`)
+
+- **P0 — Reconciliação de Publicações (`scripts/doc_factory/distribution_loop.py`):** exige `publication_authorized=1`, `authorized_by`, `account_handle`, correspondência estrita de `sha256` e `external_post_id` verificável para `CONFIRMED`; diferencia `SCHEDULED`, `REPORTED` e `CONFIRMED`; aplica transições monotônicas (rejeita regressão pós-confirmação) e deduplicação via tabela `distribution_events`.
+- **P0 — Retomada de Produção & Integridade (`scripts/doc_factory/production_loop.py`, `pipeline.py`):** checkpoint atômico com `stage_hashes` (revalida tamanho > 0, hash por estágio e `ffprobe` no `render`; nunca pula `render`/`qa`/`sync` com MP4 zerado ou corrompido), QA *fail-closed* (`{}` retorna `REJECTED`), trava com lease/expiração (`expires_at`), timeouts explícitos em subprocessos FFmpeg/render e `sync_to_drive` via staging atômico.
+- **P1 — Autonomia Operacional & Auditoria (`scripts/doc_factory/editorial_scheduler.py`, `operational_stabilization_audit.py`):** `recurring_enabled` efetivamente bloqueia ticks recorrentes quando falso (`RECURRING_DISABLED`), claim transacional (`BEGIN IMMEDIATE` + `claimed_by`) evita dupla execução e `recover_stale_claims()` recupera falhas/reinicializações. Evidência controlada e inventário real (n8n `5678` e API `8765` offline; 0 execuções em Poll Muse/Office Report) salvos em `NEXUS_EXCHANGE/reports/operational-stabilization-001/p1-recurring-audit.json`.
+- **P2 — Inventário de Estoque & Handoff Consolidado (`p2-stock-inventory-and-muse-handoff.json`, `muse-consolidated-handoff-7d.md`):** 24 ativos classificados (`PUBLISHED_CONFIRMED=1`, `SCHEDULED=3`, `READY_FOR_REVIEW=19`, `AWAITING_CORRECTION=1`, `APPROVED=0`), suficientes para >7 dias em Beyond Default e Canto Funcional sem produzir novos vídeos (`publication_authorized: false`).
+- **P3 — Primeira Transação Rastreável (`p3-monetization-first-transaction.json`):** `BLOCKED_NO_APPROVED_OFFER` (`approved_offers=0`, `verified_revenue_brl=0.0`). Cadeia verificável e requisitos objetivos para desbloqueio pelo operador/Muse documentados, sem transações simuladas.
+- **Regressão:** `34 passed` (inclui `tests/test_operational_stabilization.py` reproduzindo exatamente os defeitos P0/P1 do Codex) + smoke FastAPI OK. Custo adicional: US$ 0.
+
+## Bloqueios Reais em Aberto
+
+- Nenhuma conta comercial ativa para Canto Funcional (`@cantofuncional.br`), YouTube (`@beyonddefaultmedia`) ou Instagram (`@beyond.default`).
+- Zero ofertas/programas de afiliação aprovados; nenhuma receita verificada (`R$ 0,00`); publicação automática mantida desligada (`publication_authorized: false`).
+
 
 
 

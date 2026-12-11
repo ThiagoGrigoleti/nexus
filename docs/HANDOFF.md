@@ -1,6 +1,6 @@
 # NEXUS — Session Handoff
 
-**Data:** 11/12/2026 | **Branch:** `feat/autonomous-factory-sprint` | **Base:** `Organic Creative Experimentation Sprint` | **Custo adicional:** US$ 0
+**Data:** 11/12/2026 | **Branch:** `feat/autonomous-factory-sprint` | **Base:** `Operational Stabilization Sprint` | **Custo adicional:** US$ 0
 
 ## 1. Arquitetura e Responsabilidades
 - **Control Plane & API (`nexus/`, `dashboard/`):** FastAPI + SQLite + Dashboard React/Vite (aba `Fábrica` alimentada por `/api/doc-factory/overview`).
@@ -26,7 +26,7 @@
 | Autonomia Editorial Local (Ollama 8B + validadores negativos) | `TESTED` | `blueprint_generator.py`, `episode-012` (100% autônomo) |
 | Browser Capture Engine (Playwright isolado) | `TESTED` | `browser_capture.py`, Squoosh `-96.0%` (`episode-010`, `pilot-002`) |
 | Quality Intelligence Gate determinístico | `TESTED` | `quality_gate.py`, `test_quality_gate.py` |
-| Production Loop + Editorial Scheduler + Distribution Loop | `TESTED` | `production_loop.py`, `editorial_scheduler.py`, `distribution_loop.py` |
+| Production Loop + Editorial Scheduler + Distribution Loop (P0/P1 estabilizados) | `TESTED` | `production_loop.py`, `editorial_scheduler.py`, `distribution_loop.py`, `test_operational_stabilization.py` |
 | Local Visual Infra & Asset Factory (RTX 4060 Ti + SSD-1B) | `TESTED` | `asset_factory.py`, `episode-013` (`3.43–3.62s/img`, `5.76 GB` VRAM) |
 | Persona Registry + Pilots 001 (2D) e 002 (Fotorrealista) | `TESTED` | `persona-factory/pilot-001` (10 arqs), `pilot-002` (13 arqs) |
 | QA Multimodal Local (`qwen2.5vl:3b`) | `PARTIAL` | `multimodal_qa.py` roda em `0.3–2.0s`, mas não pegou `snake_case` do ep. 011 |
@@ -44,6 +44,7 @@
   - `beyond-default/quality-sprint-01/` (piloto comparativo: `baseline-ep001-reference/`, `version-a-cinematic/`, `version-b-dynamic/`, `narration-samples/`, `COMPARISON_REPORT.md`, `benchmark.json`).
   - `shop-factory/launch-001/` (Canto Funcional v2 corrigido com `asr-transcript.json`, originais preservados em `launch-001-original-casa-em-ordem/`).
   - `creative-experiments/batch-001/` (6 novos criativos `READY_FOR_REVIEW`: 2 carrosséis nativos 6 PNGs + 4 vídeos curtos 18s A/B de hook, `experiment-manifest.json`, `distribution-calendar.md`/`.json`).
+  - `reports/operational-stabilization-001/` (`p1-recurring-audit.json`, `p2-stock-inventory-and-muse-handoff.json`, `p3-monetization-first-transaction.json`, `muse-consolidated-handoff-7d.md`).
   - `persona-factory/pilot-001` (10 arquivos) e `pilot-002` (13 arquivos).
 - **Contrato MUSE:** `publish-handoff.json` gerado em todo artefato com `publication_authorized: false`. Reconciliação e snapshots `24h`/`72h`/`7d` validados via fixtures isoladas (`test_distribution_loop.py`).
 
