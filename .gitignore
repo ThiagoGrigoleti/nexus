@@ -54,4 +54,10 @@ __pycache__/
 !/data/beyond-default/episode-001/qa.json
 node_modules/
 dist/
+*.wav
+*.onnx
+*.pt
+*.cookies
+.playwright-profile/
+
 

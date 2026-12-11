@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "episode_num": "099",
+  "project_id": "beyond-default-example-099",
+  "title": "Example declarative episode.",
+  "scope": "Minimal valid example demonstrating the declarative documentary blueprint contract.",
+  "footer": "FIELD NOTES  /  EXAMPLE",
+  "duration": 30,
+  "fps": 30,
+  "caption_body": "An example Beyond Default field note built declaratively with NEXUS doc_factory.",
+  "hashtags": ["#BeyondDefault", "#FieldNotes"],
+  "sources": [
+    {
+      "id": "EXAMPLE-SRC-1",
+      "url": "https://developer.mozilla.org/en-US/",
+      "supports": "Primary reference placeholder for schema validation."
+    },
+    {
+      "id": "EXAMPLE-SRC-2",
+      "url": "https://www.w3.org/",
+      "supports": "Secondary reference placeholder for schema validation."
+    }
+  ],
+  "notes": ["Example blueprint for CLI validation and onboarding."],
+  "sprites": {
+    "card_intro": {
+      "kind": "dossier_card",
+      "size": [904, 500],
+      "params": {
+        "tab": "EXAMPLE FILE",
+        "headline": "DECLARATIVE PIPELINE",
+        "box_title": "NO CUSTOM PYTHON NEEDED",
+        "lines": ["1. AUTHOR BLUEPRINT.JSON", "2. RUN DOC_FACTORY_CLI", "3. INSPECT & RENDER"],
+        "footer": "ZERO ARBITRARY CODE EXECUTION"
+      }
+    },
+    "flow_mid": {
+      "kind": "flow_diagram",
+      "size": [904, 520],
+      "params": {
+        "header": "END-TO-END FLOW",
+        "orientation": "vertical",
+        "steps": [
+          {"badge": "01", "title": "BLUEPRINT JSON", "sub": "VALIDATED BY PYDANTIC", "fill": "warm"},
+          {"badge": "02", "title": "ASSETS + AUDIO", "sub": "PILLOW + PIPER + MOBILE MASTER", "fill": "accent"},
+          {"badge": "03", "title": "RENDER + QA + DRIVE", "sub": "H.264 + ASR + SHA-256", "fill": "ink"}
+        ]
+      }
+    },
+    "check_end": {
+      "kind": "checklist_card",
+      "size": [904, 460],
+      "params": {
+        "header": "READY FOR REVIEW",
+        "rows": [
+          {"tag": "QA", "title": "FULL DECODE + ASR + LUFS", "sub": "AUTOMATED CHECKS"},
+          {"tag": "SAFE", "title": "PUBLICATION UNAUTHORIZED", "sub": "OPERATOR APPROVAL REQUIRED", "accent": true}
+        ]
+      }
+    }
+  },
+  "thumbnail": {
+    "kicker": "99  /  EXAMPLE",
+    "headline_top": "Declarative",
+    "headline_bottom": "documentaries.",
+    "highlight_width": 780,
+    "hero_sprites": [{"asset": "card_intro", "position": [88, 650]}],
+    "pill_text": "NEXUS DOC FACTORY"
+  },
+  "scenes": [
+    {
+      "start": 0,
+      "duration": 10,
+      "camera": 0.035,
+      "transition": "cut",
+      "elements": [
+        {"type": "text", "position": [88, 224], "size": [900, 30], "text": "01  /  INTRO", "animation": "rise", "face": "mono", "color": "muted"},
+        {"type": "text", "position": [88, 286], "size": [904, 108], "text": "Declarative video.", "animation": "rise", "face": "serif"},
+        {"type": "sprite", "position": [88, 520], "size": [904, 500], "asset": "card_intro", "delay": 0.05, "animation": "rise"}
+      ]
+    },
+    {
+      "start": 10,
+      "duration": 10,
+      "camera": 0.035,
+      "transition": "wipe",
+      "elements": [
+        {"type": "text", "position": [88, 224], "size": [900, 30], "text": "02  /  PIPELINE", "animation": "rise", "face": "mono", "color": "muted"},
+        {"type": "text", "position": [88, 286], "size": [904, 108], "text": "Reusable blocks.", "animation": "rise", "face": "serif"},
+        {"type": "sprite", "position": [88, 500], "size": [904, 520], "asset": "flow_mid", "delay": 0.05, "animation": "rise"}
+      ]
+    },
+    {
+      "start": 20,
+      "duration": 10,
+      "camera": 0.03,
+      "transition": "wipe",
+      "elements": [
+        {"type": "text", "position": [88, 224], "size": [900, 30], "text": "03  /  DELIVERY", "animation": "rise", "face": "mono", "color": "muted"},
+        {"type": "text", "position": [88, 286], "size": [904, 108], "text": "Ready for review.", "animation": "rise", "face": "serif"},
+        {"type": "sprite", "position": [88, 540], "size": [904, 460], "asset": "check_end", "delay": 0.05, "animation": "rise"}
+      ]
+    }
+  ],
+  "narration": [
+    {"start": 0.3, "text": "This example demonstrates a declarative documentary blueprint."},
+    {"start": 10.3, "text": "Reusable editorial components eliminate repetitive sprite code."},
+    {"start": 20.3, "text": "Rendering, quality checks, and Drive sync run deterministically."}
+  ],
+  "audio": [
+    {"at": 0.3, "effect": "tick"},
+    {"at": 10.0, "effect": "swipe"},
+    {"at": 20.0, "effect": "stamp"}
+  ],
+  "soundtrack": {
+    "preset": "minimal_grid",
+    "bed_gain": 0.011,
+    "target_lufs": -16.0,
+    "true_peak_db": -1.5
+  },
+  "publication_authorized": false
+}
