@@ -1,6 +1,6 @@
 # NEXUS — Session Handoff
 
-**Data:** 11/12/2026 | **Branch:** `feat/autonomous-factory-sprint` | **Base:** `Creative Quality Sprint 01` | **Custo adicional:** US$ 0
+**Data:** 11/12/2026 | **Branch:** `feat/autonomous-factory-sprint` | **Base:** `Shop Factory Launch 01` | **Custo adicional:** US$ 0
 
 ## 1. Arquitetura e Responsabilidades
 - **Control Plane & API (`nexus/`, `dashboard/`):** FastAPI + SQLite + Dashboard React/Vite (aba `Fábrica` alimentada por `/api/doc-factory/overview`).
@@ -33,13 +33,15 @@
 | Consistência facial fotorrealista multi-ângulo (sem LoRA) | `PARTIAL` | `consistency-review.json`: estilo coerente, deriva facial leve |
 | Lip-sync neural local (MuseTalk) no Windows | `BLOCKED` | Exige Python 3.10 + `mmcv`/`mmpose` CUDA compilados; usado warp mandibular |
 | Publicação automática / Produção recorrente ativa | `PLANNED` | Mantidos desligados (`publication_authorized: false`, `recurring_enabled: false`) |
-| Shop Factory, Creative Factory e Commerce Factory | `PLANNED` | Ver `docs/ROADMAP.md` |
+| Shop Factory Brasil (`Casa em Ordem`, `pt-BR`, SQLite comercial + 3 vídeos) | `TESTED` | `configs/shop_factory_br.json`, `scripts/shop_factory/`, `shop-factory/launch-001/` |
+| Creative Factory e Commerce Factory | `PLANNED` | Ver `docs/ROADMAP.md` |
 
 ## 3. Banco Operacional e Contrato Google Drive / MUSE
 - **SQLite operacional:** `data/doc_factory.sqlite3` (runs, checkpoints, fila editorial, distribuição/snapshots) e `data/persona_registry.sqlite3` (personas). Não versionados no Git.
 - **Exchange (`G:\Meu Drive\NEXUS_EXCHANGE\artifacts\`):**
   - `beyond-default/episode-001` a `episode-013` (13 episódios completos, 9 arquivos cada: `final.mp4`, `contact-sheet.png`, `thumbnail.png`, `script.txt`, `caption.txt`, `sources.json`, `rights.json`, `qa.json`, `publish-handoff.json`).
   - `beyond-default/quality-sprint-01/` (piloto comparativo: `baseline-ep001-reference/`, `version-a-cinematic/`, `version-b-dynamic/`, `narration-samples/`, `COMPARISON_REPORT.md`, `benchmark.json`).
+  - `shop-factory/launch-001/` (estratégia da marca, foto de perfil, bio, pesquisa SoldTrack com 12 candidatos, amostras WAV `pt-BR`, 3 vídeos completos A/B/C com QA/MUSE handoffs e calendário editorial de 7 dias).
   - `persona-factory/pilot-001` (10 arquivos) e `pilot-002` (13 arquivos).
 - **Contrato MUSE:** `publish-handoff.json` gerado em todo artefato com `publication_authorized: false`. Reconciliação e snapshots `24h`/`72h`/`7d` validados via fixtures isoladas (`test_distribution_loop.py`).
 

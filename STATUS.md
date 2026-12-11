@@ -87,6 +87,25 @@
 
 - Escuta humana obrigatória pelo operador das 6 amostras WAV e das mixagens finais das versões A e B antes de ativar Kokoro/direção cinematográfica como padrão global ou autorizar publicação.
 
+# NEXUS · Shop Factory Launch 01 · 11/12/2026
+
+## Entrega validada (branch `feat/autonomous-factory-sprint`)
+
+- **Inteligência Comercial (`soldtrack.io`, coleta pública de 11/12/2026 06h BRT):** 12 candidatos reais de Casa no TikTok Shop Brasil exportados em `commercial-research.json`/`.md`, separando explicitamente crescimento mensal (`1–11/12/2026`: 904 produtos ativos, +384,8 mil un., preço típico `R$ 25,67`, 56% até `R$ 20`) de vendas acumuladas. Campos não públicos (`commission_pct`, `sample_available`, SKUs não explícitos e URLs de criadores) mantidos estritamente como `null`.
+- **Nova Marca Independente (`configs/shop_factory_br.json`):** **Casa em Ordem** (`@casaemordem.br`, provisório, `account_created: false`, `publication_authorized: false`), mercado `BR`/`pt-BR`, paleta própria (linho `#f5f0e6`, grafite `#1e2421`, terracota `#d96b38`), foto de perfil original SSD-1B, bio, estratégia orgânica pré-elegibilidade e monetização pós-elegibilidade. Beyond Default preservada intacta.
+- **Voz `pt-BR` homologada:** **Kokoro-82M** (`hexgrad/Kokoro-82M`, **Apache-2.0**, `lang_code="p"`, vozes nativas `pf_dora` e `pm_alex`, sem clonagem de voz real e bloqueio contra fallback em inglês). Amostras WAV salvas em `launch-001/narration-ptbr-samples/`.
+- **Infraestrutura Comercial Mínima (`scripts/shop_factory/store.py`):** SQLite `data/shop_factory.sqlite3` com 6 tabelas (`shop_profiles=1`, `shop_products=12`, `shop_offers=12`, `shop_creatives=3`, `shop_metrics=0`, `shop_commissions=0`), zero integrações fictícias.
+- **3 Vídeos Verticais Originais `pt-BR` (`NEXUS_EXCHANGE/artifacts/shop-factory/launch-001/`):**
+  - **Vídeo A (`video-a-organizacao-cozinha/`, 26s, `pf_dora`):** `-17.6 LUFS`, `-3.3 dBFS`, ASR `0.928`, `READY_FOR_REVIEW`.
+  - **Vídeo B (`video-b-apto-pequeno/`, 28s, `pm_alex`):** `-17.1 LUFS`, `-3.3 dBFS`, ASR `0.835`, `READY_FOR_REVIEW`.
+  - **Vídeo C (`video-c-categoria-potes/`, 26s, `pf_dora`):** `-17.6 LUFS`, `-3.3 dBFS`, ASR `0.817`, `READY_FOR_REVIEW`.
+  - Pacote completo com contact sheets, thumbnails, roteiros, legendas, QA, direitos, handoffs MUSE (`publication_authorized: false`) e calendário editorial de 7 dias.
+- **Regressão:** `28 passed` + smoke FastAPI OK. Custo adicional: US$ 0.
+
+## Em aberto / Fronteira perceptiva
+
+- Escuta humana das amostras WAV `pt-BR` e dos 3 MP4s, criação manual da conta pelo operador e aprovação explícita antes de qualquer publicação ou afiliação.
+
 
 
 

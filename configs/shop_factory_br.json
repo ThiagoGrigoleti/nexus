@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "factory_id": "shop-factory-br-01",
+  "publication_authorized": false,
+  "auto_publish": false,
+  "market": "BR",
+  "language": "pt-BR",
+  "niche": "casa, organização, utilidades domésticas e soluções práticas de baixo custo",
+  "brand": {
+    "provisional_name": "Casa em Ordem",
+    "provisional_handle": "@casaemordem.br",
+    "alternatives": [
+      "Apto Prático",
+      "Ordem & Casa",
+      "Canto Funcional",
+      "Dia a Dia em Ordem"
+    ],
+    "account_created": false,
+    "bio": "Ideias reais de organização e casa prática. Soluções simples que cabem no apê.",
+    "audience": {
+      "primary": "Adultos brasileiros de 22 a 42 anos em apartamentos compactos e casas urbanas",
+      "pains": [
+        "Bancada de cozinha e pia sempre lotadas",
+        "Falta de espaço em armários, geladeira e quarto pequeno",
+        "Limpeza diária demorada e cansativa",
+        "Orçamento apertado para melhorar o conforto da casa (busca por soluções de R$ 12 a R$ 45)"
+      ],
+      "tone": "Direto, útil, acolhedor, sem promessas milagrosas e sem jargão de venda forçada"
+    },
+    "visual_identity": {
+      "palette": {
+        "paper": "#f5f0e6",
+        "ink": "#1e2421",
+        "muted": "#5c635c",
+        "accent": "#d96b38"
+      },
+      "style_notes": "Editorial doméstico brasileiro contemporâneo: linho quente, grafite escuro e terracota vibrante; artes conceituais minimalistas e diagramas claros sem estética de slideshow."
+    },
+    "narration": {
+      "engine": "kokoro",
+      "model_id": "hexgrad/Kokoro-82M",
+      "license": "Apache-2.0",
+      "lang_code": "p",
+      "asr_language": "pt",
+      "primary_voice": "pf_dora",
+      "secondary_voice": "pm_alex",
+      "voice_cloning": false
+    },
+    "editorial_formats": [
+      {
+        "id": "A_dica_pratica",
+        "name": "Dica Prática de Organização",
+        "duration_target": "22-28s",
+        "goal": "Alto salvamento e compartilhamento com passo a passo imediato"
+      },
+      {
+        "id": "B_apto_pequeno",
+        "name": "Engenharia de Apto Pequeno",
+        "duration_target": "25-32s",
+        "goal": "Explicação visual de aproveitamento de espaço com diagramas e parallax"
+      },
+      {
+        "id": "C_categoria_util",
+        "name": "Descoberta de Categoria Útil",
+        "duration_target": "24-30s",
+        "goal": "Educar sobre critérios práticos de compra em categorias com alta demanda real no Brasil"
+      }
+    ],
+    "growth_strategy_pre_eligibility": [
+      "Publicar 1 vídeo/dia focado em utilidade pura (zero links comerciais forçados antes da elegibilidade).",
+      "Priorizar salvamentos e retenção nos primeiros 3 segundos (dor doméstica concreta -> estrutura visual clara).",
+      "Alternar os 3 formatos editoriais para mapear quais temas geram mais seguidores qualificados."
+    ],
+    "monetization_strategy_post_eligibility": [
+      "Ativar afiliação oficial no TikTok Shop Brasil somente após elegibilidade da conta e aprovação explícita do operador.",
+      "Priorizar produtos de ticket R$ 12–45 com aceleração recente verificada (SoldTrack) e alta utilidade demonstrável.",
+      "Solicitar amostras físicas reais antes de gravar demonstrações de produto; nunca fabricar resultados ou reviews."
+    ]
+  }
+}

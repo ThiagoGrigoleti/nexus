@@ -246,6 +246,7 @@ def synthesize_batch(
     engine: EngineName = "piper",
     voice: str | None = None,
     speed: float = 1.0,
+    lang_code: str = "a",
     allow_fallback: bool = True,
     audio_prompt_path: str | None = None,
 ) -> dict[str, Any]:
@@ -256,7 +257,8 @@ def synthesize_batch(
     actual = engine
     fallback_used = False
     fallback_reason: str | None = None
-    resolved_voice = voice or ENGINE_METADATA[engine]["default_voice"]
+    default_v = "pf_dora" if (engine == "kokoro" and lang_code == "p") else ENGINE_METADATA[engine]["default_voice"]
+    resolved_voice = voice or default_v
 
     t0 = time.perf_counter()
     try:
@@ -268,7 +270,7 @@ def synthesize_batch(
             stats = _run_isolated_worker(
                 KOKORO_PY,
                 _KOKORO_WORKER,
-                {"items": items, "voice": resolved_voice, "speed": speed, "lang_code": "a"},
+                {"items": items, "voice": resolved_voice, "speed": speed, "lang_code": lang_code},
             )
         elif engine == "chatterbox_turbo":
             if not CHATTERBOX_PY.exists():

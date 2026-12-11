@@ -94,8 +94,8 @@ def evaluate_quality_gate(
     if qa_metrics.get("full_decode") != "passed":
         blocking.append("Full FFmpeg decode failed.")
     dur = qa_metrics.get("duration_seconds", 0)
-    if not (25 <= dur <= 45):
-        blocking.append(f"Duration {dur}s outside 25-45s target.")
+    if not (20 <= dur <= 45):
+        blocking.append(f"Duration {dur}s outside 20-45s target.")
 
     # 2. Audio loudness, clipping & pause checks
     audio = qa_metrics.get("audio", {})

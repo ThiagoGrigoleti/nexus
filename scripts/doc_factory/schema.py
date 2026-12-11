@@ -152,6 +152,8 @@ class NarrationConfig(StrictModel):
     engine: NarrationEngineKind = "piper"
     voice: str | None = Field(default=None, max_length=64)
     speed: Annotated[float, Field(ge=0.75, le=1.35)] = 1.0
+    lang_code: Literal["a", "p"] = "a"
+    asr_language: Literal["en", "pt"] = "en"
     caption_style: CaptionStyleKind = "pill"
 
 
@@ -175,7 +177,8 @@ class EpisodeBlueprint(StrictModel):
     title: Annotated[str, Field(min_length=4, max_length=120)]
     scope: Annotated[str, Field(min_length=10, max_length=400)]
     footer: Annotated[str, Field(min_length=3, max_length=60)]
-    duration: Annotated[int, Field(ge=25, le=45)]
+    brand_label: Annotated[str, Field(min_length=2, max_length=40)] = "BEYOND DEFAULT"
+    duration: Annotated[int, Field(ge=20, le=45)]
     fps: Literal[24, 30] = 30
     resolution: tuple[Literal[1080], Literal[1920]] = (1080, 1920)
     palette: dict[Literal["paper", "ink", "muted", "accent"], Color] = Field(

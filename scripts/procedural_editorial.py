@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import unicodedata
 import wave
 from functools import lru_cache
 from pathlib import Path
@@ -104,6 +105,8 @@ class NarrationSettings(Record):
     engine: Literal["piper", "kokoro", "chatterbox_turbo"] = "piper"
     voice: str | None = Field(default=None, max_length=64)
     speed: Annotated[float, Field(ge=0.75, le=1.35)] = 1.0
+    lang_code: Literal["a", "p"] = "a"
+    asr_language: Literal["en", "pt"] = "en"
     caption_style: Literal["pill", "kinetic"] = "pill"
 
 
@@ -125,6 +128,7 @@ class Manifest(Record):
     audio: list[Cue] = Field(max_length=50)
     evidence_ids: list[str] = Field(min_length=1)
     footer: str = Field(default="FIELD NOTES  /  IMAGE WORKFLOW", max_length=60)
+    brand_label: str = Field(default="BEYOND DEFAULT", max_length=40)
     progress_bar: bool = False
     grain_animated: bool = False
 
@@ -348,7 +352,7 @@ class Compositor:
             d.line((88, 184, 992, 184), fill=fg, width=2)
             d.text((88, 1745), self.m.footer, fill=sub, font=font("mono", 24))
         elif scene.chrome == "minimal":
-            d.text((78, 106), "BEYOND DEFAULT", fill=sub, font=font("mono", 22))
+            d.text((78, 106), self.m.brand_label, fill=sub, font=font("mono", 22))
             if scene.chapter:
                 chip_f = font("mono", 21)
                 tw = int(chip_f.getlength(scene.chapter))
@@ -718,7 +722,8 @@ def prepare_audio(project, directory, temp):
         engine=nc.engine,
         voice=nc.voice,
         speed=nc.speed,
-        allow_fallback=True,
+        lang_code=nc.lang_code,
+        allow_fallback=(nc.lang_code == "a"),
     )
     (directory / "narration-meta.json").write_text(json.dumps(narration_meta, indent=2), encoding="utf-8")
 
@@ -745,7 +750,7 @@ def prepare_audio(project, directory, temp):
     captions = []
     if sources:
         conf = temp / "asr.json"
-        conf.write_text(json.dumps({"model": str(MODELS / "whisper-tiny"), "files": sources, "language": "en"}))
+        conf.write_text(json.dumps({"model": str(MODELS / "whisper-tiny"), "files": sources, "language": nc.asr_language}))
         alignment = json.loads(
             subprocess.check_output(
                 [str(PYTHON), "-B", "-m", "nexus.operations.media_factory.local_asr", str(conf)],
@@ -757,7 +762,8 @@ def prepare_audio(project, directory, temp):
         for line, words, length in zip(project.narration, alignment, lengths, strict=True):
             authored = line.text.split()
             def normalized(token):
-                return re.sub(r"[^a-z0-9]", "", token.lower())
+                asc = unicodedata.normalize("NFKD", token.lower()).encode("ascii", "ignore").decode("ascii")
+                return re.sub(r"[^a-z0-9]", "", asc)
             timing = "whisper"
             if [normalized(w) for w in authored] != [normalized(w["text"]) for w in words]:
                 timing = f"proportional_from_{narration_meta['actual_engine']}"

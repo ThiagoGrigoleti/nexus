@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -59,6 +60,7 @@ def compile_metadata(bp: EpisodeBlueprint, ep_dir: Path) -> None:
         "fps": bp.fps,
         "resolution": list(bp.resolution),
         "footer": bp.footer,
+        "brand_label": bp.brand_label,
         "palette": bp.palette,
         "scenes": [sc.model_dump(exclude_none=True) for sc in bp.scenes],
         "assets": {
@@ -80,9 +82,14 @@ def compile_metadata(bp: EpisodeBlueprint, ep_dir: Path) -> None:
 
     # 3. caption.txt
     n_meta = ENGINE_METADATA[bp.narration_config.engine]
+    credit = (
+        "Narração sintética gerada localmente com Kokoro-82M (Apache-2.0, pt-BR)."
+        if (bp.narration_config.engine == "kokoro" and bp.narration_config.lang_code == "p")
+        else n_meta["caption_credit"]
+    )
     caption = (
         f"{bp.caption_body}\n\n"
-        f"{n_meta['caption_credit']}\n\n"
+        f"{credit}\n\n"
         f"{' '.join(bp.hashtags)}\n"
     )
     (ep_dir / "caption.txt").write_text(caption, encoding="utf-8")
@@ -218,7 +225,7 @@ def run_qa(bp: EpisodeBlueprint, ep_dir: Path, visual_review_note: str) -> dict:
             check=True,
         )
         conf = tmp_path / "asr.json"
-        conf.write_text(json.dumps({"model": str(WHISPER_MODEL), "files": [str(wav)], "language": "en"}))
+        conf.write_text(json.dumps({"model": str(WHISPER_MODEL), "files": [str(wav)], "language": bp.narration_config.asr_language}))
         asr_words = json.loads(
             subprocess.check_output(
                 [str(VENV_PY), "-B", "-m", "nexus.operations.media_factory.local_asr", str(conf)],
@@ -229,7 +236,8 @@ def run_qa(bp: EpisodeBlueprint, ep_dir: Path, visual_review_note: str) -> dict:
         )[0]
 
     def norm_tokens(s: str) -> list[str]:
-        return [t for t in re.findall(r"[a-z0-9]+", s.lower()) if t]
+        asc = unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode("ascii")
+        return [t for t in re.findall(r"[a-z0-9]+", asc) if t]
 
     expected = norm_tokens(" ".join(n.text for n in bp.narration))
     recognized = norm_tokens(" ".join(w["text"] for w in asr_words))

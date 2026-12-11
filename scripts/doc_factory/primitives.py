@@ -607,7 +607,7 @@ def render_thumbnail(bp: EpisodeBlueprint, assets_dir: Path, out_path: Path) -> 
     im = apply_paper_grain(w, h, pal["paper"], seed=tb.seed)
     d = ImageDraw.Draw(im)
     d.rectangle((55, 55, 1025, 1865), outline="#b8b29a", width=2)
-    d.text((88, 124), "B E Y O N D   D E F A U L T", fill=pal["ink"], font=get_font(26, "mono"))
+    d.text((88, 124), "  ".join(bp.brand_label.upper()) if bp.brand_label == "BEYOND DEFAULT" else bp.brand_label.upper(), fill=pal["ink"], font=get_font(26, "mono"))
     d.line((88, 184, 992, 184), fill=pal["ink"], width=2)
     d.text((88, 240), tb.kicker, fill=pal["muted"], font=get_font(30, "mono"))
 
