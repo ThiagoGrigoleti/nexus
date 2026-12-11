@@ -51,7 +51,8 @@ def _sample_draft(bad_evidence: bool = False) -> StoryboardDraft:
             bullet_1="First verified point",
             bullet_2="Second verified point",
             bullet_3="Third verified point",
-            evidence_ids=["UNKNOWN-ID"] if (bad_evidence and i == 0) else ["SRC-1"],
+            fact_numbers=[1],
+            evidence_ids=["UNKNOWN-ID"] if (bad_evidence and i == 0) else [],
         )
         for i in range(6)
     ]
@@ -76,3 +77,32 @@ def test_compose_blueprint_validates_and_rejects_ungrounded_evidence():
 
     with pytest.raises(ValueError, match="unknown evidence_ids"):
         compose_blueprint(pack, _sample_draft(bad_evidence=True))
+
+
+def test_negative_validators_reject_snake_case_leaked_ids_and_meta_echo():
+    pack = _sample_pack()
+
+    # 1. Reject snake_case in thumbnail
+    d_snake = _sample_draft()
+    d_snake.thumbnail_top = "wifi_signal"
+    with pytest.raises(ValueError, match="snake_case"):
+        compose_blueprint(pack, d_snake)
+
+    # 2. Reject source ID leaked into narration
+    d_leak = _sample_draft()
+    d_leak.scenes[0].narration = "Airplane mode disables radios according to SRC-1 rules."
+    with pytest.raises(ValueError, match="Provenance ID"):
+        compose_blueprint(pack, d_leak)
+
+    # 3. Reject prompt/meta echo
+    d_meta = _sample_draft()
+    d_meta.scenes[0].section_label = "Scene 1 Intro"
+    with pytest.raises(ValueError, match="Prompt/schema metadata"):
+        compose_blueprint(pack, d_meta)
+
+    # 4. Reject non-ASCII symbol
+    d_ascii = _sample_draft()
+    d_ascii.scenes[0].headline = "Signal ✓ check"
+    with pytest.raises(ValueError, match="non-ASCII"):
+        compose_blueprint(pack, d_ascii)
+

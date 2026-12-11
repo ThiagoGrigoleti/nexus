@@ -57,7 +57,8 @@ class SceneDraft(StrictDraft):
     bullet_1: Annotated[str, Field(min_length=4, max_length=44)]
     bullet_2: Annotated[str, Field(min_length=4, max_length=44)]
     bullet_3: Annotated[str, Field(min_length=4, max_length=44)]
-    evidence_ids: list[str] = Field(min_length=1, max_length=3)
+    fact_numbers: list[int] = Field(min_length=1, max_length=3)
+    evidence_ids: list[str] = Field(default_factory=list, max_length=3)
 
 
 class StoryboardDraft(StrictDraft):
@@ -150,28 +151,79 @@ META_ECHO_PATTERNS = (
     "map_panel",
     "word hook",
     "in scene ",
+    "scene 1",
+    "scene 2",
+    "scene 3",
+    "scene 4",
+    "scene 5",
+    "scene 6",
     "case-file folder",
+    "fact pack",
+    "source_id",
+    "evidence_id",
 )
 
+SNAKE_CASE_RE = re.compile(r"\b[A-Za-z0-9]+_[A-Za-z0-9_]+\b")
 
-def _reject_meta_echo(draft: StoryboardDraft) -> None:
-    texts = [draft.title, draft.caption_body, draft.thumbnail_top, draft.thumbnail_bottom, draft.thumbnail_pill]
-    for sc in draft.scenes:
-        texts.extend([sc.section_label, sc.headline, sc.narration, sc.bottom_note, sc.card_title, sc.bullet_1, sc.bullet_2, sc.bullet_3])
-    blob = " ".join(texts).lower()
-    for pat in META_ECHO_PATTERNS:
-        if pat in blob:
-            raise ValueError(f"Model echoed prompt/schema metadata ('{pat}') instead of real editorial copy")
+
+def _validate_public_copy(pack: FactPackInput, draft: StoryboardDraft) -> None:
+    """Strictly reject source/fact IDs, snake_case, prompt meta-echo, and non-ASCII glyphs in public copy."""
+    public_fields: list[tuple[str, str]] = [
+        ("title", draft.title),
+        ("caption_body", draft.caption_body),
+        ("thumbnail_top", draft.thumbnail_top),
+        ("thumbnail_bottom", draft.thumbnail_bottom),
+        ("thumbnail_pill", draft.thumbnail_pill),
+    ]
+    for idx, sc in enumerate(draft.scenes, start=1):
+        public_fields.extend([
+            (f"scene[{idx}].section_label", sc.section_label),
+            (f"scene[{idx}].headline", sc.headline),
+            (f"scene[{idx}].narration", sc.narration),
+            (f"scene[{idx}].bottom_note", sc.bottom_note),
+            (f"scene[{idx}].card_title", sc.card_title),
+            (f"scene[{idx}].bullet_1", sc.bullet_1),
+            (f"scene[{idx}].bullet_2", sc.bullet_2),
+            (f"scene[{idx}].bullet_3", sc.bullet_3),
+        ])
+
+    forbidden_ids = [s.id for s in pack.sources] + [f.fact_id for f in pack.facts]
+    for field_name, raw_val in public_fields:
+        val = _clean_ascii(raw_val)
+        low = val.lower()
+        # 1. No snake_case in public-facing text
+        if SNAKE_CASE_RE.search(val):
+            raise ValueError(f"snake_case token forbidden in public field {field_name}: '{val}'")
+        # 2. No prompt/schema meta-echo
+        for pat in META_ECHO_PATTERNS:
+            if pat in low:
+                raise ValueError(f"Prompt/schema metadata ('{pat}') forbidden in {field_name}: '{val}'")
+        # 3. No provenance/source/fact IDs leaked into spoken or displayed text
+        for fid in forbidden_ids:
+            if re.search(rf"\b{re.escape(fid)}\b", val, flags=re.IGNORECASE):
+                raise ValueError(f"Provenance ID '{fid}' leaked into public field {field_name}: '{val}'")
+        # 4. Pure printable ASCII after normalization (prevents Consolas/Georgia tofu boxes)
+        if any(ord(ch) < 32 or ord(ch) > 126 for ch in val):
+            raise ValueError(f"Unsupported non-ASCII character in {field_name}: '{val}'")
 
 
 def compose_blueprint(pack: FactPackInput, draft: StoryboardDraft) -> EpisodeBlueprint:
     """Deterministically compose a validated EpisodeBlueprint from FactPack + LLM StoryboardDraft."""
-    _reject_meta_echo(draft)
+    _validate_public_copy(pack, draft)
     valid_ids = {s.id for s in pack.sources} | {f.fact_id for f in pack.facts}
     for idx, sc in enumerate(draft.scenes, start=1):
-        unknown = [eid for eid in sc.evidence_ids if eid not in valid_ids]
-        if unknown:
-            raise ValueError(f"Scene {idx} cites unknown evidence_ids: {unknown}")
+        # Resolve provenance deterministically from fact_numbers (1-based) or explicit evidence_ids
+        resolved: list[str] = []
+        for fn in sc.fact_numbers:
+            if not (1 <= fn <= len(pack.facts)):
+                raise ValueError(f"Scene {idx} cites out-of-range fact_number: {fn}")
+            resolved.append(pack.facts[fn - 1].source_id)
+        for eid in sc.evidence_ids:
+            if eid not in valid_ids:
+                raise ValueError(f"Scene {idx} cites unknown evidence_ids: [{eid}]")
+            resolved.append(eid)
+        if not resolved:
+            raise ValueError(f"Scene {idx} has no grounded provenance")
         words = len(re.findall(r"[A-Za-z0-9']+", sc.narration))
         if words > 18:
             raise ValueError(f"Scene {idx} narration too long ({words} words > 18 max for 7.5s Piper slot)")
@@ -224,11 +276,11 @@ def compose_blueprint(pack: FactPackInput, draft: StoryboardDraft) -> EpisodeBlu
         "sprites": sprites,
         "thumbnail": {
             "kicker": f"{pack.episode_num}  /  {pack.footer_category.upper()}",
-            "headline_top": draft.thumbnail_top,
-            "headline_bottom": draft.thumbnail_bottom,
+            "headline_top": _clean_ascii(draft.thumbnail_top),
+            "headline_bottom": _clean_ascii(draft.thumbnail_bottom),
             "highlight_width": 700,
             "hero_sprites": [{"asset": f"scene_1_{draft.scenes[0].component_kind}", "position": [88, 635]}],
-            "pill_text": draft.thumbnail_pill.upper(),
+            "pill_text": _clean_ascii(draft.thumbnail_pill).upper(),
             "seed": int(pack.episode_num) + 100,
         },
         "scenes": scenes_out,
@@ -263,17 +315,21 @@ def generate_autonomous_blueprint(
     compact_catalog = {k: catalog["components"][k]["purpose"] for k in allowed_kinds}
     schema = StoryboardDraft.model_json_schema()
 
+    clean_facts_text = "\n".join(f"{i}. {f.statement}" for i, f in enumerate(pack.facts, start=1))
     base_prompt = (
         f"Create a 6-scene Beyond Default vertical documentary storyboard for topic: {pack.topic}\n"
-        f"Fact Pack (ONLY use these facts and cite their exact source_id in evidence_ids):\n"
-        f"{json.dumps([f.model_dump() for f in pack.facts], indent=2)}\n"
+        f"Verified Facts (ONLY use these facts; reference them by integer number in fact_numbers, e.g. [1, 2]):\n"
+        f"{clean_facts_text}\n"
         f"Available visual components (choose diverse kinds across the 6 scenes; use at least 4 distinct kinds; end with checklist_card):\n"
         f"{json.dumps(compact_catalog, indent=2)}\n"
         "Rules:\n"
-        "- Each scene narration MUST be 10 to 15 English words (natural, concise, strong hook in scene 1, non-intrusive Follow Beyond Default CTA in scene 6).\n"
-        "- No invented statistics, no unverified claims.\n"
-        "- Use exact source_id values from the Fact Pack in evidence_ids.\n"
-        "- Hashtags must start with # and have no spaces (3 hashtags).\n"
+        "- Write natural human-readable English in ALL titles, headlines, thumbnails, bullets, bottom_note, and narration. NEVER use snake_case or underscores.\n"
+        "- Leave evidence_ids as an empty list [] and put ONLY integer fact numbers (1..6) in fact_numbers.\n"
+        "- NEVER write 'Scene 1', component names, or prompt instructions in any text field.\n"
+        "- Each scene narration MUST be 10 to 15 English words (concise, strong hook in opening, Follow Beyond Default CTA at the end).\n"
+        "- thumbnail_top and thumbnail_bottom must be short 2-word editorial cover phrases (e.g. 'Why Wi-Fi' / 'hits walls.'), and thumbnail_pill a short 3-4 word phrase.\n"
+        "- bottom_note must be a short plain-English takeaway subtitle (4-7 words).\n"
+        "- No invented statistics. Hashtags must start with # and have no spaces (3 hashtags).\n"
     )
 
     attempts: list[dict[str, Any]] = []
