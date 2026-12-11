@@ -436,7 +436,7 @@ def build_cf_cabos_variant(variant: str) -> tuple[EpisodeBlueprint, dict[str, An
         cid = "cf-exp04a-f13-cabos-hook-a"
         parent = None
         hook_title = "Fios embolados na mesa?"
-        hook_narration = "Fios embolados embaixo da mesa? Resolva em três passos simples."
+        hook_narration = "Fios embolados na mesa? Resolva em três passos simples."
         title = "Microtutorial Cabos — Hook A (Dor Direta)"
         caption = "Fios embolados embaixo da mesa? 3 passos simples para deixar o cantinho limpo hoje. Salve e siga o Canto Funcional."
         pill = "RESOLVA EM 3 PASSOS"
@@ -444,7 +444,7 @@ def build_cf_cabos_variant(variant: str) -> tuple[EpisodeBlueprint, dict[str, An
         cid = "cf-exp04b-f13-cabos-hook-b"
         parent = "cf-exp04a-f13-cabos-hook-a"
         hook_title = "Salve esse guia de 3 passos."
-        hook_narration = "Salve esse guia de três passos para sumir com a bagunça de cabos hoje."
+        hook_narration = "Salve esse guia de três passos para organizar seus cabos."
         title = "Microtutorial Cabos — Hook B (Checklist Guardável)"
         caption = "Salve esse guia de 3 passos para organizar os cabos da sua mesa sem gastar quase nada. Siga o Canto Funcional."
         pill = "GUIA DE 3 PASSOS"
@@ -465,7 +465,8 @@ def build_cf_cabos_variant(variant: str) -> tuple[EpisodeBlueprint, dict[str, An
             "caption_body": caption,
             "hashtags": ["#CantoFuncional", "#OrganizacaoDeMesa", "#DicasDeCasa", "#HomeOfficePratico"],
             "sources": [
-                {"id": "SOLDTRACK-CASA-DEZ", "url": "https://soldtrack.io/top/casa", "supports": "Contexto de demanda brasileira por organização doméstica acessível."}
+                {"id": "SOLDTRACK-TOP-CASA", "url": "https://soldtrack.io/top/casa", "supports": "Contexto de demanda brasileira por organização doméstica acessível."},
+                {"id": "SOLDTRACK-CASA-DEZ", "url": "https://soldtrack.io/blog/mais-vendidos-casa-tiktok-shop-brasil-dezembro-2026", "supports": "Parcial de dezembro/2026 confirmando tração na categoria Casa no Brasil."},
             ],
             "notes": [
                 "Experimento controlado de hook A/B: cenas 2-3, passos e fatos são 100% idênticos entre Hook A e Hook B.",
@@ -476,7 +477,7 @@ def build_cf_cabos_variant(variant: str) -> tuple[EpisodeBlueprint, dict[str, An
             "narration_config": {
                 "engine": "kokoro",
                 "voice": "pf_dora",
-                "speed": 1.01,
+                "speed": 0.99,
                 "lang_code": "p",
                 "asr_language": "pt",
                 "caption_style": "kinetic",
@@ -576,7 +577,7 @@ def build_cf_cabos_variant(variant: str) -> tuple[EpisodeBlueprint, dict[str, An
             ],
             "narration": [
                 {"start": 0.15, "text": hook_narration},
-                {"start": 4.70, "text": "Primeiro, tire cabos sem uso e etiquete. Depois, agrupe com velcro e prenda o filtro embaixo da mesa."},
+                {"start": 4.70, "text": "Primeiro, tire os cabos que não usa. Depois, junte os fios e prenda o filtro na mesa."},
                 {"start": 13.70, "text": "Salve esse passo a passo e siga o Canto Funcional."},
             ],
             "audio": [
@@ -701,13 +702,19 @@ def main() -> None:
 
     # 3 & 4. Beyond Default Squoosh Real Demo (Hook A & Hook B)
     for idx, var in enumerate(("hook-a", "hook-b"), start=3):
-        print(f"=== {idx}/6 Beyond Default Squoosh ({var}) ===", flush=True)
         ep_dir = LOCAL_WORK / f"bd-squoosh-{var}"
         bp, meta = build_bd_squoosh_variant(var, ep_dir)
-        rec = run_video_experiment(bp, meta, "beyond-default", ep_dir, EXCHANGE_OUT / meta["creative_id"])
+        dst = EXCHANGE_OUT / meta["creative_id"]
+        exp_f = dst / "experiment.json"
+        if exp_f.exists():
+            rec = json.loads(exp_f.read_text(encoding="utf-8"))
+            print(f"=== {idx}/6 Beyond Default Squoosh ({var}) [reused] ===", rec["qa_gate_state"], flush=True)
+        else:
+            print(f"=== {idx}/6 Beyond Default Squoosh ({var}) ===", flush=True)
+            rec = run_video_experiment(bp, meta, "beyond-default", ep_dir, dst)
+            print("  OK:", rec["creative_id"], rec["qa_gate_state"], "lufs=", rec["lufs"], "asr=", rec["asr_similarity"], "blocking=", rec["blocking_issues"], flush=True)
         register_experiment_creative(conn, rec)
         results.append(rec)
-        print("  OK:", rec["creative_id"], rec["qa_gate_state"], "lufs=", rec["lufs"], "asr=", rec["asr_similarity"], "blocking=", rec["blocking_issues"], flush=True)
 
     # 5 & 6. Canto Funcional Microtutorial Cabos (Hook A & Hook B)
     for idx, var in enumerate(("hook-a", "hook-b"), start=5):

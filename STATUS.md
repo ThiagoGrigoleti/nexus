@@ -106,6 +106,26 @@
 
 - Escuta humana das amostras WAV `pt-BR` e dos 3 MP4s, criação manual da conta pelo operador e aprovação explícita antes de qualquer publicação ou afiliação.
 
+# NEXUS · Organic Creative Experimentation Sprint · 11/12/2026
+
+## Entrega validada (branch `feat/autonomous-factory-sprint`)
+
+- **Fase 1 — Correções Muse & Rename (`Casa em Ordem` -> `Canto Funcional`, `@cantofuncional.br`):** originais preservados em `NEXUS_EXCHANGE/artifacts/shop-factory/launch-001-original-casa-em-ordem/`. `configs/shop_factory_br.json`, `brand-strategy.md`, `bio.txt` e os 3 vídeos (`launch-001`) corrigidos e re-renderizados com novos hashes + `asr-transcript.json` segmentado:
+  - Vídeo A (`0.927` ASR, `-17.4 LUFS`): removida quantificação não medida ("metade"), citação `CONCEITO-ERGONOMIA` corrigida, cue 3 desacelerada, marca/hashtag atualizadas.
+  - Vídeo B (`0.859` ASR, `-17.1 LUFS`): "alonga a parede visualmente", jargão "altura visual" removido, cue 5 desacelerada.
+  - Vídeo C (`0.821` ASR, `-17.6 LUFS`): deixa final regravada ("siga o Canto Funcional"), sub-linhas reescritas como critérios genéricos de compra, arte `art_potes_hermeticos.png` regenerada (potes vazios de vidro transparente). Todos `READY_FOR_REVIEW`.
+- **Fase 2 — Formatos Simples Compartilhados (`carousel.py`, `schema.py`, `procedural_editorial.py`, `docs/CREATIVE_FORMATS_BACKLOG.md`):** suporte declarativo unificado para `F01`, `F02`, `F05`, `F07` (silencioso `narration=[]`), `F08`, `F10`, `F13`, vídeos `10–30s` e carrosséis nativos de 5–6 PNGs (`~3s`/carrossel). Backlog completo dos 20 formatos documentado.
+- **Fase 3 & 4 — Primeiro Lote Experimental & Tracking SQLite (`experiments.py`, `build_experiment_batch_001.py`, `NEXUS_EXCHANGE/artifacts/creative-experiments/batch-001/`):**
+  - 6 criativos `READY_FOR_REVIEW` registrados em `data/doc_factory.sqlite3` (`creative_experiments` + `experiment_metrics` com `causal_claim_allowed=0` e `null` para dados indisponíveis):
+    - Beyond Default: `bd-exp01-f10-tools-carousel` (`F10`, 6 PNGs, `2.96s`), `bd-exp02a-f02-squoosh-hook-a` (`F05`, captura real Squoosh, `ASR 0.877`), `bd-exp02b-f02-squoosh-hook-b` (`F08`, mesmo corpo/captura, hook variado, `ASR 0.932`).
+    - Canto Funcional: `cf-exp03-f01-geladeira-carousel` (`F01`, 6 PNGs, `3.15s`), `cf-exp04a-f13-cabos-hook-a` (`F13`, `ASR 0.861`), `cf-exp04b-f13-cabos-hook-b` (`F13`, mesmo corpo, hook variado, `ASR 0.853`).
+  - Calendário de distribuição (`distribution-calendar.md`/`.json`) combinando `batch-001` e estoque existente com espaçamento de 48h entre variantes A/B (`publication_authorized: false`).
+- **Regressão:** `31 passed` + smoke FastAPI OK. Custo adicional: US$ 0.
+
+## Em aberto / Fronteira perceptiva
+
+- Escuta humana obrigatória pelo operador antes de qualquer publicação (`publication_authorized: false`); nenhum dado orgânico real coletado ainda (`experiment_metrics` permanece vazio até publicação autorizada).
+
 
 
 

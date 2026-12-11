@@ -1,6 +1,6 @@
 # NEXUS — Session Handoff
 
-**Data:** 11/12/2026 | **Branch:** `feat/autonomous-factory-sprint` | **Base:** `Shop Factory Launch 01` | **Custo adicional:** US$ 0
+**Data:** 11/12/2026 | **Branch:** `feat/autonomous-factory-sprint` | **Base:** `Organic Creative Experimentation Sprint` | **Custo adicional:** US$ 0
 
 ## 1. Arquitetura e Responsabilidades
 - **Control Plane & API (`nexus/`, `dashboard/`):** FastAPI + SQLite + Dashboard React/Vite (aba `Fábrica` alimentada por `/api/doc-factory/overview`).
@@ -33,7 +33,8 @@
 | Consistência facial fotorrealista multi-ângulo (sem LoRA) | `PARTIAL` | `consistency-review.json`: estilo coerente, deriva facial leve |
 | Lip-sync neural local (MuseTalk) no Windows | `BLOCKED` | Exige Python 3.10 + `mmcv`/`mmpose` CUDA compilados; usado warp mandibular |
 | Publicação automática / Produção recorrente ativa | `PLANNED` | Mantidos desligados (`publication_authorized: false`, `recurring_enabled: false`) |
-| Shop Factory Brasil (`Casa em Ordem`, `pt-BR`, SQLite comercial + 3 vídeos) | `TESTED` | `configs/shop_factory_br.json`, `scripts/shop_factory/`, `shop-factory/launch-001/` |
+| Shop Factory Brasil (`Canto Funcional`, `@cantofuncional.br`, `pt-BR`, v2 corrigido) | `TESTED` | `configs/shop_factory_br.json`, `scripts/shop_factory/`, `shop-factory/launch-001/` |
+| Formatos Compartilhados (`F01/F02/F05/F07/F08/F10/F13`) + Carrossel Nativo + Experiment Tracking | `TESTED` | `carousel.py`, `experiments.py`, `creative-experiments/batch-001/` (6/6 `READY_FOR_REVIEW`) |
 | Creative Factory e Commerce Factory | `PLANNED` | Ver `docs/ROADMAP.md` |
 
 ## 3. Banco Operacional e Contrato Google Drive / MUSE
@@ -41,7 +42,8 @@
 - **Exchange (`G:\Meu Drive\NEXUS_EXCHANGE\artifacts\`):**
   - `beyond-default/episode-001` a `episode-013` (13 episódios completos, 9 arquivos cada: `final.mp4`, `contact-sheet.png`, `thumbnail.png`, `script.txt`, `caption.txt`, `sources.json`, `rights.json`, `qa.json`, `publish-handoff.json`).
   - `beyond-default/quality-sprint-01/` (piloto comparativo: `baseline-ep001-reference/`, `version-a-cinematic/`, `version-b-dynamic/`, `narration-samples/`, `COMPARISON_REPORT.md`, `benchmark.json`).
-  - `shop-factory/launch-001/` (estratégia da marca, foto de perfil, bio, pesquisa SoldTrack com 12 candidatos, amostras WAV `pt-BR`, 3 vídeos completos A/B/C com QA/MUSE handoffs e calendário editorial de 7 dias).
+  - `shop-factory/launch-001/` (Canto Funcional v2 corrigido com `asr-transcript.json`, originais preservados em `launch-001-original-casa-em-ordem/`).
+  - `creative-experiments/batch-001/` (6 novos criativos `READY_FOR_REVIEW`: 2 carrosséis nativos 6 PNGs + 4 vídeos curtos 18s A/B de hook, `experiment-manifest.json`, `distribution-calendar.md`/`.json`).
   - `persona-factory/pilot-001` (10 arquivos) e `pilot-002` (13 arquivos).
 - **Contrato MUSE:** `publish-handoff.json` gerado em todo artefato com `publication_authorized: false`. Reconciliação e snapshots `24h`/`72h`/`7d` validados via fixtures isoladas (`test_distribution_loop.py`).
 
