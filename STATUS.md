@@ -50,5 +50,24 @@
 - Difusão fotorrealista local (PyTorch CUDA + ComfyUI + SDXL/MuseTalk) ainda não instalada (~15 GB necessários em `D:\`; `C:\` tem apenas 9,1 GB livres).
 - Escuta humana e aprovação explícita do operador continuam obrigatórias (`publication_authorized: false`).
 
+# NEXUS · Local Visual Intelligence Sprint · 11/12/2026
+
+## Entrega validada (branch `feat/autonomous-factory-sprint`)
+
+- **Polimento da Autonomia Editorial (`blueprint_generator.py`, `test_blueprint_generator.py`):** proveniência separada da narração (`fact_numbers` resolvidos deterministicamente em Python) + validadores negativos bloqueando `snake_case`, IDs vazados, eco de prompt e glifos não-ASCII. **Episódio 012** (*Why Wi-Fi slows down through walls.*) gerado 100% via `huihui_ai/qwen3-abliterated:8b` local (`attempt 1`, `manual_edits: false`), `READY_FOR_REVIEW` e sincronizado no Drive (ep. 011 preservado intacto).
+- **Infraestrutura Visual Local & Asset Factory (`configs/local_visual_infra.json`, `scripts/visual_factory/`):** venv isolado em `D:\nexus-visual-env\venv` (`torch 2.6.0+cu124`, `diffusers 0.32.2`, `transformers 4.49.0`) e modelo oficial `segmind/SSD-1B` (**Apache 2.0**, `D:\nexus-visual-env\models\`, zero writes em `C:\`). Benchmark real na RTX 4060 Ti 8GB: load `5.89s`, geração `3.43–3.62s` por imagem 768×512 (`7.78s` warm-up), pico VRAM `5.76 GB / 8 GB`, RAM `1.66 GB`, `oom_cpu_offload: false`. Três objetos originais Beyond Default gerados (`gps_satellite.png`, `atomic_clock.png`, `trilateration_globe.png`).
+- **Persona Factory Fotorrealista & Pilot 002 (`scripts/persona_factory/generate_maya_set.py`, `pilot002_photoreal.py`):** 5 contextos fotorrealistas de Maya Linwood (`6.78–9.34s`, pico `6.49 GB` VRAM, zero InsightFace) com auditoria perceptiva em `consistency-review.json`. Teste de lip-sync 6s + UGC virtual 20s (`pilot-002`) com demo real do Squoosh (`-96.0%`), `-16.5 LUFS`, ASR `0.825`, 13 arquivos sincronizados no Drive.
+- **QA Multimodal Local (`scripts/visual_factory/multimodal_qa.py`, `test_multimodal_qa.py`):** `qwen2.5vl:3b` (**Apache 2.0**, 3.2 GB em `D:\nexus-visual-env\ollama-models`), estritamente consultivo (`auto_approve: false`). Benchmark em 3 artefatos (`0.30–1.99s`): não detectou `snake_case` conhecido no ep. 011, confirmando empiricamente que validadores determinísticos e revisão humana seguem obrigatórios.
+- **Demonstração Integrada — Episódio 013 (*How GPS knows where you are.*):** 42s combinando os 3 assets locais gerados na GPU via `media_frame` + diagramas procedurais Beyond Default (`-16.4 LUFS`, `-1.5 dBFS`, ASR `1.0`, `READY_FOR_REVIEW`, `publication_authorized: false`), sincronizado no Drive.
+- **Inventário real no Drive (`G:\Meu Drive\NEXUS_EXCHANGE\artifacts\`):** `beyond-default/episode-001` a `episode-013` (13 episódios, 9 arquivos cada) + `persona-factory/pilot-001` (10 arquivos) e `pilot-002` (13 arquivos).
+- **Regressão:** `21 passed in 1.93s` + smoke FastAPI (`episodes=13, runs=7`). Custo adicional: US$ 0.
+
+## Limitações / Bloqueios reais
+
+- **MuseTalk neural:** exige Python 3.10 + `mmcv`/`mmpose` CUDA compilados no Windows; `pilot-002` utilizou animação facial/mandibular reativa ao áudio com limitação documentada em `rights.json`.
+- **Consistência facial sem LoRA:** boa coerência de estilo/vestuário nos 5 contextos de Maya Linwood, com deriva facial leve entre ângulos (IP-Adapter/LoRA sintético fica para etapa futura).
+- **VLM 3B local:** rápido (~2s), porém insuficiente para substituir validadores determinísticos de tipografia ou revisão humana (`publication_authorized: false`).
+
+
 
 
