@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "hardware_target": {
+    "gpu": "NVIDIA GeForce RTX 4060 Ti",
+    "vram_gb": 8,
+    "cpu": "AMD Ryzen 5 5600",
+    "ram_gb": 16,
+    "os": "Windows 11",
+    "model_root": "D:\\nexus-persona-factory\\models",
+    "forbidden_model_drive": "C:\\"
+  },
+  "approved_commercial_stack": {
+    "orchestrator": {"name": "ComfyUI", "license": "GPL-3.0", "flags": ["--medvram", "--fp16-vae"]},
+    "image_gen": [
+      {"name": "SDXL-1.0-Base", "weights_license": "CreativeML Open RAIL++-M", "precision": "fp16", "est_vram_gb": 6.5},
+      {"name": "FLUX.1-schnell", "weights_license": "Apache-2.0", "precision": "nf4_gguf", "est_vram_gb": 7.2}
+    ],
+    "identity_consistency": [
+      {"name": "IP-Adapter-CLIP", "weights_license": "Apache-2.0", "insightface_required": false},
+      {"name": "Synthetic-LoRA", "weights_license": "owned_derivative", "insightface_required": false}
+    ],
+    "lip_sync": [
+      {"name": "MuseTalk", "code_license": "MIT", "weights_license": "MIT", "flags": ["--use_float16"], "est_vram_gb": 4.8}
+    ],
+    "voice": {
+      "name": "Piper en_US-kathleen-medium",
+      "attribution_required": true,
+      "lineage": "Cori Samuel (Hi-Fi TTS reader 92, CC BY 4.0)"
+    }
+  },
+  "blocked_for_commercial_use": [
+    {"name": "FLUX.1-dev", "reason": "Non-commercial weights license"},
+    {"name": "IP-Adapter-FaceID / InstantID / PuLID", "reason": "Depends on InsightFace non-commercial weights"},
+    {"name": "LivePortrait (default)", "reason": "Default InsightFace detector is non-commercial; requires MediaPipe swap"},
+    {"name": "Wav2Lip / SadTalker", "reason": "Non-commercial weights / BFM restriction"}
+  ],
+  "local_install_status": {
+    "cuda_torch_installed": false,
+    "comfyui_installed": false,
+    "fallback_pilot_mode": "original_stylized_2d_synthetic_persona"
+  }
+}
