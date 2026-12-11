@@ -64,9 +64,10 @@
 
 ## Limitações / Bloqueios reais
 
-- **MuseTalk neural:** exige Python 3.10 + `mmcv`/`mmpose` CUDA compilados no Windows; `pilot-002` utilizou animação facial/mandibular reativa ao áudio com limitação documentada em `rights.json`.
-- **Consistência facial sem LoRA:** boa coerência de estilo/vestuário nos 5 contextos de Maya Linwood, com deriva facial leve entre ângulos (IP-Adapter/LoRA sintético fica para etapa futura).
-- **VLM 3B local:** rápido (~2s), porém insuficiente para substituir validadores determinísticos de tipografia ou revisão humana (`publication_authorized: false`).
+- **MuseTalk neural (`BLOCKED`):** exige Python 3.10 + `mmcv`/`mmpose` CUDA compilados no Windows; `pilot-002` utilizou animação facial/mandibular reativa ao áudio com limitação documentada em `rights.json`.
+- **Consistência facial sem LoRA (`PARTIAL`):** boa coerência de estilo/vestuário nos 5 contextos de Maya Linwood, com deriva facial leve entre ângulos (IP-Adapter/LoRA sintético fica para etapa futura).
+- **VLM 3B local (`PARTIAL`):** rápido (~2s), porém insuficiente para substituir validadores determinísticos de tipografia ou revisão humana (`publication_authorized: false`).
+- **Handoff de sessão:** consulte [AGENTS.md](AGENTS.md), [docs/HANDOFF.md](docs/HANDOFF.md) e [docs/ROADMAP.md](docs/ROADMAP.md) para retomada completa em nova sessão.
 
 
 
