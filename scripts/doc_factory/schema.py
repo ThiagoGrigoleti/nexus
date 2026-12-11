@@ -33,7 +33,34 @@ SoundtrackPreset = Literal[
     "retro_pulse",
     "cipher_pulse",
     "minimal_grid",
+    "cinematic_doc",
+    "kinetic_pulse",
 ]
+
+AnimationKind = Literal[
+    "static",
+    "rise",
+    "reveal",
+    "float",
+    "travel",
+    "pop",
+    "slide_left",
+    "slide_right",
+    "wipe_x",
+    "wipe_y",
+    "zoom_in",
+    "pulse",
+    "typewriter",
+]
+
+EasingKind = Literal["smooth", "ease_out", "back_out", "expo_out"]
+SceneTheme = Literal["paper", "dark_editorial", "warm_slate", "spotlight"]
+ChromeMode = Literal["full", "minimal", "none"]
+TransitionKind = Literal["cut", "wipe", "dissolve", "push_left", "push_up", "curtain", "zoom_through"]
+CameraEaseKind = Literal["smooth", "ease_out", "ease_in_out", "breathe"]
+AudioEffectKind = Literal["tick", "swipe", "stamp", "whoosh", "thump", "shutter", "chime", "riser"]
+NarrationEngineKind = Literal["piper", "kokoro", "chatterbox_turbo"]
+CaptionStyleKind = Literal["pill", "kinetic"]
 
 
 class StrictModel(BaseModel):
@@ -77,7 +104,7 @@ class SceneElement(StrictModel):
     type: Literal["text", "highlight", "arrow", "sprite", "footage"]
     position: Point
     size: Size
-    animation: Literal["static", "rise", "reveal", "float", "travel"] = "static"
+    animation: AnimationKind = "static"
     destination: Point | None = None
     travel_seconds: Annotated[float, Field(gt=0, le=60)] = 1.0
     delay: Time = 0
@@ -86,6 +113,13 @@ class SceneElement(StrictModel):
     color: Literal["ink", "muted", "accent", "paper"] = "ink"
     face: Literal["serif", "sans", "mono"] = "sans"
     halftone: bool = False
+    depth: Annotated[float, Field(ge=0.0, le=2.0)] = 1.0
+    ease_seconds: Annotated[float, Field(gt=0.05, le=10.0)] = 0.45
+    easing: EasingKind = "smooth"
+    opacity: Annotated[float, Field(ge=0.0, le=1.0)] = 1.0
+    shadow: bool = False
+    rotation: Annotated[float, Field(ge=-25.0, le=25.0)] = 0.0
+    fade_in: bool = False
 
     @model_validator(mode="after")
     def validate_travel(self):
@@ -97,9 +131,16 @@ class SceneElement(StrictModel):
 class SceneSpec(StrictModel):
     start: Time
     duration: Annotated[float, Field(gt=0, le=60)]
-    camera: Annotated[float, Field(ge=0, le=0.10)] = 0.035
-    transition: Literal["cut", "wipe"] = "cut"
+    camera: Annotated[float, Field(ge=0, le=0.18)] = 0.035
+    transition: TransitionKind = "cut"
     elements: list[SceneElement] = Field(min_length=1, max_length=24)
+    theme: SceneTheme = "paper"
+    chrome: ChromeMode = "full"
+    chapter: str | None = Field(default=None, max_length=48)
+    camera_pan: tuple[int, int] = (0, 0)
+    camera_focus: tuple[float, float] = (0.5, 0.5)
+    camera_ease: CameraEaseKind = "smooth"
+    vignette: Annotated[float, Field(ge=0.0, le=0.7)] = 0.0
 
 
 class NarrationLine(StrictModel):
@@ -107,16 +148,24 @@ class NarrationLine(StrictModel):
     text: Annotated[str, Field(min_length=1, max_length=260)]
 
 
+class NarrationConfig(StrictModel):
+    engine: NarrationEngineKind = "piper"
+    voice: str | None = Field(default=None, max_length=64)
+    speed: Annotated[float, Field(ge=0.75, le=1.35)] = 1.0
+    caption_style: CaptionStyleKind = "pill"
+
+
 class AudioCue(StrictModel):
     at: Time
-    effect: Literal["tick", "swipe", "stamp"]
+    effect: AudioEffectKind
 
 
 class SoundtrackSpec(StrictModel):
     preset: SoundtrackPreset = "retro_pulse"
-    bed_gain: Annotated[float, Field(ge=0.0, le=0.04)] = 0.011
+    bed_gain: Annotated[float, Field(ge=0.0, le=0.05)] = 0.011
     target_lufs: Annotated[float, Field(ge=-22.0, le=-14.0)] = -16.0
     true_peak_db: Annotated[float, Field(ge=-6.0, le=-1.0)] = -1.5
+    sound_design: Literal["classic", "cinematic", "dynamic"] = "classic"
 
 
 class EpisodeBlueprint(StrictModel):
@@ -144,10 +193,13 @@ class EpisodeBlueprint(StrictModel):
     sprites: dict[str, SpriteSpec] = Field(min_length=1, max_length=12)
     footage: dict[str, FootageSpec] = Field(default_factory=dict, max_length=4)
     thumbnail: ThumbnailSpec
-    scenes: list[SceneSpec] = Field(min_length=3, max_length=10)
+    scenes: list[SceneSpec] = Field(min_length=3, max_length=12)
     narration: list[NarrationLine] = Field(min_length=3, max_length=15)
-    audio: list[AudioCue] = Field(default_factory=list, max_length=40)
+    narration_config: NarrationConfig = Field(default_factory=NarrationConfig)
+    audio: list[AudioCue] = Field(default_factory=list, max_length=50)
     soundtrack: SoundtrackSpec = Field(default_factory=SoundtrackSpec)
+    progress_bar: bool = False
+    grain_animated: bool = False
     publication_authorized: Literal[False] = False
 
     @model_validator(mode="after")

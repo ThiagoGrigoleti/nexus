@@ -499,7 +499,12 @@ def _render_checklist_card(d: ImageDraw.ImageDraw, w: int, h: int, p: dict[str, 
 
 def _render_media_frame(im: Image.Image, d: ImageDraw.ImageDraw, w: int, h: int, p: dict[str, Any], pal: dict[str, str], ep_dir: Path) -> None:
     ink, acc, paper = pal["ink"], pal["accent"], DEFAULT_COLORS["paper"]
-    draw_box(d, (16, 16, w - 26, h - 24), fill=paper, outline=ink)
+    frameless = bool(p.get("frameless", False))
+    cover = bool(p.get("cover", False))
+    radius = int(p.get("radius", 18))
+    caption = str(p.get("caption", ""))
+    if not frameless:
+        draw_box(d, (16, 16, w - 26, h - 24), fill=paper, outline=ink)
     rel = Path(str(p.get("path", "")))
     if rel.is_absolute() or ".." in rel.parts or ":" in str(rel):
         raise ValueError("media_frame path must be relative inside episode directory")
@@ -508,9 +513,27 @@ def _render_media_frame(im: Image.Image, d: ImageDraw.ImageDraw, w: int, h: int,
         raise ValueError("media_frame escaped episode directory")
     with Image.open(src_path) as src:
         crop = src.convert("RGBA")
-        crop.thumbnail((w - 84, h - 130), Image.Resampling.LANCZOS)
-        im.paste(crop, ((w - crop.width) // 2 - 4, 42), crop)
-    caption = str(p.get("caption", ""))
+        if frameless:
+            tw, th = w - 20, h - 20
+            if cover:
+                scale = max(tw / max(1, crop.width), th / max(1, crop.height))
+                resized = crop.resize((max(1, int(crop.width * scale)), max(1, int(crop.height * scale))), Image.Resampling.LANCZOS)
+                lx = (resized.width - tw) // 2
+                ly = (resized.height - th) // 2
+                crop = resized.crop((lx, ly, lx + tw, ly + th))
+            else:
+                crop.thumbnail((tw, th), Image.Resampling.LANCZOS)
+            mask = Image.new("L", crop.size, 0)
+            ImageDraw.Draw(mask).rounded_rectangle((0, 0, crop.width - 1, crop.height - 1), radius=radius, fill=255)
+            crop.putalpha(mask)
+            px, py = (w - crop.width) // 2, (h - crop.height) // 2
+            im.paste(crop, (px, py), crop)
+            if p.get("border", True):
+                d.rounded_rectangle((px, py, px + crop.width - 1, py + crop.height - 1), radius=radius, outline=ink, width=3)
+        else:
+            pad_bottom = 130 if caption else 72
+            crop.thumbnail((w - 84, h - pad_bottom), Image.Resampling.LANCZOS)
+            im.paste(crop, ((w - crop.width) // 2 - 4, 42), crop)
     if caption:
         d.rounded_rectangle((36, h - 76, w - 46, h - 36), radius=8, fill=ink)
         d.text((w // 2 - 4, h - 56), caption, font=fit_text(d, caption, w - 100, 21, "monob"), fill=acc, anchor="mm")

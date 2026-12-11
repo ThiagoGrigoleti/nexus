@@ -14,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .audio_mix import mix_and_master
+from .narration_engine import ENGINE_METADATA
 from .primitives import render_sprite, render_thumbnail
 from .quality_gate import evaluate_quality_gate
 from .schema import EpisodeBlueprint
@@ -65,8 +66,11 @@ def compile_metadata(bp: EpisodeBlueprint, ep_dir: Path) -> None:
             **{name: {"kind": "footage", "path": f.path, "rights": f.rights} for name, f in bp.footage.items()},
         },
         "narration": [n.model_dump() for n in bp.narration],
+        "narration_config": bp.narration_config.model_dump(exclude_none=True),
         "audio": [c.model_dump() for c in bp.audio],
         "evidence_ids": [s.id for s in bp.sources],
+        "progress_bar": bp.progress_bar,
+        "grain_animated": bp.grain_animated,
     }
     (ep_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
@@ -75,10 +79,10 @@ def compile_metadata(bp: EpisodeBlueprint, ep_dir: Path) -> None:
     (ep_dir / "script.txt").write_text("\n\n".join(script_lines) + "\n", encoding="utf-8")
 
     # 3. caption.txt
+    n_meta = ENGINE_METADATA[bp.narration_config.engine]
     caption = (
         f"{bp.caption_body}\n\n"
-        "Synthetic narration via Piper Kathleen. Voice training lineage includes Cori Samuel "
-        "(Hi-Fi TTS reader 92, CC BY 4.0: https://creativecommons.org/licenses/by/4.0/).\n\n"
+        f"{n_meta['caption_credit']}\n\n"
         f"{' '.join(bp.hashtags)}\n"
     )
     (ep_dir / "caption.txt").write_text(caption, encoding="utf-8")
@@ -93,6 +97,17 @@ def compile_metadata(bp: EpisodeBlueprint, ep_dir: Path) -> None:
     (ep_dir / "sources.json").write_text(json.dumps(sources_doc, indent=2), encoding="utf-8")
 
     # 5. rights.json
+    narration_item = {
+        "asset": "Narration",
+        "origin": n_meta["origin"],
+        "source": n_meta["source"],
+        "attribution": n_meta["attribution"],
+        "license": n_meta["license"],
+        "model_id": n_meta["model_id"],
+        "voice": bp.narration_config.voice or n_meta["default_voice"],
+    }
+    if bp.narration_config.engine == "piper":
+        narration_item["base_note"] = "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md"
     rights_doc = {
         "episode_id": bp.project_id,
         "publication_authorized": False,
@@ -108,13 +123,7 @@ def compile_metadata(bp: EpisodeBlueprint, ep_dir: Path) -> None:
                 "origin": "Original local waveform synthesis and FFmpeg mobile mastering; no stock or third-party audio.",
                 "use": "Original production assets.",
             },
-            {
-                "asset": "Narration",
-                "origin": "Local Piper en_US-kathleen-medium, synthetic voice. Credit provided for base recording chain.",
-                "source": "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md",
-                "attribution": "Synthetic narration via Piper Kathleen; includes training lineage from Cori Samuel (Hi-Fi TTS reader 92, CC BY 4.0).",
-                "base_note": "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md",
-            },
+            narration_item,
             {
                 "asset": "Rasterized typography",
                 "origin": "Windows-supplied Georgia, Arial, Consolas. Font files are not embedded or distributed.",

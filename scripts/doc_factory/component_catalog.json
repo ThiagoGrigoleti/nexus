@@ -63,9 +63,22 @@
       "default_size": [904, 520]
     },
     "media_frame": {
-      "purpose": "Framed real local image asset (relative path only).",
-      "params": {"path": "relative_png_path", "caption": "str<=46"},
+      "purpose": "Framed or frameless local image asset (relative path only).",
+      "params": {"path": "relative_png_path", "caption": "str<=46 (optional)", "frameless": "bool", "cover": "bool", "radius": "int", "border": "bool"},
       "default_size": [904, 520]
     }
+  },
+  "creative_direction_extensions": {
+    "opt_in_only": true,
+    "scene_themes": ["paper", "dark_editorial", "warm_slate", "spotlight"],
+    "chrome_modes": ["full", "minimal", "none"],
+    "transitions": ["cut", "wipe", "dissolve", "push_left", "push_up", "curtain", "zoom_through"],
+    "animations": ["static", "rise", "reveal", "float", "travel", "pop", "slide_left", "slide_right", "wipe_x", "wipe_y", "zoom_in", "pulse", "typewriter"],
+    "easings": ["smooth", "ease_out", "back_out", "expo_out"],
+    "camera_eases": ["smooth", "ease_out", "ease_in_out", "breathe"],
+    "caption_styles": ["pill", "kinetic"],
+    "narration_engines": ["piper", "kokoro", "chatterbox_turbo"],
+    "soundtrack_presets": ["marimba", "oceanic", "investigative", "retro_pulse", "cipher_pulse", "minimal_grid", "cinematic_doc", "kinetic_pulse"],
+    "sfx_effects": ["tick", "swipe", "stamp", "whoosh", "thump", "shutter", "chime", "riser"]
   }
 }
