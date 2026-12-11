@@ -247,6 +247,67 @@ def create_api(platform=None, dashboard=None):
                 for item in db.recall("media_factory", "episodic")
                 if "observation" in item["value"]["result"]]
 
+    @api.get("/api/doc-factory/overview")
+    def doc_factory_overview():
+        import json as _json
+        import sqlite3 as _sqlite3
+        ops_db = PROJECT / "data/doc_factory_ops.sqlite3"
+        episodes_dir = PROJECT / "data/beyond-default"
+        opp_path = Path(r"G:\Meu Drive\NEXUS_EXCHANGE\reports\opportunities.json")
+
+        episodes = []
+        if episodes_dir.exists():
+            for ep in sorted(episodes_dir.glob("episode-*")):
+                if not ep.is_dir():
+                    continue
+                qa = _json.loads((ep / "qa.json").read_text(encoding="utf-8")) if (ep / "qa.json").exists() else {}
+                src = _json.loads((ep / "sources.json").read_text(encoding="utf-8")) if (ep / "sources.json").exists() else {}
+                episodes.append({
+                    "episode": ep.name,
+                    "title": src.get("title", ep.name),
+                    "duration_seconds": qa.get("duration_seconds"),
+                    "gate_state": qa.get("gate_state", qa.get("status", "UNKNOWN")),
+                    "lufs": qa.get("audio", {}).get("integrated_lufs"),
+                    "asr_similarity": qa.get("audio", {}).get("final_mix_whisper_token_similarity"),
+                    "publication_authorized": bool(qa.get("publication_authorized", False)),
+                    "declarative": (ep / "blueprint.json").exists(),
+                })
+
+        runs, locks, queue, snapshots = [], [], [], []
+        if ops_db.exists():
+            with _sqlite3.connect(str(ops_db)) as conn:
+                conn.row_factory = _sqlite3.Row
+                tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+                if "factory_runs" in tables:
+                    runs = [dict(r) for r in conn.execute("SELECT * FROM factory_runs ORDER BY updated_at DESC LIMIT 20").fetchall()]
+                if "factory_locks" in tables:
+                    locks = [dict(r) for r in conn.execute("SELECT * FROM factory_locks").fetchall()]
+                if "distribution_queue" in tables:
+                    queue = [dict(r) for r in conn.execute("SELECT * FROM distribution_queue ORDER BY updated_at DESC LIMIT 30").fetchall()]
+                if "performance_snapshots" in tables:
+                    snapshots = [dict(r) for r in conn.execute("SELECT * FROM performance_snapshots ORDER BY captured_at DESC LIMIT 30").fetchall()]
+
+        trends = []
+        if opp_path.exists():
+            raw = _json.loads(opp_path.read_text(encoding="utf-8"))
+            trends = [
+                {"id": o.get("id"), "title": o.get("title"), "hook": o.get("original_hook"), "references": len(o.get("references", []))}
+                for o in raw.get("opportunities", [])
+            ]
+
+        blockers = [r["blocker"] for r in runs if r.get("blocker")]
+        total_cost = round(sum(float(r.get("cost_usd") or 0.0) for r in runs), 4)
+        return {
+            "services": {"sqlite_ops": ops_db.exists(), "active_locks": len(locks), "drive_exchange": opp_path.parent.exists()},
+            "costs": {"total_usd": total_cost, "budget_limit_usd": 0.0},
+            "episodes": episodes,
+            "runs": runs,
+            "trends": trends,
+            "distribution_queue": queue,
+            "performance_snapshots": snapshots,
+            "blockers": blockers,
+        }
+
     dist = Path(dashboard or PROJECT / "dashboard" / "dist")
     if (dist / "index.html").is_file():
         api.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")

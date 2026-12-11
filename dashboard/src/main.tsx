@@ -4,6 +4,7 @@ import { ChannelWorkspace } from './channels'
 import { AutonomousPanel } from './autonomous'
 import { Spending } from './creative'
 import { MusePanel } from './muse'
+import { DocFactoryPanel } from './doc_factory'
 import './style.css'
 
 type Budget = { limit_micro_usd: number, spent_micro_usd: number, reserved_micro_usd: number }
@@ -128,7 +129,7 @@ function App() {
     <aside className="sidebar">
       <div className="brand"><span className="mark" aria-hidden>✦</span> NEXUS</div>
       <nav aria-label="Seções">
-        {['Execuções', ...(data?.editorial_enabled === false ? [] : ['Canais', 'Muse']), ...(data?.autonomy_enabled ? ['Autonomia'] : []), 'Operações', 'Analytics'].map(item =>
+        {['Execuções', 'Fábrica', ...(data?.editorial_enabled === false ? [] : ['Canais', 'Muse']), ...(data?.autonomy_enabled ? ['Autonomia'] : []), 'Operações', 'Analytics'].map(item =>
           <button key={item} className={tab === item ? 'active' : ''} onClick={() => setTab(item)}>{item}</button>)}
       </nav>
       <div className="side-status"><span/> {data?.publisher === 'youtube' ? 'YouTube ativo' : 'Publicação simulada'}</div>
@@ -136,6 +137,7 @@ function App() {
     <main>
       <header>
         <div><h1>{tab}</h1><p>{tab === 'Execuções' ? 'Acompanhe filas, checkpoints e aprovações.' :
+          tab === 'Fábrica' ? 'Biblioteca Beyond Default, QA, fila de revisão, tendências e execuções SQLite.' :
           tab === 'Operações' ? 'Gerencie agentes, operações e consumo.' : tab === 'Canais' ?
           'Configure perfis, produção em lote e rotinas experimentais.' : tab === 'Muse' ?
           'Acompanhe briefs, clipes e montagens comerciais.' : 'Compare resultados em janelas de sete dias.'}</p></div>
@@ -143,6 +145,7 @@ function App() {
       </header>
       {error && <div className="error" role="alert">{error} <button onClick={() => setError('')}>Fechar</button></div>}
       {data?.kill_switch && <div role="status" className="error">Parada de emergência ativa. <button onClick={() => act(() => api('/kill-switch', {active: false}))}>Desativar parada</button></div>}
+      {tab === 'Fábrica' && <DocFactoryPanel api={api} />}
       {tab === 'Canais' && <ChannelWorkspace api={api} onRun={id => {setSelected(id); setTab('Execuções')}} />}
       {tab === 'Muse' && <MusePanel api={api} />}
       {tab === 'Autonomia' && <AutonomousPanel api={api} onRun={id => {setSelected(id); setTab('Execuções')}} />}
