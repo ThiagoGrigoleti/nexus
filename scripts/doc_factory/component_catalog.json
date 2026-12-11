@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "canvas": {"width": 1080, "height": 1920, "safe_x": [55, 1025], "safe_y": [184, 1525]},
+  "components": {
+    "dossier_card": {
+      "purpose": "Case-file folder card with headline, dark terminal box (2-3 short lines), and footer.",
+      "params": {"tab": "str<=18", "headline": "str<=32", "box_title": "str<=38", "lines": "list[str] (2-3 items)", "footer": "str<=46"},
+      "default_size": [904, 520]
+    },
+    "split_compare": {
+      "purpose": "Two-panel comparison (vertical or horizontal) contrasting two states, rules, or mechanisms.",
+      "params": {"orientation": "vertical|horizontal", "panels": "2 items with title, dark(bool), lines(2-4 str) or chips(2-4 str), note"},
+      "default_size": [904, 520]
+    },
+    "flow_diagram": {
+      "purpose": "3-step vertical or horizontal cause-and-effect pipeline with badges and arrows.",
+      "params": {"header": "str<=40", "orientation": "vertical", "steps": "3 items with badge, title, sub, fill(warm|paper|accent|ink)"},
+      "default_size": [904, 520]
+    },
+    "grid_matrix": {
+      "purpose": "2D binary/block grid (e.g. pixels, QR, flash blocks) with optional right-hand legend.",
+      "params": {"header": "str<=40", "rows": "int 5-11", "cols": "int 5-11", "pattern": "list[str] using # A . G", "legend": "list[{color,title,sub}]", "footer": "str<=46"},
+      "default_size": [904, 520]
+    },
+    "concentric_diagram": {
+      "purpose": "Circular cutaway / layered rings with right-hand callouts.",
+      "params": {"header": "str<=40", "rings": "3 items [{r,color}] descending", "center_text": "str<=10", "callouts": "3 items [{title,sub}]"},
+      "default_size": [904, 520]
+    },
+    "timeline_strip": {
+      "purpose": "Chronological editorial timeline with 3-4 milestones.",
+      "params": {"header": "str<=40", "items": "3-4 items [{year,label,accent?}]", "footer": "str<=46"},
+      "default_size": [904, 480]
+    },
+    "bar_chart": {
+      "purpose": "Horizontal bar chart comparing 2-4 verified quantities or relative weights.",
+      "params": {"header": "str<=40", "bars": "2-4 items [{label,value,ratio(0.06-1.0),accent?}]", "footer": "str<=46"},
+      "default_size": [904, 480]
+    },
+    "torn_cutout": {
+      "purpose": "Torn-edge paper highlight badge or word cutout.",
+      "params": {"text": "str<=18", "sub": "str<=18", "fill": "accent|paper|warm|ink"},
+      "default_size": [320, 140]
+    },
+    "tech_device": {
+      "purpose": "Stylized editorial hardware cutout (floppy, shield, stamp, camera_lens, generic).",
+      "params": {"device": "floppy|shield|stamp|camera_lens|server", "label": "str<=24", "sub": "str<=24"},
+      "default_size": [440, 440]
+    },
+    "map_panel": {
+      "purpose": "Dark-slate network/route map with 2-3 labeled nodes and connecting edges.",
+      "params": {"header": "str<=40", "nodes": "3 items [{x,y,label,sub,color}]", "edges": "2 items [{from,to,color,label}]", "footer": "str<=46"},
+      "default_size": [904, 520]
+    },
+    "checklist_card": {
+      "purpose": "Closing 2-row field-note takeaway card with bold tags.",
+      "params": {"header": "str<=40", "rows": "2 items [{tag,title,sub,accent?}]", "footer": "str<=46"},
+      "default_size": [904, 460]
+    },
+    "evidence_board": {
+      "purpose": "Dark pinboard with 4 connected clue cards for multi-factor explanations.",
+      "params": {"header": "str<=40", "cards": "4 items [{tag,title,sub,accent?}]", "footer": "str<=46"},
+      "default_size": [904, 520]
+    },
+    "media_frame": {
+      "purpose": "Framed real local image asset (relative path only).",
+      "params": {"path": "relative_png_path", "caption": "str<=46"},
+      "default_size": [904, 520]
+    }
+  }
+}
